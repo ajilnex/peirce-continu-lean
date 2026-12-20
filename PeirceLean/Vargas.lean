@@ -94,7 +94,7 @@ def reflet (x : Lieu R) : Monade x ≃ Lieu R where
     obtain ⟨s, hs, h⟩ := y.2
     rw [h, List.drop_left]
     exact hs⟩
-  invFun z := ⟨⟨x.1 ++ z.1, by simp [x.2]⟩, ⟨z.1, z.2, rfl⟩⟩
+  invFun z := ⟨⟨x.1 ++ z.1, fun h => x.2 (List.append_eq_nil_iff.mp h).1⟩, ⟨z.1, z.2, rfl⟩⟩
   left_inv y := by
     obtain ⟨⟨u, hu⟩, s, hs, h⟩ := y
     apply Subtype.ext
@@ -102,16 +102,20 @@ def reflet (x : Lieu R) : Monade x ≃ Lieu R where
     simp only [h, List.drop_left]
   right_inv z := by
     apply Subtype.ext
-    simp [List.drop_left]
+    simp
+
+theorem monade_eq (x : Lieu R) (y : Monade x) : y.1.1 = x.1 ++ (reflet x y).1 := by
+  obtain ⟨s, hs, h⟩ := y.2
+  show y.1.1 = x.1 ++ y.1.1.drop x.1.length
+  rw [h, List.drop_left]
 
 theorem reflexivite (x : Lieu R) (y z : Monade x) :
     (Lt y.1.1 z.1.1 ↔ Lt (reflet x y).1 (reflet x z).1) ∧
     (Dans y.1.1 z.1.1 ↔ Dans (reflet x y).1 (reflet x z).1) := by
-  obtain ⟨⟨u, hu⟩, s, hs, h⟩ := y
-  obtain ⟨⟨v, hv⟩, t, ht, h'⟩ := z
-  subst h h'
-  simp only [reflet, Equiv.coe_fn_mk, List.drop_left]
-  exact ⟨lt_append_iff _ _ _, dans_append_iff _ _ _⟩
+  have h1 := lt_append_iff x.1 (reflet x y).1 (reflet x z).1
+  have h2 := dans_append_iff x.1 (reflet x y).1 (reflet x z).1
+  rw [← monade_eq, ← monade_eq] at h1 h2
+  exact ⟨h1, h2⟩
 
 theorem homogeneite (x y : Lieu R) :
     ∃ f : Monade x ≃ Monade y, ∀ a b : Monade x,
@@ -146,4 +150,9 @@ end Vargas
 
 theorem echelle_de_peirce_depassee (n : ℕ) :
     Cardinal.beth n < Cardinal.beth Ordinal.omega0 :=
-  Cardinal.beth_strictMono (Ordinal.nat_lt_omega0 n)
+  Cardinal.beth_strictMono (by
+    first
+    | exact Ordinal.natCast_lt_omega0 n
+    | exact Ordinal.nat_lt_omega0 n
+    | exact Ordinal.lt_omega0.2 ⟨n, rfl⟩
+    | simp)
