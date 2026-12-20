@@ -6,6 +6,7 @@
   vagueness and fixing it to mean something) we must either say that a continuous line
   contains no points or we must say that the principle of excluded middle does not hold
   of these points. »
+  https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=599&passage=Kant%E2%80%99s%20real%20definition%20implies%20that%20a%20continuous%20line%20contains%20no%20points.%20Now%20if%20we%20are%20to%20accept%20the%20common
 
   Premier membre (pas de points) : `pas_de_point` dans ContinuParfait.lean, pour une algèbre
   de parties *booléenne* (où le tiers exclu vaut pour les parties).
