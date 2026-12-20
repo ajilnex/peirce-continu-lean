@@ -15,6 +15,7 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Modèle de Vargas (E007) : réflexivité démontrée à profondeur finie ; trois réserves consignées.
 - Question d'Aubin sur Brouwer : E008 ouverte.
 - Modèle de Vargas aux longueurs ordinales (E007) : théorème 2.1 et supermultitude démontrés ; la réflexivité d'un modèle borné exige une borne close par addition.
+- Remarque d'Aubin : la fusion des individus touche à l'ontologie des possibles. E009 ouverte : modèle à identité graduée (ni identiques ni distincts) et argument de Lawvere vérifiés.
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 

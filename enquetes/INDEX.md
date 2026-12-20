@@ -12,6 +12,7 @@
 | [E006](E006-echelle-des-multitudes.md) | Y a-t-il seulement une multitude dénombrable de multitudes infinies ? | close | moyenne | oui |
 | [E007](E007-modele-de-vargas.md) | Le modèle de Vargas réalise-t-il la réflexivité du continu de Peirce ? | ouverte | moyenne | oui |
 | [E008](E008-possible-et-non-construit.md) | Le possible de Peirce est-il le « pas encore construit » de Brouwer ? | ouverte | faible | non |
+| [E009](E009-individus-sans-identite.md) | Des individus ni identiques ni distincts : est-ce cohérent, et modélisable ? | ouverte | moyenne | oui |
 
 ## Questions en attente d'une enquête
 - Règle (2) de CP 4.642 : que veut dire « the same mode of immediate connection » ? Premier test prévu : l'intervalle fermé [0,1] n'est pas homogène, ses extrémités étant des « singularités topiques ».
