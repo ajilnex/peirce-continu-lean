@@ -1,5 +1,14 @@
 # Journal des énoncés
 
+Statuts : **démontré** (Lean accepte), **réfuté** (Lean démontre la négation), **ouvert**, **hors d'atteinte** (pas formalisable tel quel, et pourquoi), **indépendant** (ni démontrable ni réfutable dans les axiomes usuels).
+
+Vérification : Lean Web (Lean v4.38.0-rc2, Mathlib du même nom), tant que GitHub Actions est bloqué (voir README).
+
 | n° | énoncé | source | fichier | statut |
 |---|---|---|---|---|
-| 1 | Aucun isomorphisme d'ordre entre ℚ et ℝ | note Logseq d'Aubin (13/12/2026) ; Cantor | `PeirceLean/Cardinaux.lean` | démontré (Lean Web, Mathlib v4.38.0-rc2) |
+| 1 | Aucun isomorphisme d'ordre entre ℚ et ℝ | note Logseq d'Aubin (13/12/2026) ; Cantor | `PeirceLean/Cardinaux.lean` | démontré |
+| 2 | Si toute partie a des parties (algèbre de Boole complète sans atome), il n'y a aucun point (aucun morphisme de cadres vers Prop) | addendum du 26 mai 1908 (CP 4.642), règle (1) ; « Supplement » du 24 mai 1908 | `PeirceLean/ContinuParfait.lean` | démontré |
+| 3 | La « seconde multitude abnumérable » (ensembles d'ensembles d'entiers) peut être rangée en ordre linéaire | doute de Peirce, MS 1907-1908 (Moore 2010, p. 214) | `PeirceLean/ContinuParfait.lean` | démontré avec l'axiome du choix (Zermelo 1904) ; sans le choix : hors d'atteinte ici |
+| 4 | La multitude des irrationnels est, à une près, la plus petite des multitudes infinies (soit 2^ℵ₀ = ℵ₁) | addition du 24 mai 1908 (Moore 2010, p. 218) | — | indépendant de ZFC (Gödel 1938, Cohen 1963) ; l'indépendance est formalisée en Lean 3 (Flypitch, Han et van Doorn) |
+| 5 | L'égalité ou la comparabilité de deux multitudes quelconques (trichotomie) entraîne le bon ordre | addition du 24 mai 1908 (Moore 2010, p. 218) | — | vrai (Hartogs 1915) ; Peirce l'affirme sans preuve. Hors d'atteinte dans Mathlib, qui suppose déjà le choix |
+| 6 | Règle (2) : toute partie suffisamment petite a le même mode de connexion immédiate avec les autres | CP 4.642 | — | ouvert : à traduire (homogénéité locale) ; premier test prévu : l'intervalle fermé [0,1] n'est pas homogène (ses extrémités sont des « singularités topiques ») |

@@ -1,1 +1,2 @@
 import PeirceLean.Cardinaux
+import PeirceLean.ContinuParfait
