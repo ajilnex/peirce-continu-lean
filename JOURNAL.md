@@ -1,4 +1,22 @@
-# Journal des énoncés
+# Journal des séances
+
+Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](enquetes/INDEX.md) ; ici, on garde la trace de ce qui a été fait, dans l'ordre.
+
+## 2026-12-19
+- Création du dépôt. Premier énoncé : ℚ et ℝ ne sont pas isomorphes comme ordres (E003).
+
+## 2026-12-20
+- Continu parfait de 1908 : pas de point dans une algèbre de Boole complète sans atome (E001).
+- Dépôt rendu public : la vérification automatique tourne à chaque envoi.
+- Question d'Aubin, « pas algèbre de Heyting ? » : dilemme de 1903 formalisé (E002). La portée de E001 est corrigée en conséquence.
+- Citations de Peirce mises en anglais, avec liens vers les passages.
+- Mise en place des enquêtes (enquetes/METHODE.md), avec contrôle automatique de leur forme. Le tableau des énoncés qui tenait lieu de journal est conservé ci-dessous ; il est remplacé par l'index.
+- Échelle des multitudes (E006) : la lecture est tranchée par CP 3.550 et Myrvold 1995. Dans ZFC, ℶ_ω dépasse la série de Peirce (démontré).
+- Modèle de Vargas (E007) : réflexivité démontrée à profondeur finie ; trois réserves consignées.
+- Question d'Aubin sur Brouwer : E008 ouverte.
+
+## Ancien tableau des énoncés (avant le 2026-12-20)
+
 
 Statuts : **démontré** (Lean accepte), **réfuté** (Lean démontre la négation), **ouvert**, **hors d'atteinte** (pas formalisable tel quel, et pourquoi), **indépendant** (ni démontrable ni réfutable dans les axiomes usuels).
 

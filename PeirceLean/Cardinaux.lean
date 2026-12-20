@@ -11,7 +11,23 @@
 -/
 import Mathlib
 
-example : IsEmpty (ℚ ≃o ℝ) := ⟨fun e => by
+theorem rationnels_non_isomorphes_aux_reels : IsEmpty (ℚ ≃o ℝ) := ⟨fun e => by
   have h := Cardinal.mk_congr e.toEquiv
   rw [Cardinal.mkRat, Cardinal.mk_real] at h
   exact Cardinal.aleph0_lt_continuum.ne h⟩
+
+/-
+  Enquête E006. Peirce, addition du 24 mai 1908 (PMSW 218) : « there is a denumeral
+  multitude of distinctly greater multitudes ». Dès 1897, il tient la série
+  ℵ₀, 2^ℵ₀, 2^(2^ℵ₀), … pour l'échelle complète des multitudes infinies (CP 3.550).
+  Dans ZFC (et donc dans Mathlib), le cardinal ℶ_ω dépasse chacun des barreaux ℶ_n :
+  l'échelle de Peirce n'est pas complète. Ce qui la complète est l'axiome de remplacement.
+-/
+theorem echelle_de_peirce_depassee (n : ℕ) :
+    Cardinal.beth n < Cardinal.beth Ordinal.omega0 :=
+  Cardinal.beth_strictMono (by
+    first
+    | exact Ordinal.natCast_lt_omega0 n
+    | exact Ordinal.nat_lt_omega0 n
+    | exact Ordinal.lt_omega0.2 ⟨n, rfl⟩
+    | simp)
