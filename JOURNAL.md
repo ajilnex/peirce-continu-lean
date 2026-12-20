@@ -15,3 +15,4 @@ Vérification : GitHub Actions (Lean v4.38.0-rc2, Mathlib du même nom) à chaqu
 | 7 | Dans l'algèbre de Heyting des ouverts de ℝ, toute partie non vide a des parties propres | CP 4.642, règle (1), dans une autre traduction | `PeirceLean/Dilemme1903.lean` | démontré |
 | 8 | Cette algèbre a pourtant des points (être en 0) | CP 6.168 : second membre du dilemme | `PeirceLean/Dilemme1903.lean` | démontré |
 | 9 | Le tiers exclu y échoue pour les parties : ]0,+∞[ ⊔ ¬]0,+∞[ ≠ ℝ (il manque le point 0) | CP 6.168 ; CP 5.448 (le général échappe au tiers exclu) | `PeirceLean/Dilemme1903.lean` | démontré |
+| 10 | Il n'y a qu'une multitude dénombrable de multitudes plus grandes que ℵ₀ | PMSW 218 (« a denumeral multitude of distinctly greater multitudes ») | — | vrai pour la série 2^ℵ₀, 2^2^ℵ₀…, faux pour toutes les multitudes (elles ne forment pas un ensemble) : lecture à trancher, réfutation à écrire |
