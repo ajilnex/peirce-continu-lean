@@ -2,6 +2,8 @@ import Mathlib
 
 namespace VargasOrdinal
 
+noncomputable section
+
 /-! Outils sur les ordinaux, écrits de façon à résister aux renommages de Mathlib. -/
 
 theorem le_add_droite (a b : Ordinal.{0}) : a ≤ a + b := by
@@ -235,11 +237,11 @@ theorem supermultitude : ¬ Small.{0} (Lieu R) := by
     | simp)
   have hf : Function.Injective f := by
     intro α β h
-    have := congrArg Lieu.len h
+    have h' : α + 1 = β + 1 := congrArg Lieu.len h
     first
-    | exact add_right_cancel this
-    | exact (Ordinal.add_left_cancel_iff (c := 1)).mp this
-    | simpa using this
+    | exact Order.succ_injective (by rwa [Ordinal.add_one_eq_succ, Ordinal.add_one_eq_succ] at h')
+    | exact Order.succ_injective (by simpa [Order.succ_eq_add_one] using h')
+    | simpa using h'
   have : Small.{0} Ordinal.{0} := small_of_injective hf
   first
   | exact not_small_ordinal.{0, 0} this
@@ -251,16 +253,16 @@ def C (b : Ordinal.{0}) := {y : Lieu R // y.len < b}
 
 def MonadeB (b : Ordinal.{0}) (x : Lieu R) := {y : Lieu R // y.len < b ∧ Dans y x}
 
-/-- Si b est additivement indécomposable, la monade de x dans 𝒞_{<b} est en bijection
+/-- Si b est additivement indécomposable (hypothèse `hb` : b est clos par addition), la monade de x dans 𝒞_{<b} est en bijection
 avec 𝒞_{<b}. -/
-def refletB (b : Ordinal.{0}) (hb : Ordinal.Principal (· + ·) b) (x : Lieu R)
+def refletB (b : Ordinal.{0}) (hb : ∀ a c : Ordinal.{0}, a < b → c < b → a + c < b) (x : Lieu R)
     (hx : x.len < b) : MonadeB b x ≃ C (R := R) b where
   toFun y := ⟨reste x y.1 y.2.2.1, lt_of_le_of_lt (sub_le_soi _ _) y.2.1⟩
-  invFun z := ⟨concat x z.1, by rw [concat_len]; exact hb hx z.2, concat_dans x z.1⟩
+  invFun z := ⟨concat x z.1, by rw [concat_len]; exact hb _ _ hx z.2, concat_dans x z.1⟩
   left_inv y := Subtype.ext (concat_reste x y.1 y.2.2)
   right_inv z := Subtype.ext (reste_concat x z.1)
 
-theorem reflexivite_bornee (b : Ordinal.{0}) (hb : Ordinal.Principal (· + ·) b) (x : Lieu R)
+theorem reflexivite_bornee (b : Ordinal.{0}) (hb : ∀ a c : Ordinal.{0}, a < b → c < b → a + c < b) (x : Lieu R)
     (hx : x.len < b) (a c : MonadeB b x) :
     (Lt a.1 c.1 ↔ Lt (refletB b hb x hx a).1 (refletB b hb x hx c).1) ∧
     (Dans a.1 c.1 ↔ Dans (refletB b hb x hx a).1 (refletB b hb x hx c).1) := by
@@ -280,5 +282,7 @@ theorem non_reflexif_successeur (μ : Ordinal.{0}) (hμ : 0 < μ) :
   have h1 : y.1.len ≤ μ := Order.lt_succ_iff.mp y.2.1
   have h2 : μ < y.1.len := y.2.2.1
   exact absurd (lt_of_lt_of_le h2 h1) (lt_irrefl _)
+
+end
 
 end VargasOrdinal
