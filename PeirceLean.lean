@@ -1,2 +1,3 @@
 import PeirceLean.Cardinaux
 import PeirceLean.ContinuParfait
+import PeirceLean.Dilemme1903

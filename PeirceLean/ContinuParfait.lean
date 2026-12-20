@@ -1,13 +1,18 @@
 /-
   Le continu parfait de 1908 et la topologie sans points.
 
-  Texte. Addendum du 26 mai 1908 à « Some Amazing Mazes » (CP 4.642) : un continu
-  parfait est caractérisé par la généralité absolue de deux règles,
-  (1) toute partie a des parties ;
-  (2) toute partie suffisamment petite a le même mode de connexion immédiate
-      avec les autres que toute autre partie.
-  Peirce ajoute que sa théorie n'exige pas qu'il y ait des points sur la ligne,
-  ni même qu'il y en ait aucun (MS « Supplement », 24 mai 1908, Moore 2010, p. 222).
+  Peirce, addendum du 26 mai 1908 à « Some Amazing Mazes, Fourth Curiosity »,
+  The Monist 18 (1908) (CP 4.642) :
+  « That being the case, my notion of the essential character of a perfect continuum is
+  the absolute generality with which two rules hold good, 1st, that every part has parts;
+  and 2d, that every sufficiently small part has the same mode of immediate connection
+  with others as every other has. »
+
+  Peirce, « Supplement », manuscrit du 24 mai 1908 (Philosophy of Mathematics,
+  éd. M. Moore, 2010, p. 222) :
+  « my own theory nowise necessitates there being more, or upon there necessarily being
+  any at all, although it does suppose that there is room for a good many »
+  (il s'agit des points sur la ligne).
 
   Traduction retenue ici (une parmi d'autres, voir JOURNAL.md) : les parties d'un continu
   forment une algèbre de Boole complète (on peut réunir et intersecter des parties,
@@ -17,7 +22,10 @@
   si le point y est.
 
   Théorème : si toute partie a des parties, il n'y a aucun point.
-  La règle (2) n'est pas utilisée : la seule règle (1) suffit à exclure les points.
+  La règle (2) n'est pas utilisée. Mais la règle (1) ne suffit pas seule : le caractère
+  *booléen* des parties (tiers exclu pour les parties) est indispensable. Pour les ouverts de
+  la droite, qui forment une algèbre de Heyting, toute partie a des parties et il y a pourtant
+  des points (voir Dilemme1903.lean).
 -/
 import Mathlib
 
@@ -59,9 +67,14 @@ theorem pas_de_point {B : Type*} [CompleteBooleanAlgebra B]
     exact hb0.ne' (le_compl_self.mp hb)
 
 /-
-  Une question laissée ouverte par Peirce (MS 1908, Moore 2010, p. 214) : une collection de la
-  « seconde multitude abnumérable » (les ensembles d'ensembles d'entiers) peut-elle être
-  rangée en série linéaire ? Avec l'axiome du choix, que Mathlib suppose, oui (Zermelo 1904).
+  Une question laissée ouverte par Peirce, « Some Amazing Mazes », note, 1907-1908
+  (Philosophy of Mathematics, éd. M. Moore, 2010, p. 214) :
+  « Should further investigation prove that a second-abnumeral multitude can in no way
+  be linearly arranged, my former opinion that the common conception of a line implies
+  that there is room upon it for any multitude of points whatsoever will need
+  modification. »
+  La « seconde multitude abnumérable » est celle des ensembles d'ensembles d'entiers.
+  Peut-elle être rangée en série linéaire ? Avec l'axiome du choix, que Mathlib suppose, oui (Zermelo 1904).
   Sans l'axiome du choix, la question est d'une autre nature (hors d'atteinte ici).
 -/
 theorem seconde_abnumerable_ordonnable : Nonempty (LinearOrder (Set (Set ℕ))) := by

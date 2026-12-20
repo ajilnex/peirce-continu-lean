@@ -2,7 +2,7 @@
 
 Statuts : **démontré** (Lean accepte), **réfuté** (Lean démontre la négation), **ouvert**, **hors d'atteinte** (pas formalisable tel quel, et pourquoi), **indépendant** (ni démontrable ni réfutable dans les axiomes usuels).
 
-Vérification : Lean Web (Lean v4.38.0-rc2, Mathlib du même nom), tant que GitHub Actions est bloqué (voir README).
+Vérification : GitHub Actions (Lean v4.38.0-rc2, Mathlib du même nom) à chaque envoi.
 
 | n° | énoncé | source | fichier | statut |
 |---|---|---|---|---|
@@ -12,3 +12,6 @@ Vérification : Lean Web (Lean v4.38.0-rc2, Mathlib du même nom), tant que GitH
 | 4 | La multitude des irrationnels est, à une près, la plus petite des multitudes infinies (soit 2^ℵ₀ = ℵ₁) | addition du 24 mai 1908 (Moore 2010, p. 218) | — | indépendant de ZFC (Gödel 1938, Cohen 1963) ; l'indépendance est formalisée en Lean 3 (Flypitch, Han et van Doorn) |
 | 5 | L'égalité ou la comparabilité de deux multitudes quelconques (trichotomie) entraîne le bon ordre | addition du 24 mai 1908 (Moore 2010, p. 218) | — | vrai (Hartogs 1915) ; Peirce l'affirme sans preuve. Hors d'atteinte dans Mathlib, qui suppose déjà le choix |
 | 6 | Règle (2) : toute partie suffisamment petite a le même mode de connexion immédiate avec les autres | CP 4.642 | — | ouvert : à traduire (homogénéité locale) ; premier test prévu : l'intervalle fermé [0,1] n'est pas homogène (ses extrémités sont des « singularités topiques ») |
+| 7 | Dans l'algèbre de Heyting des ouverts de ℝ, toute partie non vide a des parties propres | CP 4.642, règle (1), dans une autre traduction | `PeirceLean/Dilemme1903.lean` | démontré |
+| 8 | Cette algèbre a pourtant des points (être en 0) | CP 6.168 : second membre du dilemme | `PeirceLean/Dilemme1903.lean` | démontré |
+| 9 | Le tiers exclu y échoue pour les parties : ]0,+∞[ ⊔ ¬]0,+∞[ ≠ ℝ (il manque le point 0) | CP 6.168 ; CP 5.448 (le général échappe au tiers exclu) | `PeirceLean/Dilemme1903.lean` | démontré |
