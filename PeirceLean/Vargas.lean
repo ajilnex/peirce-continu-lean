@@ -97,9 +97,11 @@ def reflet (x : Lieu R) : Monade x ≃ Lieu R where
   invFun z := ⟨⟨x.1 ++ z.1, fun h => x.2 (List.append_eq_nil_iff.mp h).1⟩, ⟨z.1, z.2, rfl⟩⟩
   left_inv y := by
     obtain ⟨⟨u, hu⟩, s, hs, h⟩ := y
+    have h' : u = x.1 ++ s := h
     apply Subtype.ext
     apply Subtype.ext
-    simp only [h, List.drop_left]
+    show x.1 ++ u.drop x.1.length = u
+    rw [h', List.drop_left]
   right_inv z := by
     apply Subtype.ext
     simp
