@@ -1,0 +1,27 @@
+name: Vérification Lean
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Cache des dépendances
+        uses: actions/cache@v4
+        with:
+          path: |
+            .lake/packages
+            ~/.cache/mathlib
+          key: lake-${{ hashFiles('lean-toolchain', 'lakefile.toml') }}
+      - name: Résoudre Mathlib
+        run: lake update
+      - name: Récupérer les fichiers compilés de Mathlib
+        run: lake exe cache get
+      - name: Vérifier les preuves
+        run: lake build
