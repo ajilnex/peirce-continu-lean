@@ -87,4 +87,36 @@ theorem booleen_pas_distincts_donc_identiques {B : Type*} [BooleanAlgebra B] (e 
     (h : eᶜ = ⊥) : e = ⊤ :=
   compl_eq_bot.mp h
 
+/-! Le raisonnement de Peirce (RLT 158-159) et l'argument de Lawvere.
+
+  Peirce reprend l'argument diagonal de Cantor : une collection d'individus distincts ne peut
+  pas être aussi multitudinaire que la collection de ses sous-collections possibles. Il en
+  conclut qu'une collection aussi grande doit être faite d'individus qui ont perdu leur
+  identité distincte.
+
+  Question : suffit-il de rendre l'identité graduée (valeurs dans une algèbre de Heyting)
+  pour échapper à Cantor ? Non. L'argument diagonal, sous la forme que lui donne Lawvere,
+  n'utilise pas le tiers exclu : il vaut pour des sous-collections à valeurs dans les
+  ouverts de la droite (`cantor_heyting`). -/
+
+/-- Théorème du point fixe de Lawvere (forme élémentaire). -/
+theorem lawvere {A B : Type*} (f : A → A → B) (hf : Function.Surjective f) (g : B → B) :
+    ∃ b, g b = b := by
+  obtain ⟨a, ha⟩ := hf (fun x => g (f x x))
+  exact ⟨f a a, (congrFun ha a).symm⟩
+
+/-- Aucune collection n'est aussi multitudinaire que ses sous-collections à valeurs dans les
+ouverts de la droite : pas de surjection de A sur A → Opens ℝ. -/
+theorem cantor_heyting (A : Type*) (f : A → A → Opens ℝ) : ¬ Function.Surjective f := by
+  intro hf
+  obtain ⟨x, hx⟩ := lawvere f hf compl
+  have h1 : x = ⊥ := by
+    have h := inf_compl_self x
+    rwa [hx, inf_idem] at h
+  have h2 : (⊤ : Opens ℝ) = ⊥ := by
+    rw [← compl_bot, ← h1, hx]
+  have h0 : (0 : ℝ) ∈ ((⊤ : Opens ℝ) : Set ℝ) := by simp
+  rw [h2] at h0
+  simp at h0
+
 end Indistincts
