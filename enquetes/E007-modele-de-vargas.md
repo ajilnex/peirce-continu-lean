@@ -27,17 +27,23 @@ Statut : ouverte — confiance : moyenne
    - chaque monade est isomorphe au tout, pour < et pour E, par y ↦ y privé de son début x ;
    - deux monades quelconques sont isomorphes.
    Ce modèle à profondeur finie est exactement la construction du MS S-14.
-3. **La vraie raison de la réflexivité.** Vargas invoque la cofinalité. Ce qui sert réellement, c'est que l'addition à gauche β ↦ α + β envoie les longueurs possibles sur les longueurs plus grandes que α, en respectant l'ordre. Pour le modèle cumulatif C_{<λ}, cela exige α + λ = λ pour tout α < λ, c'est-à-dire que λ soit additivement indécomposable (ω, ω², ω^ω…). Conjecture : C_{<λ} est réflexif si et seulement si λ est additivement indécomposable. Non vérifiée.
+3. **La vraie raison de la réflexivité, vérifiée aux longueurs ordinales.** Vargas invoque la cofinalité. Ce qui sert réellement, c'est l'addition à gauche : β ↦ α + β envoie les longueurs possibles sur les longueurs plus grandes que α, en respectant l'ordre, et γ ↦ γ − α la défait. Lean le confirme dans `VargasOrdinal.lean`, avec des suites de longueur ordinale quelconque :
+   - **Sans borne** (le 𝒞_Ord de Vargas) : chaque monade est isomorphe au tout, pour < et pour E, et deux monades quelconques sont isomorphes. C'est le théorème 2.1 et le corollaire 2.1 de Vargas.
+   - **Supermultitude** : les lieux ne tiennent dans aucun ensemble. Dans Lean, ils forment un type d'un univers supérieur, et ils ne sont en bijection avec aucun type de l'univers des ensembles. C'est la « classe propre » de Vargas.
+   - **Avec une borne b** (le modèle 𝒞_{<b}) : si b est clos par addition (additivement indécomposable : ω, ω², ω^ω…), la réflexivité vaut pour tout lieu.
+   - **Réciproque, cas successeur** : si b = μ + 1, un lieu de longueur μ a une monade vide alors que le tout ne l'est pas. La réflexivité échoue.
+   - **Réciproque, cas limite non indécomposable** (par exemple b = ω·2) : **ouvert.** Argument prévu : un isomorphisme qui respecte E respecte le « rang » d'un lieu, c'est-à-dire le type d'ordre de ses ancêtres. Dans 𝒞_{<ω·2}, il y a des lieux de rang ω. Dans la monade d'un lieu de longueur ω, tous les rangs sont finis.
 4. **Monades ou parties quelconques ?** Vargas prouve l'isomorphisme pour les monades. La formule de Zalamea, « toute partie non vide », dit plus. Contre-exemple probable : la réunion de deux monades disjointes. Ses lieux maximaux forment deux copies de ℝ mises bout à bout, ordre qui a un trou entre les deux copies et n'est donc pas isomorphe à ℝ. Esquisse, à formaliser.
 5. **Tiers exclu (Vargas, section 2.4, [Vargas, in Zalamea 2022, p. 49](https://rayons.kenoseme.fr/lire/Zalamea2022Advances?page=49&passage=We%20have%2C%20though%2C%20also%20statements%20in%20plain%20first%20order%20logic%20for%20which%20the%20principle%20of%20the%20excluded%20middle%20fails)).** Vargas dit que le tiers exclu échoue dans son modèle de Kripke. Mais dans un modèle de Kripke modal, chaque monde est classique : φ ou non-φ y est vrai. Ce qui échoue, c'est que φ soit vrai partout ou faux partout. C'est une bivalence de la validité globale, pas le tiers exclu, et cela diffère de l'échec heytingien de E002.
-6. **Rapport à la règle (2).** L'homogénéité des monades rejoint l'idée d'un même mode pour toutes les petites parties. Mais le modèle n'a ni topologie ni relation de connexion immédiate entre parties voisines. La « connexion immédiate » de Peirce n'y est donc pas représentée.
+6. **Des individus distincts.** Pour Peirce, dans une collection supermultitudinaire, les individus « are no longer distinct from one another » (cité par Vargas, Zalamea 2022, p. 42). Dans le modèle, chaque lieu reste un individu parfaitement distinct : deux lieux sont égaux ou différents, sans reste. La supermultitude est réalisée (point 3), mais pas la fusion des individus qui, selon Peirce, l'accompagne.
+7. **Rapport à la règle (2).** L'homogénéité des monades rejoint l'idée d'un même mode pour toutes les petites parties. Mais le modèle n'a ni topologie ni relation de connexion immédiate entre parties voisines. La « connexion immédiate » de Peirce n'y est donc pas représentée.
 
 ## Conclusion
 Provisoirement :
-- Le théorème central de Vargas est juste. Il est vérifié dans Lean à profondeur finie, ce qui suffit pour la construction de Peirce de 1908.
-- Sa justification doit être précisée (point 3).
+- Le théorème central de Vargas est juste. Il est vérifié dans Lean à profondeur finie, puis aux longueurs ordinales quelconques, avec la supermultitude.
+- Sa justification doit être précisée : c'est la clôture par addition des longueurs qui fait la réflexivité. Pour un modèle borné, elle exige une borne additivement indécomposable (point 3 ; la réciproque reste ouverte dans le cas limite).
 - Sa portée est plus étroite que les résumés de Zalamea : elle vaut pour les monades, non pour toute partie, et le tiers exclu n'est pas vraiment en défaut.
-- Le modèle réalise la règle (1) et une homogénéité. Il ne réalise pas la connexion immédiate de la règle (2).
+- Le modèle réalise la règle (1), une homogénéité et la supermultitude. Il ne réalise ni la fusion des individus (point 6) ni la connexion immédiate de la règle (2) (point 7).
 
 ## Preuves Lean
 - `PeirceLean/Vargas.lean` : `lt_irrefl'`
@@ -46,16 +52,22 @@ Provisoirement :
 - `PeirceLean/Vargas.lean` : `toute_partie_a_des_parties`
 - `PeirceLean/Vargas.lean` : `reflexivite`
 - `PeirceLean/Vargas.lean` : `homogeneite`
+- `PeirceLean/VargasOrdinal.lean` : `reflexivite`
+- `PeirceLean/VargasOrdinal.lean` : `homogeneite`
+- `PeirceLean/VargasOrdinal.lean` : `supermultitude`
+- `PeirceLean/VargasOrdinal.lean` : `reflexivite_bornee`
+- `PeirceLean/VargasOrdinal.lean` : `non_reflexif_successeur`
 
 ## Ce qui ferait réviser
 - Lire le chapitre complet de Vargas (sections 2.5-2.9) : il y définit peut-être une connexion entre lieux voisins, qui réaliserait la règle (2).
-- Une preuve dans Lean ou une réfutation de la conjecture du point 3, et du contre-exemple du point 4.
+- Une preuve dans Lean ou une réfutation du cas limite du point 3, et du contre-exemple du point 4.
 
 ## Pistes
-1. Passer aux longueurs ordinales (suites indexées par un ordinal) et prouver la conjecture du point 3.
+1. Démontrer le cas limite de la réciproque (point 3), par le rang des lieux.
 2. Formaliser le contre-exemple du point 4.
 3. Formaliser les glissements (théorème 2.2).
 4. Chercher dans le modèle une notion de voisinage, pour mettre à l'épreuve la règle (2).
 
 ## Historique
 - 2026-12-20 : ouverte. Problème choisi parmi la littérature secondaire mathématique, parce que c'est le seul modèle qui prétend réaliser à la fois la règle (1), l'homogénéité et la supermultitude. Le cœur est vérifié dans Lean à profondeur finie.
+- 2026-12-20 : version ordinale vérifiée dans Lean (théorème 2.1, corollaire 2.1, supermultitude, cas borné indécomposable, échec au successeur). Ajout du point 6 sur la distinction des individus.

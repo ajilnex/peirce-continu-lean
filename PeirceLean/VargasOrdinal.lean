@@ -1,3 +1,18 @@
+/-
+  Le modèle de Vargas pour le continu de Peirce, aux longueurs ordinales. Enquête E007.
+
+  F. Vargas (dans Zalamea éd., Advances in Peircean Mathematics, 2022, p. 44-45) :
+  « For α ∈ Ord ∖ {0} let ⟨𝒞α, <α⟩ be defined as the set of α-real sequences with the
+  lexicographical order. » Théorème 2.1 : chaque monade est isomorphe au tout.
+  https://rayons.kenoseme.fr/lire/Zalamea2022Advances?page=45&passage=The%20isomorphism%20follows%20because%20any%20sequence%20of%20ordinals%20cofinal%20in%20Ord%20is%20order-isomorphic%20to%20this%20class
+
+  Ici, R est un ordre linéaire quelconque (ℝ chez Vargas). Les longueurs sont des ordinaux de
+  l'univers des ensembles ; les lieux forment donc un type de l'univers supérieur, ce qui joue
+  le rôle de la « classe propre » de Vargas (théorème `supermultitude`).
+  Résultats : théorème 2.1 (`reflexivite`), corollaire 2.1 (`homogeneite`), version bornée
+  pour une borne close par addition (`reflexivite_bornee`), échec pour une borne successeur
+  (`non_reflexif_successeur`).
+-/
 import Mathlib
 
 namespace VargasOrdinal

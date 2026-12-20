@@ -14,6 +14,7 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Échelle des multitudes (E006) : la lecture est tranchée par CP 3.550 et Myrvold 1995. Dans ZFC, ℶ_ω dépasse la série de Peirce (démontré).
 - Modèle de Vargas (E007) : réflexivité démontrée à profondeur finie ; trois réserves consignées.
 - Question d'Aubin sur Brouwer : E008 ouverte.
+- Modèle de Vargas aux longueurs ordinales (E007) : théorème 2.1 et supermultitude démontrés ; la réflexivité d'un modèle borné exige une borne close par addition.
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 
