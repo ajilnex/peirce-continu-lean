@@ -64,16 +64,3 @@ theorem pas_de_point {B : Type*} [CompleteBooleanAlgebra B]
   · have h3 : m ≤ bᶜ := sInf_le (show bᶜ ∈ {a | f a} from h)
     have hb : b ≤ bᶜ := hbm.le.trans h3
     exact hb0.ne' (le_compl_self.mp hb)
-
-/-
-  Une question laissée ouverte par Peirce, « Some Amazing Mazes », note de 1908 (PMSW 214) :
-  « Should further investigation prove that a second-abnumeral multitude can in no way be
-  linearly arranged, my former opinion […] will need modification. »
-  https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=259&passage=Should%20further%20investigation%20prove%20that%20a%20second-abnumeral%20multitude%20can%20in%20no%20way%20be%20linearly%20arranged%2C%20my%20former%20opinion%20that
-  La « seconde multitude abnumérable » est celle des ensembles d'ensembles d'entiers.
-  Peut-elle être rangée en série linéaire ? Avec l'axiome du choix, que Mathlib suppose, oui (Zermelo 1904).
-  Sans l'axiome du choix, la question est d'une autre nature (hors d'atteinte ici).
--/
-theorem seconde_abnumerable_ordonnable : Nonempty (LinearOrder (Set (Set ℕ))) := by
-  classical
-  exact ⟨linearOrderOfSTO WellOrderingRel⟩

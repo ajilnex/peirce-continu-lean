@@ -21,8 +21,8 @@ Statut : close — confiance : forte
 Avec le choix, le doute de Peirce est levé. Sans le choix, la question reste ouverte ici : il est cohérent avec ZF qu'il n'existe aucun ordre linéaire sur certains ensembles, mais nous ne l'avons pas vérifié pour celui-ci.
 
 ## Preuves Lean
-- `PeirceLean/Cardinaux.lean` : `rationnels_non_isomorphes_aux_reels`
-- `PeirceLean/ContinuParfait.lean` : `seconde_abnumerable_ordonnable`
+- `PeirceLean/Multitudes/Cardinaux.lean` : `rationnels_non_isomorphes_aux_reels`
+- `PeirceLean/Multitudes/SecondeAbnumerable.lean` : `seconde_abnumerable_ordonnable`
 
 ## Ce qui ferait réviser
 - Un résultat de ZF montrant que 𝒫(𝒫(ℕ)) n'est pas totalement ordonnable dans certains modèles. Cela donnerait raison au doute de Peirce sans le choix. À chercher (modèles de Cohen, de Feferman).

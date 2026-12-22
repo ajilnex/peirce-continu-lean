@@ -25,7 +25,7 @@ Statut : close — confiance : moyenne
 Peirce parle de toutes les multitudes. Dans ZFC, son affirmation est **fausse**, et Lean le confirme : ℶ_ω dépasse chacun des barreaux. Mais l'erreur est relative au remplacement, que Peirce n'admettrait pas. Son « au-delà » de la série n'est pas une multitude, c'est le continu.
 
 ## Preuves Lean
-- `PeirceLean/Cardinaux.lean` : `echelle_de_peirce_depassee`
+- `PeirceLean/Multitudes/Cardinaux.lean` : `echelle_de_peirce_depassee`
 
 ## Ce qui ferait réviser
 - Un texte de 1900-1908 où Peirce admet des multitudes au-delà de la série dénombrable. La première lecture redeviendrait possible.

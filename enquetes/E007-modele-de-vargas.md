@@ -46,17 +46,17 @@ Provisoirement :
 - Le modèle réalise la règle (1), une homogénéité et la supermultitude. Il ne réalise ni la fusion des individus (point 6) ni la connexion immédiate de la règle (2) (point 7).
 
 ## Preuves Lean
-- `PeirceLean/Vargas.lean` : `lt_irrefl'`
-- `PeirceLean/Vargas.lean` : `lt_trans'`
-- `PeirceLean/Vargas.lean` : `lieux_emboites_incomparables`
-- `PeirceLean/Vargas.lean` : `toute_partie_a_des_parties`
-- `PeirceLean/Vargas.lean` : `reflexivite`
-- `PeirceLean/Vargas.lean` : `homogeneite`
-- `PeirceLean/VargasOrdinal.lean` : `reflexivite`
-- `PeirceLean/VargasOrdinal.lean` : `homogeneite`
-- `PeirceLean/VargasOrdinal.lean` : `supermultitude`
-- `PeirceLean/VargasOrdinal.lean` : `reflexivite_bornee`
-- `PeirceLean/VargasOrdinal.lean` : `non_reflexif_successeur`
+- `PeirceLean/Vargas/Fini.lean` : `lt_irrefl'`
+- `PeirceLean/Vargas/Fini.lean` : `lt_trans'`
+- `PeirceLean/Vargas/Fini.lean` : `lieux_emboites_incomparables`
+- `PeirceLean/Vargas/Fini.lean` : `toute_partie_a_des_parties`
+- `PeirceLean/Vargas/Fini.lean` : `reflexivite`
+- `PeirceLean/Vargas/Fini.lean` : `homogeneite`
+- `PeirceLean/Vargas/Ordinal.lean` : `reflexivite`
+- `PeirceLean/Vargas/Ordinal.lean` : `homogeneite`
+- `PeirceLean/Vargas/Ordinal.lean` : `supermultitude`
+- `PeirceLean/Vargas/Ordinal.lean` : `reflexivite_bornee`
+- `PeirceLean/Vargas/Ordinal.lean` : `non_reflexif_successeur`
 
 ## Ce qui ferait réviser
 - Lire le chapitre complet de Vargas (sections 2.5-2.9) : il y définit peut-être une connexion entre lieux voisins, qui réaliserait la règle (2).

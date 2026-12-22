@@ -28,10 +28,10 @@ Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heyting
 **Une différence à garder.** Chez les intuitionnistes, le tiers exclu tombe faute de construction. Chez Peirce, il tombe parce que le point est général, ou seulement possible. Voir E008, qui montre que Peirce n'attribue pas le même échec logique au possible en 1903 et en 1905.
 
 ## Preuves Lean
-- `PeirceLean/Dilemme1903.lean` : `droite_toute_partie_a_des_parties`
-- `PeirceLean/Dilemme1903.lean` : `la_droite_a_des_points`
-- `PeirceLean/Dilemme1903.lean` : `tiers_exclu_echoue`
-- `PeirceLean/ContinuParfait.lean` : `pas_de_point`
+- `PeirceLean/Parties/Dilemme1903.lean` : `droite_toute_partie_a_des_parties`
+- `PeirceLean/Parties/Dilemme1903.lean` : `la_droite_a_des_points`
+- `PeirceLean/Parties/Dilemme1903.lean` : `tiers_exclu_echoue`
+- `PeirceLean/Parties/ContinuParfait.lean` : `pas_de_point`
 
 ## Ce qui ferait réviser
 - Une traduction où la règle (2) (connexion homogène) impose des parties booléennes.

@@ -44,14 +44,14 @@ Provisoirement :
 - Le modèle est un petit exemple, pas encore un continu : il faut maintenant des points de la droite dont l'identité soit graduée.
 
 ## Preuves Lean
-- `PeirceLean/Indistincts.lean` : `egal_symm`
-- `PeirceLean/Indistincts.lean` : `egal_trans`
-- `PeirceLean/Indistincts.lean` : `ni_identiques`
-- `PeirceLean/Indistincts.lean` : `ni_distincts`
-- `PeirceLean/Indistincts.lean` : `pas_pas_identiques`
-- `PeirceLean/Indistincts.lean` : `booleen_pas_distincts_donc_identiques`
-- `PeirceLean/Indistincts.lean` : `lawvere`
-- `PeirceLean/Indistincts.lean` : `cantor_heyting`
+- `PeirceLean/Identite/Indistincts.lean` : `egal_symm`
+- `PeirceLean/Identite/Indistincts.lean` : `egal_trans`
+- `PeirceLean/Identite/Indistincts.lean` : `ni_identiques`
+- `PeirceLean/Identite/Indistincts.lean` : `ni_distincts`
+- `PeirceLean/Identite/Indistincts.lean` : `pas_pas_identiques`
+- `PeirceLean/Identite/Indistincts.lean` : `booleen_pas_distincts_donc_identiques`
+- `PeirceLean/Identite/Indistincts.lean` : `lawvere`
+- `PeirceLean/Identite/Indistincts.lean` : `cantor_heyting`
 
 ## Ce qui ferait réviser
 - Un texte où Peirce maintient l'identité stricte des points non marqués.

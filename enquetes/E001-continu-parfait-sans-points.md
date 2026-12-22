@@ -25,7 +25,7 @@ Statut : close — confiance : forte
 Dans une algèbre de Boole complète sans atome, il n'y a aucun point. La règle (1) seule exclut les points **pourvu que les parties obéissent au tiers exclu**. E002 montre que cette condition est indispensable.
 
 ## Preuves Lean
-- `PeirceLean/ContinuParfait.lean` : `pas_de_point`
+- `PeirceLean/Parties/ContinuParfait.lean` : `pas_de_point`
 
 ## Ce qui ferait réviser
 - Un texte de 1908 où les parties du continu ne sont pas closes par complément, ce qui rendrait la traduction booléenne fautive. Voir E002, qui va déjà dans ce sens.
