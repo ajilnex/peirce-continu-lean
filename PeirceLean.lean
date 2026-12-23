@@ -14,8 +14,10 @@ import PeirceLean.Connexion.SingulariteTotale
 import PeirceLean.Connexion.Coupure
 import PeirceLean.Connexion.Relations
 import PeirceLean.Connexion.Cohesion
+import PeirceLean.Connexion.Repartitions
 import PeirceLean.Connexion.PlaceEtCohesion
 import PeirceLean.Connexion.PlacePotentielle
+import PeirceLean.Connexion.AutantDeParties
 import PeirceLean.Vargas.Fini
 import PeirceLean.Vargas.Ordinal
 import PeirceLean.Vargas.Borne

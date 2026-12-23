@@ -107,13 +107,15 @@ theorem pas_vide {U : Opens ℝ} {t : ℝ} (h : t ∈ U) : U ≠ ⊥ := by
   exact Set.notMem_empty t h'
 
 /-- Deux grandeurs quelconques sont reliées par une troisième, qui se confond avec la
-première à certaines occasions et avec la seconde à d'autres. -/
-theorem recoller (f g : C(ℝ, ℝ)) : ∃ h : C(ℝ, ℝ), ident f h ≠ ⊥ ∧ ident h g ≠ ⊥ := by
+première à certaines occasions et avec la seconde à d'autres. La formule est donnée. -/
+theorem recoller_explicite (f g : C(ℝ, ℝ)) : ∃ h : C(ℝ, ℝ),
+    (∀ t, h t = (1 - max 0 (min 1 t)) * f t + max 0 (min 1 t) * g t) ∧
+      ident f h ≠ ⊥ ∧ ident h g ≠ ⊥ := by
   have hs : Continuous fun t : ℝ => max 0 (min 1 t) :=
     continuous_const.max (continuous_const.min continuous_id)
   have hc : Continuous fun t : ℝ => (1 - max 0 (min 1 t)) * f t + max 0 (min 1 t) * g t :=
     ((continuous_const.sub hs).mul f.continuous).add (hs.mul g.continuous)
-  refine ⟨⟨_, hc⟩, ?_, ?_⟩
+  refine ⟨⟨_, hc⟩, fun _ => rfl, ?_, ?_⟩
   · refine pas_vide (t := -1) ?_
     show (-1 : ℝ) ∈ interior {t : ℝ | f t = (1 - max 0 (min 1 t)) * f t + max 0 (min 1 t) * g t}
     refine mem_interior.mpr ⟨Set.Iio 0, fun t ht => ?_, isOpen_Iio, ?_⟩
@@ -136,6 +138,10 @@ theorem recoller (f g : C(ℝ, ℝ)) : ∃ h : C(ℝ, ℝ), ident f h ≠ ⊥ �
       ring
     · show (1 : ℝ) < 2
       norm_num
+
+theorem recoller (f g : C(ℝ, ℝ)) : ∃ h : C(ℝ, ℝ), ident f h ≠ ⊥ ∧ ident h g ≠ ⊥ := by
+  obtain ⟨h, -, h1, h2⟩ := recoller_explicite f g
+  exact ⟨h, h1, h2⟩
 
 /-- La droite des occasions est d'un seul tenant. -/
 theorem occasions_connexes {U V : Opens ℝ} (h1 : U ⊔ V = ⊤) (h2 : U ⊓ V = ⊥) :

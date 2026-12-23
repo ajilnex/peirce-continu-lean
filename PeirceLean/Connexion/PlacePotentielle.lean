@@ -489,15 +489,19 @@ theorem aplatir_continue : Continuous aplatir :=
   continuous_id.div (continuous_const.add continuous_abs) fun y =>
     ne_of_gt (by positivity : (0 : ℝ) < 1 + |y|)
 
-/-- À un étage, le segment entre deux grandeurs séparées est semblable à la ligne entière. -/
+/-- À un étage, le segment entre deux grandeurs séparées est semblable à la ligne entière.
+La formule est donnée. -/
 theorem segment_semblable (a b : C(ℝ, ℝ)) (h : ∀ t, a t < b t) :
-    ∃ g : C(ℝ, ℝ) → C(ℝ, ℝ), (∀ x y t, g x t < g y t ↔ x t < y t) ∧
+    ∃ g : C(ℝ, ℝ) → C(ℝ, ℝ),
+      (∀ x t, g x t = (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t)) ∧
+      (∀ x y t, g x t < g y t ↔ x t < y t) ∧
       ∀ z, (∃ x, g x = z) ↔ (∀ t, a t < z t) ∧ ∀ t, z t < b t := by
   have hk : ∀ t, 0 < (b t - a t) / 2 := fun t => by linarith [h t]
   refine ⟨fun x => ⟨fun t => (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t),
     ((a.continuous.add b.continuous).div_const 2).add
       (((b.continuous.sub a.continuous).div_const 2).mul
-        (aplatir_continue.comp x.continuous))⟩, fun x y t => ?_, fun z => ?_⟩
+        (aplatir_continue.comp x.continuous))⟩, fun _ _ => rfl, fun x y t => ?_,
+    fun z => ?_⟩
   · show (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t) <
       (a t + b t) / 2 + (b t - a t) / 2 * aplatir (y t) ↔ x t < y t
     constructor
@@ -587,7 +591,7 @@ noncomputable def etage : LigneCohesive (Opens ℝ) C(ℝ, ℝ) where
     have h2 : t ∈ interior {t : ℝ | f t = g t} := h1
     exact interior_subset h2
   semblable a b h := by
-    obtain ⟨g, h1, h2⟩ := segment_semblable a b ((avant_top a b).mp h)
+    obtain ⟨g, -, h1, h2⟩ := segment_semblable a b ((avant_top a b).mp h)
     refine ⟨g, fun x y => ?_, fun z => ?_⟩
     · apply Opens.ext
       show {t : ℝ | g x t < g y t} = {t : ℝ | x t < y t}
