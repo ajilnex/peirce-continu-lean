@@ -1,7 +1,7 @@
 /-
   Le continu parfait de 1908 et la topologie sans points.
 
-  Peirce, addendum du 26 mai 1908 à « Some Amazing Mazes, Fourth Curiosity » (CP 4.642) :
+  Peirce, addendum du 26 mai 1908 à la première curiosité de « Some Amazing Mazes » (CP 4.642) :
   « my notion of the essential character of a perfect continuum is the absolute generality
   with which two rules hold good, first, that every part has parts; and second, that every
   sufficiently small part has the same mode of immediate connection with others as every

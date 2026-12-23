@@ -73,7 +73,7 @@ entièrement fausse. -/
 theorem individus_univers_discret (A : Type*) [Nonempty A] : ¬ UniversContinu (Set A) := by
   obtain ⟨a⟩ := ‹Nonempty A›
   intro h
-  obtain ⟨P, hvrai, hfaux⟩ := h ({a} : Set A) (Set.singleton_ne_empty a)
+  obtain ⟨P, hvrai, hfaux⟩ := h ({a} : Set A) (Set.singleton_nonempty a).ne_empty
   by_cases ha : a ∈ P
   · exact hvrai (Set.singleton_subset_iff.mpr ha)
   · exact hfaux (Set.singleton_subset_iff.mpr (Set.mem_compl ha))

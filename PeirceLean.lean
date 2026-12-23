@@ -19,6 +19,7 @@ import PeirceLean.Connexion.Repartitions
 import PeirceLean.Connexion.PlaceEtCohesion
 import PeirceLean.Connexion.PlacePotentielle
 import PeirceLean.Connexion.Immediat
+import PeirceLean.Connexion.AvecSoi
 import PeirceLean.Connexion.Instant
 import PeirceLean.Connexion.AutantDeParties
 import PeirceLean.Connexion.Anneau
