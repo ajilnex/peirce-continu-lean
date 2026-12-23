@@ -20,7 +20,9 @@ import Mathlib
   - tant que rien n'est marqué, on ne peut pas couper si et seulement si les points sont tous
     semblables en eux-mêmes. Cela vaut de n'importe quelle loi, et pas seulement de la ligne ;
   - ce qui est propre à la ligne vient de sa relation : une marque y sépare des points non marqués,
-    ce qui n'arrive jamais dans une simple collection.
+    ce qui n'arrive jamais dans une simple collection. Sur l'anneau, il en faut deux ;
+  - une loi peut fermer des places : c'est le cas d'une série où des membres se suivent
+    immédiatement. Elle est générale, mais non parfaitement.
 -/
 
 namespace LoiGenerale
@@ -338,5 +340,201 @@ theorem couleur_coupee : ¬ Indivisible couleur (fun _ v => (v ()).elim : Relati
     ⟨fun e => e.elim, fun e => e.elim, fun _ v => (v ()).elim⟩
     ⟨fun e => e.elim, fun e => e.elim, fun _ v => (v ()).elim⟩ () () ()
   exact h1.mp trivial
+
+/-! ### Combien de marques faut-il ? -/
+
+/-- Si des marques séparent deux points non marqués et semblables en eux-mêmes, elles le font par
+une relation dont une place au moins reste au point. Une relation à deux places n'emploie donc
+qu'une marque, une relation à trois places deux marques au plus, et ainsi de suite. -/
+theorem une_place_libre (L : Loi a) {M S : Type} {rM : Relations a M} {r : Relations a S}
+    (hS : L.admet S r) (i : Passage rM r) {x y : S}
+    (h : ∃ c : Coupe L rM, c.P.vaut S r i x ∧ c.Q.vaut S r i y)
+    (hx : ∀ m, i.vers m ≠ x) (hy : ∀ m, i.vers m ≠ y)
+    (h0 : ∀ k, (r k (fun _ => x) ↔ r k (fun _ => y))) :
+    ∃ k v, (∃ p, v p = none) ∧ ¬ (r k (avec i x ∘ v) ↔ r k (avec i y ∘ v)) := by
+  rcases ((trois_facons L hS i x y).mp h).2 with ⟨m, hm | hm⟩ | ⟨k, hk⟩ | ⟨k, v, _, hk⟩
+  · exact absurd hm (hx m)
+  · exact absurd hm (hy m)
+  · exact absurd (h0 k) hk
+  · refine ⟨k, v, ?_, hk⟩
+    by_contra hno
+    have e : avec i x ∘ v = avec i y ∘ v := by
+      funext p
+      cases hp : v p with
+      | none => exact absurd ⟨p, hp⟩ hno
+      | some m =>
+        change avec i x (v p) = avec i y (v p)
+        rw [hp]
+        rfl
+    exact hk (by rw [e])
+
+/-- Les trois places d'une relation entre trois individus. -/
+inductive Place3
+  | un
+  | deux
+  | trois
+
+/-- Trois points mis aux trois places d'une relation. -/
+def triple {S : Type} (x y z : S) : Place3 → S
+  | .un => x
+  | .deux => y
+  | .trois => z
+
+theorem triple_vers {S T : Type} (f : S → T) (x y z : S) :
+    f ∘ triple x y z = triple (f x) (f y) (f z) := by
+  funext p
+  cases p <;> rfl
+
+theorem triple_de {S : Type} (w : Place3 → S) :
+    w = triple (w Place3.un) (w Place3.deux) (w Place3.trois) := by
+  funext p
+  cases p <;> rfl
+
+/-- La loi de la ligne qui revient sur elle-même : une relation à trois places, « en tournant
+toujours dans le même sens, on rencontre x, puis y, puis z ». -/
+def anneau : Loi (fun _ : Unit => Place3) where
+  admet := fun S r => (∀ x y z : S, r () (triple x y z) → r () (triple y z x)) ∧
+    (∀ x y z : S, r () (triple x y z) → ¬ r () (triple z y x)) ∧
+    (∀ x y z w : S, r () (triple x y z) → r () (triple x z w) → r () (triple x y w)) ∧
+    ∀ x y z : S, x ≠ y → y ≠ z → z ≠ x → r () (triple x y z) ∨ r () (triple z y x)
+  parties := by
+    intro S T r r' f h
+    have e : ∀ x y z, r () (triple x y z) ↔
+        r' () (triple (f.vers x) (f.vers y) (f.vers z)) := by
+      intro x y z
+      rw [← triple_vers]
+      exact f.garde () (triple x y z)
+    refine ⟨fun x y z h1 => (e y z x).mpr (h.1 _ _ _ ((e x y z).mp h1)),
+      fun x y z h1 h2 => h.2.1 _ _ _ ((e x y z).mp h1) ((e z y x).mp h2),
+      fun x y z w h1 h2 =>
+        (e x y w).mpr (h.2.2.1 _ _ _ _ ((e x y z).mp h1) ((e x z w).mp h2)),
+      fun x y z h1 h2 h3 => ?_⟩
+    rcases h.2.2.2 (f.vers x) (f.vers y) (f.vers z) (fun q => h1 (f.distinct q))
+      (fun q => h2 (f.distinct q)) (fun q => h3 (f.distinct q)) with h4 | h4
+    · exact Or.inl ((e x y z).mpr h4)
+    · exact Or.inr ((e z y x).mpr h4)
+
+/-- Sur l'anneau, la relation ne vaut que de trois points différents. -/
+theorem anneau_trois {S : Type} {r : Relations (fun _ : Unit => Place3) S}
+    (h : anneau.admet S r) {x y z : S} (h1 : r () (triple x y z)) : x ≠ y ∧ y ≠ z ∧ z ≠ x := by
+  have h2 := h.1 _ _ _ h1
+  have h3 := h.1 _ _ _ h2
+  refine ⟨?_, ?_, ?_⟩
+  · intro e
+    subst e
+    exact h.2.1 _ _ _ h2 h2
+  · intro e
+    subst e
+    exact h.2.1 _ _ _ h3 h3
+  · intro e
+    subst e
+    exact h.2.1 _ _ _ h1 h1
+
+/-- L'anneau, pris en général, ne se coupe pas tant que rien n'est marqué. -/
+theorem anneau_indivisible {M : Type} [IsEmpty M] (rM : Relations (fun _ : Unit => Place3) M) :
+    Indivisible anneau rM := by
+  refine (indivisible_ssi_semblables anneau rM).mpr fun S T r r' hS hT _ _ x y k => ?_
+  have e : ∀ (U : Type) (z : U), (fun _ : Place3 => z) = triple z z z := fun U z => by
+    funext p
+    cases p <;> rfl
+  rw [e S x, e T y]
+  exact ⟨fun h => absurd rfl (anneau_trois hS h).1, fun h => absurd rfl (anneau_trois hT h).1⟩
+
+/-- Sur l'anneau, une seule marque ne sépare jamais deux points non marqués : la première marque
+ouvre l'anneau, elle ne le partage pas. -/
+theorem anneau_une_marque {M S : Type} [Subsingleton M]
+    {rM : Relations (fun _ : Unit => Place3) M} {r : Relations (fun _ : Unit => Place3) S}
+    (hS : anneau.admet S r) (i : Passage rM r) {x y : S} (hx : ∀ m, i.vers m ≠ x)
+    (hy : ∀ m, i.vers m ≠ y) :
+    ¬ ∃ c : Coupe anneau rM, c.P.vaut S r i x ∧ c.Q.vaut S r i y := by
+  have q : ∀ o o' : Option M, o ≠ o' → (o = none ∧ o' ≠ none) ∨ (o ≠ none ∧ o' = none) := by
+    intro o o' h
+    cases o with
+    | none => exact Or.inl ⟨rfl, fun e => h e.symm⟩
+    | some m =>
+      cases o' with
+      | none => exact Or.inr ⟨Option.some_ne_none m, rfl⟩
+      | some m' => exact absurd (congrArg some (Subsingleton.elim m m')) h
+  have jamais : ∀ (z : S) (v : Place3 → Option M), ¬ r () (avec i z ∘ v) := by
+    intro z v h
+    have h' : r () (triple (avec i z (v Place3.un)) (avec i z (v Place3.deux))
+        (avec i z (v Place3.trois))) := by
+      have e := triple_de (avec i z ∘ v)
+      rw [e] at h
+      exact h
+    obtain ⟨h1, h2, h3⟩ := anneau_trois hS h'
+    have k1 : v Place3.un ≠ v Place3.deux := fun e => h1 (congrArg (avec i z) e)
+    have k2 : v Place3.deux ≠ v Place3.trois := fun e => h2 (congrArg (avec i z) e)
+    have k3 : v Place3.trois ≠ v Place3.un := fun e => h3 (congrArg (avec i z) e)
+    rcases q _ _ k1 with ⟨a1, a2⟩ | ⟨a1, a2⟩
+    · rcases q _ _ k2 with ⟨b1, b2⟩ | ⟨b1, b2⟩
+      · exact a2 b1
+      · exact k3 (b2.trans a1.symm)
+    · rcases q _ _ k2 with ⟨b1, b2⟩ | ⟨b1, b2⟩
+      · rcases q _ _ k3 with ⟨c1, c2⟩ | ⟨c1, c2⟩
+        · exact b2 c1
+        · exact a1 c2
+      · exact b1 a2
+  intro h
+  rcases ((trois_facons anneau hS i x y).mp h).2 with ⟨m, hm | hm⟩ | ⟨⟨⟩, hk⟩ | ⟨⟨⟩, v, _, hk⟩
+  · exact hx m hm
+  · exact hy m hm
+  · exact hk ⟨fun h1 => absurd h1 (jamais x fun _ => none),
+      fun h1 => absurd h1 (jamais y fun _ => none)⟩
+  · exact hk ⟨fun h1 => absurd h1 (jamais x v), fun h1 => absurd h1 (jamais y v)⟩
+
+/-- Deux marques y suffisent : elles séparent les points d'un arc de ceux de l'autre. -/
+theorem anneau_coupe {M S : Type} {rM : Relations (fun _ : Unit => Place3) M}
+    {r : Relations (fun _ : Unit => Place3) S} (hS : anneau.admet S r) (i : Passage rM r)
+    {x y : S} {m n : M} (hx : r () (triple (i.vers m) x (i.vers n)))
+    (hy : r () (triple (i.vers n) y (i.vers m))) :
+    ∃ c : Coupe anneau rM, c.P.vaut S r i x ∧ c.Q.vaut S r i y := by
+  have h1 : ¬ r () (triple (i.vers m) y (i.vers n)) := hS.2.1 _ _ _ hy
+  refine (trois_facons anneau hS i x y).mpr ⟨fun e => h1 (e ▸ hx), Or.inr (Or.inr
+    ⟨(), triple (some m) none (some n), ⟨Place3.un, m, rfl⟩, fun h => h1 ?_⟩)⟩
+  have ex : avec i x ∘ triple (some m) none (some n) = triple (i.vers m) x (i.vers n) :=
+    triple_vers _ _ _ _
+  have ey : avec i y ∘ triple (some m) none (some n) = triple (i.vers m) y (i.vers n) :=
+    triple_vers _ _ _ _
+  rw [ex, ey] at h
+  exact h.mp hx
+
+/-! ### Une loi qui ferme des places -/
+
+/-- La loi d'une série où des membres peuvent se suivre immédiatement. La relation `false` est
+« avant ». La relation `true` est « juste avant » : si elle vaut de x et de y, x est avant y, et
+rien ne peut venir entre eux. -/
+def serie : Loi (fun _ : Bool => Bool) where
+  admet := fun S r => (∀ x : S, ¬ r false (paire x x)) ∧
+    (∀ x y : S, r true (paire x y) → r false (paire x y)) ∧
+    ∀ x y z : S, r true (paire x y) → ¬ (r false (paire x z) ∧ r false (paire z y))
+  parties := by
+    intro S T r r' f h
+    have e : ∀ k x y, r k (paire x y) ↔ r' k (paire (f.vers x) (f.vers y)) := by
+      intro k x y
+      rw [← paire_vers]
+      exact f.garde k (paire x y)
+    exact ⟨fun x hx => h.1 _ ((e false x x).mp hx),
+      fun x y h1 => (e false x y).mpr (h.2.1 _ _ ((e true x y).mp h1)),
+      fun x y z h1 h2 => h.2.2 _ _ (f.vers z) ((e true x y).mp h1)
+        ⟨(e false x z).mp h2.1, (e false z y).mp h2.2⟩⟩
+
+/-- Une telle série, prise en général, ne se coupe pas non plus tant que rien n'est marqué. -/
+theorem serie_indivisible {M : Type} [IsEmpty M] (rM : Relations (fun _ : Bool => Bool) M) :
+    Indivisible serie rM := by
+  refine (indivisible_ssi_semblables serie rM).mpr fun S T r r' hS hT _ _ x y k => ?_
+  rw [paire_soi, paire_soi]
+  cases k with
+  | false => exact ⟨fun h => absurd h (hS.1 x), fun h => absurd h (hT.1 y)⟩
+  | true => exact ⟨fun h => absurd (hS.2.1 x x h) (hS.1 x), fun h => absurd (hT.2.1 y y h) (hT.1 y)⟩
+
+/-- Mais il n'y a plus de place entre deux membres qui se suivent, à aucun stade ultérieur. -/
+theorem serie_sans_place {M S : Type} {rM : Relations (fun _ : Bool => Bool) M}
+    {r : Relations (fun _ : Bool => Bool) S} (hS : serie.admet S r) (i : Passage rM r) {m n : M}
+    (h : rM true (paire m n)) (z : S) :
+    ¬ (r false (paire (i.vers m) z) ∧ r false (paire z (i.vers n))) := by
+  have h1 := (i.garde true (paire m n)).mp h
+  rw [paire_vers] at h1
+  exact hS.2.2 _ _ z h1
 
 end LoiGenerale
