@@ -1,3 +1,7 @@
+import PeirceLean.Cadres.SansAxiome
+import PeirceLean.Cadres.Extensif
+import PeirceLean.Cadres.Qualites
+import PeirceLean.Cadres.Marques
 import PeirceLean.Outils.Rang
 import PeirceLean.Outils.Germes
 import PeirceLean.Multitudes.Cardinaux

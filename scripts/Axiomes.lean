@@ -39,5 +39,15 @@ run_cmd do
   let fautes := axiomes.filter (fun a => !permis.contains a)
   unless fautes.isEmpty do
     throwError "axiomes non permis : {fautes.toList.take 20}"
+  -- Le noyau commun à tous les cadres ne doit employer aucun axiome.
+  let mut noyau : Array Name := #[]
+  for (m, d) in env.header.moduleNames.zip env.header.moduleData do
+    if m == `PeirceLean.Cadres.SansAxiome then
+      noyau := noyau ++ d.constNames
+  if noyau.isEmpty then throwError "le noyau sans axiome est introuvable"
+  let (_, (_, axiomesNoyau)) := (noyau.forM (parcourir env)).run ({}, #[])
+  unless axiomesNoyau.isEmpty do
+    throwError "le noyau emploie des axiomes : {axiomesNoyau.toList}"
+  logInfo m!"noyau commun : {noyau.size} déclarations, aucun axiome."
   logInfo m!"{noms.size} déclarations du dépôt, {vus.size} avec ce dont elles dépendent. {
     ""}Axiomes : {axiomes.toList}."
