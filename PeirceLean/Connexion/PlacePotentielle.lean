@@ -69,7 +69,7 @@ au sens de CP 5.505 (voir `Cohesion.point_general`). -/
 theorem point_general (L : LigneCohesive H A) {a b : A} (hab : L.avant a b = ⊤) :
     ∃ x y, L.avant x b = ⊤ ∧ L.avant x y ⊔ L.avant y b = ⊤ ∧ L.avant x y ≠ ⊤ ∧
       L.avant y b ≠ ⊤ ∧ L.avant x y ⊓ L.avant y b ≠ ⊥ := by
-  haveI : Nontrivial H := ⟨⊥, ⊤, L.distinguer⟩
+  have : Nontrivial H := ⟨⊥, ⊤, L.distinguer⟩
   exact Cohesion.point_general L.identite (indivisible L) L.avant L.irrefl L.compare
     (identiques_ou_ordonnes L) hab
 
@@ -580,8 +580,9 @@ noncomputable def etage : LigneCohesive (Opens ℝ) C(ℝ, ℝ) where
       fun b hb => (avant_top x b).mpr (h2 b hb)⟩
   separe f g h := by
     ext t
+    have h' : ident f g = ⊤ := h
     have h1 : t ∈ ident f g := by
-      rw [h]
+      rw [h']
       exact Opens.mem_top t
     have h2 : t ∈ interior {t : ℝ | f t = g t} := h1
     exact interior_subset h2

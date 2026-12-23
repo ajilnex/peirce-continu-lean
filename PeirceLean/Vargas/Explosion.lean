@@ -137,7 +137,7 @@ end Eclats
 /-! ### Mais pas de place entre deux groupes de lieux -/
 
 /-- Le lieu de longueur 1 dont l'unique terme est r. -/
-def seul (r : ℝ) : Lieu ℝ where
+def seul {R : Type} [Inhabited R] (r : R) : Lieu R where
   len := 1
   val γ := if γ = 0 then r else default
   len_pos := zero_lt_one
@@ -148,7 +148,7 @@ def seul (r : ℝ) : Lieu ℝ where
       exact absurd h (not_le.mpr zero_lt_one)
     simp [h0]
 
-theorem seul_val (r : ℝ) : (seul r).val 0 = r := by
+theorem seul_val {R : Type} [Inhabited R] (r : R) : (seul r).val 0 = r := by
   show (if (0 : Ordinal.{0}) = 0 then r else default) = r
   simp
 

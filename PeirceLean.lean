@@ -19,6 +19,7 @@ import PeirceLean.Vargas.Fini
 import PeirceLean.Vargas.Ordinal
 import PeirceLean.Vargas.Borne
 import PeirceLean.Vargas.Explosion
+import PeirceLean.Vargas.Coupure
 import PeirceLean.Place.Insertion
 import PeirceLean.Place.Ligne
 import PeirceLean.Place.Hachoir

@@ -185,7 +185,7 @@ theorem point_general [Nontrivial H] (I : Identite H A) (hI : Indivisible I) (av
   by_contra h
   rw [not_or] at h
   refine hno ⟨x, y, hx, hxy, h.1, h.2, fun h0 => ?_⟩
-  haveI : Nonempty A := ⟨a⟩
+  have : Nonempty A := ⟨a⟩
   rcases indivisible_connexe I hI _ _ hxy h0 with h1 | h1
   · exact h.1 h1
   · exact h.2 h1
