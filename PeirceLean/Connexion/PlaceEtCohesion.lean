@@ -365,7 +365,7 @@ theorem indivisible : Cohesion.Indivisible identite := by
   have dich : ∀ x, P x = ⊤ ∨ Q x = ⊤ := fun x => degre_connexe (htop x) (hbot x)
   by_contra hno
   rw [not_or] at hno
-  push_neg at hno
+  push Not at hno
   obtain ⟨⟨x, hx⟩, ⟨y, hy⟩⟩ := hno
   have hQx : Q x = ⊤ := (dich x).resolve_left hx
   have hPy : P y = ⊤ := (dich y).resolve_right hy

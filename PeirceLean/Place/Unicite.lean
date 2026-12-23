@@ -33,9 +33,15 @@ theorem placer (hM : PlaceEntre M) (S : Set (L × M)) [Small.{0} S]
   by_cases h : ∃ c ∈ S, c.1 = x
   · obtain ⟨c, hc, rfl⟩ := h
     exact ⟨c.2, fun d hd => hS d hd c hc⟩
-  · push_neg at h
-    haveI : Small.{0} {c | c ∈ S ∧ c.1 < x} := small_subset (fun c hc => hc.1 : _ ⊆ S)
-    haveI : Small.{0} {c | c ∈ S ∧ x < c.1} := small_subset (fun c hc => hc.1 : _ ⊆ S)
+  · push Not at h
+    have s1 : {c : L × M | c ∈ S ∧ c.1 < x} ⊆ S := by
+      rintro c ⟨hc, -⟩
+      exact hc
+    have s2 : {c : L × M | c ∈ S ∧ x < c.1} ⊆ S := by
+      rintro c ⟨hc, -⟩
+      exact hc
+    have : Small.{0} {c : L × M | c ∈ S ∧ c.1 < x} := small_subset s1
+    have : Small.{0} {c : L × M | c ∈ S ∧ x < c.1} := small_subset s2
     obtain ⟨y, h1, h2⟩ := hM.petits (Prod.snd '' {c | c ∈ S ∧ c.1 < x})
       (Prod.snd '' {c | c ∈ S ∧ x < c.1}) (by
         rintro _ ⟨c, ⟨hc, hcx⟩, rfl⟩ _ ⟨d, ⟨hd, hdx⟩, rfl⟩
@@ -93,7 +99,7 @@ theorem prolongement (hL : PlaceEntre L) (hM : PlaceEntre M)
     refine ⟨wf.fix F, fun p hp => ?_⟩
     have h1 : wf.fix F p = Classical.choose hp := by
       rw [wf.fix_eq F p]
-      exact dif_pos hp
+      exact dite_eq_left hp
     rw [h1]
     exact Classical.choose_spec hp
   have key : ∀ p, Bon p (f p) ∧ (∀ i, Compatible (u i, v i) (f p)) ∧
@@ -103,11 +109,11 @@ theorem prolongement (hL : PlaceEntre L) (hM : PlaceEntre M)
     | _ p ih =>
       apply hf
       let S : Set (L × M) := Set.range (fun i => (u i, v i)) ∪ f '' {q | j q < j p}
-      haveI : Small.{0} {q | j q < j p} := by
+      have : Small.{0} {q | j q < j p} := by
         refine small_of_injective (β := Set.Iio (j p)) (f := fun q => ⟨j q.1, q.2⟩) ?_
         intro q q' h
         exact Subtype.ext (j.injective (congrArg Subtype.val h))
-      haveI : Small.{0} S := inferInstanceAs (Small.{0}
+      have : Small.{0} S := inferInstanceAs (Small.{0}
         (Set.range (fun i => (u i, v i)) ∪ f '' {q | j q < j p} : Set (L × M)))
       have hS : ∀ c ∈ S, ∀ d ∈ S, Compatible c d := by
         rintro c (⟨i, rfl⟩ | ⟨q, hq, rfl⟩) d (⟨i', rfl⟩ | ⟨q', hq', rfl⟩)

@@ -62,7 +62,7 @@ def eclat (rang : P → Ordinal.{0}) (κ : Ordinal.{0}) (hκ : ∀ p, rang p < �
     Lieu R where
   len := κ
   val γ := if γ < κ then (if ∃ q, rang q = γ ∧ q ≤ p then b else a) else default
-  len_pos := lt_of_le_of_lt (by first | exact zero_le | exact zero_le _) (hκ p)
+  len_pos := lt_of_le_of_lt zero_le (hκ p)
   val_eq γ h := by simp [not_lt.mpr h]
 
 open Classical in
@@ -70,7 +70,7 @@ theorem eclat_val (rang : P → Ordinal.{0}) (κ : Ordinal.{0}) (hκ : ∀ p, ra
     (p : P) {γ : Ordinal.{0}} (hγ : γ < κ) :
     (eclat rang κ hκ a b p).val γ = if ∃ q, rang q = γ ∧ q ≤ p then b else a := by
   show (if γ < κ then (if ∃ q, rang q = γ ∧ q ≤ p then b else a) else default) = _
-  simp only [hγ, if_true]
+  simp only [hγ, ite_true]
 
 theorem eclat_lt {rang : P → Ordinal.{0}} (hinj : Function.Injective rang) {κ : Ordinal.{0}}
     (hκ : ∀ p, rang p < κ) {a b : R} (hab : a < b) {p q : P} (hpq : p < q) :
@@ -86,7 +86,7 @@ theorem eclat_lt {rang : P → Ordinal.{0}} (hinj : Function.Injective rang) {κ
       rw [hinj hr] at hrp
       exact absurd hpq (not_lt.mpr hrp)
     have h2 : ∃ r, rang r = rang q ∧ r ≤ q := ⟨q, rfl, le_rfl⟩
-    simp only [h1, h2, if_true, if_false]
+    simp only [h1, h2, ite_true, ite_false]
     exact ne_of_lt hab
   obtain ⟨γ, ⟨hγκ, hγ⟩, hmin⟩ := WellFounded.has_min (wellFounded_lt (α := Ordinal.{0})) S hS
   refine ⟨γ, hγκ, hγκ, fun δ hδ => ?_, ?_⟩
@@ -97,12 +97,12 @@ theorem eclat_lt {rang : P → Ordinal.{0}} (hinj : Function.Injective rang) {κ
     · have h2 : ∃ r, rang r = γ ∧ r ≤ q := by
         obtain ⟨r, hr, hrp⟩ := h1
         exact ⟨r, hr, hrp.trans hpq.le⟩
-      simp only [h1, h2, if_true] at hγ
+      simp only [h1, h2, ite_true] at hγ
       exact absurd rfl hγ
     · by_cases h2 : ∃ r, rang r = γ ∧ r ≤ q
-      · simp only [h1, h2, if_true, if_false]
+      · simp only [h1, h2, ite_true, ite_false]
         exact hab
-      · simp only [h1, h2, if_false] at hγ
+      · simp only [h1, h2, ite_false] at hγ
         exact absurd rfl hγ
 
 /-- L'explosion d'un point (RLT 160). Un lieu x peut éclater en autant de lieux qu'on veut,
@@ -152,11 +152,8 @@ theorem seul_val (r : ℝ) : (seul r).val 0 = r := by
   show (if (0 : Ordinal.{0}) = 0 then r else default) = r
   simp
 
-theorem lt_un {γ : Ordinal.{0}} (h : γ < 1) : γ = 0 := by
-  first
-  | exact Ordinal.lt_one_iff_zero.mp h
-  | exact Order.lt_one_iff.mp h
-  | simpa using h
+theorem lt_un {γ : Ordinal.{0}} (h : γ < 1) : γ = 0 :=
+  Order.lt_one_iff.mp h
 
 /-- Entre le lieu 0 et les lieux 1, 1/2, 1/3, …, il n'y a aucun lieu : l'ordre de Vargas ne
 laisse pas toujours de place *entre* des lieux déjà marqués. -/
@@ -166,7 +163,7 @@ theorem pas_de_place_entre :
   constructor
   · intro n
     refine ⟨0, zero_lt_one, zero_lt_one, fun δ hδ => ?_, ?_⟩
-    · exact absurd hδ (not_lt.mpr (by first | exact zero_le | exact zero_le _))
+    · exact absurd hδ (not_lt.mpr zero_le)
     · rw [seul_val, seul_val]
       positivity
   · rintro ⟨z, ⟨γ, hγ, -, -, h1⟩, h2⟩

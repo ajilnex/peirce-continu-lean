@@ -24,9 +24,9 @@ theorem partie_ouverte (U : Partie X) : IsOpen U.1 := by
 /-- La trace d'une partie sur l'espace coupé. -/
 def trace (hD : IsOpen D) (U : Partie X) : Partie D :=
   ⟨Subtype.val ⁻¹' U.1, by
-    have ho : IsOpenMap (Subtype.val : D → X) := hD.isOpenMap_subtype_val
-    rw [← ho.preimage_closure_eq_closure_preimage continuous_subtype_val,
-      ← ho.preimage_interior_eq_interior_preimage continuous_subtype_val, U.2]⟩
+    have ho : IsOpenMap (Subtype.val : D → X) := hD.isOpenMap_subtypeVal
+    rw [← ho.preimage_closure_eq_closure_preimage continuous_subtypeVal,
+      ← ho.preimage_interior_eq_interior_preimage continuous_subtypeVal, U.2]⟩
 
 /-- Le recollement : une partie de l'espace coupé redonne une partie de l'espace entier. -/
 def recolle (V : Partie D) : Partie X :=
@@ -34,10 +34,10 @@ def recolle (V : Partie D) : Partie X :=
 
 theorem trace_recolle (hD : IsOpen D) (V : Partie D) : trace hD (recolle V) = V := by
   apply Subtype.ext
-  have ho : IsOpenMap (Subtype.val : D → X) := hD.isOpenMap_subtype_val
+  have ho : IsOpenMap (Subtype.val : D → X) := hD.isOpenMap_subtypeVal
   show Subtype.val ⁻¹' (interior (closure (Subtype.val '' V.1))) = V.1
-  rw [ho.preimage_interior_eq_interior_preimage continuous_subtype_val,
-    ho.preimage_closure_eq_closure_preimage continuous_subtype_val,
+  rw [ho.preimage_interior_eq_interior_preimage continuous_subtypeVal,
+    ho.preimage_closure_eq_closure_preimage continuous_subtypeVal,
     preimage_image_eq _ Subtype.val_injective, V.2]
 
 theorem trace_le_iff (hD : IsOpen D) (hd : Dense D) (U V : Partie X) :

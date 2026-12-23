@@ -25,9 +25,4 @@ theorem rationnels_non_isomorphes_aux_reels : IsEmpty (ℚ ≃o ℝ) := ⟨fun e
 -/
 theorem echelle_de_peirce_depassee (n : ℕ) :
     Cardinal.beth n < Cardinal.beth Ordinal.omega0 :=
-  Cardinal.beth_strictMono (by
-    first
-    | exact Ordinal.natCast_lt_omega0 n
-    | exact Ordinal.nat_lt_omega0 n
-    | exact Ordinal.lt_omega0.2 ⟨n, rfl⟩
-    | simp)
+  Cardinal.beth_strictMono (Ordinal.natCast_lt_omega0 n)

@@ -179,7 +179,7 @@ theorem reunion_toujours_depassee [Nontrivial H] (I : Identite H A) (κ : ℕ �
       Cardinal.sum_lt_prod _ _ fun n => (hκ n).trans_le (hcard (n + 1))
     rw [Cardinal.mk_pi] at h1
     exact absurd (hA.trans_lt h2) (not_lt.mpr h1)
-  · push_neg at h
+  · push Not at h
     obtain ⟨w, hw, hind⟩ := h
     obtain ⟨Q, cl, -, hcl, F, hF⟩ := classes_donnent_sous_collection I w hw
       fun x y hx hy hx0 hy0 => hind x y hx hy hx0 hy0

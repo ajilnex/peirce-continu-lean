@@ -19,7 +19,7 @@ theorem autant_que_les_ordinaux {L : Type 1} (hL : ¬ Small.{0} L)
   have hb : ¬ BddAbove (Set.range e) := by
     intro h
     apply hL
-    haveI : Small.{0} (Set.range e) := Ordinal.bddAbove_iff_small.mp h
+    have : Small.{0} (Set.range e) := Ordinal.bddAbove_iff_small.mp h
     exact small_map (Equiv.ofInjective e e.injective)
   exact ⟨(Equiv.ofInjective e e.injective).trans
     (Ordinal.enumOrdOrderIso (Set.range e) hb).symm.toEquiv⟩
@@ -32,14 +32,14 @@ theorem marquages_egaux {L : Type 1} (hL : ¬ Small.{0} L) (pL : Nonempty (L ↪
   obtain ⟨e⟩ := autant_que_les_ordinaux hL pL
   have hborne : ∀ S : Marquage L, ∃ α : Ordinal.{0}, ∀ x ∈ S.1, e x < α := by
     intro S
-    haveI : Small.{0} S.1 := S.2
-    haveI : Small.{0} (e '' S.1) := small_image e S.1
+    have : Small.{0} S.1 := S.2
+    have : Small.{0} (e '' S.1) := small_image e S.1
     obtain ⟨β, hβ⟩ := Ordinal.bddAbove_of_small (s := e '' S.1)
     exact ⟨Order.succ β, fun x hx => Order.lt_succ_of_le (hβ ⟨x, hx, rfl⟩)⟩
   choose r hr using hborne
   have hetage : ∀ α : Ordinal.{0}, Small.{0} {S : Marquage L | r S = α} := by
     intro α
-    haveI : Small.{0} {x : L // e x < α} :=
+    have : Small.{0} {x : L // e x < α} :=
       small_of_injective (β := Set.Iio α) (f := fun x => ⟨e x.1, x.2⟩) fun x y h =>
         Subtype.ext (e.injective (congrArg Subtype.val h))
     refine small_of_injective (β := Set {x : L // e x < α})

@@ -1,7 +1,12 @@
 import Mathlib
 
 /-!
-  Peut-on ranger en ligne la seconde multitude abnumérable ? Enquête E003.
+  Peut-on ranger en ligne la seconde multitude abnumérable, celle des ensembles d'ensembles
+  d'entiers ? Enquête E003.
+
+  Peirce, 1908 (PMSW 214) : « Should further investigation prove that a second-abnumeral
+  multitude can in no way be linearly arranged, my former opinion […] will need modification. »
+  https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=259&passage=Should%20further%20investigation%20prove%20that%20a%20second-abnumeral%20multitude%20can%20in%20no%20way%20be%20linearly%20arranged%2C%20my%20former%20opinion%20that
 -/
 
 open MeasureTheory Set Filter

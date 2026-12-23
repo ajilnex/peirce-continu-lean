@@ -41,10 +41,7 @@ theorem echelle_complete_chez_Zermelo (hcg : HCG) (x : ZFSet.{0})
     · exact ⟨0, by simpa using h⟩
     · obtain ⟨d, rfl⟩ : ∃ d, a = Ordinal.omega0 + d :=
         ⟨a - Ordinal.omega0, (Ordinal.add_sub_cancel_of_le h).symm⟩
-      have hd : d < Ordinal.omega0 := by
-        first
-        | exact (add_lt_add_iff_left _).mp ha
-        | exact (Ordinal.add_lt_add_iff_left _).mp ha
+      have hd : d < Ordinal.omega0 := (add_lt_add_iff_left _).mp ha
       obtain ⟨n, rfl⟩ := Ordinal.lt_omega0.mp hd
       exact ⟨n, le_rfl⟩
   refine ⟨n + 1, ?_⟩
@@ -61,14 +58,7 @@ theorem barreaux_presents (n : ℕ) :
       ZFSet.card (ZFSet.vonNeumann.{0} (Ordinal.omega0 + n)) = Cardinal.beth n := by
   constructor
   · rw [ZFSet.vonNeumann_mem_vonNeumann_iff]
-    have hn : (n : Ordinal.{0}) < Ordinal.omega0 := by
-      first
-      | exact Ordinal.natCast_lt_omega0 n
-      | exact Ordinal.lt_omega0.2 ⟨n, rfl⟩
-      | simp
-    first
-    | exact (add_lt_add_iff_left _).mpr hn
-    | exact (Ordinal.add_lt_add_iff_left _).mpr hn
+    exact (add_lt_add_iff_left _).mpr (Ordinal.natCast_lt_omega0 n)
   · rw [ZFSet.card_vonNeumann, Cardinal.beth_eq_preBeth]
 
 end Echelle

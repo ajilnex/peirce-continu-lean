@@ -45,7 +45,7 @@ theorem droite_toute_partie_a_des_parties (U : Opens ℝ) (hU : U ≠ ⊥) :
     intro h
     have h' : x + ε / 2 ∈ ((⊥ : Opens ℝ) : Set ℝ) := by rw [← h]; exact hy
     simp at h'
-  · refine lt_of_le_of_ne (SetLike.coe_subset_coe.mp Set.diff_subset) ?_
+  · refine lt_of_le_of_ne (SetLike.coe_subset_coe.mp Set.sdiff_subset) ?_
     intro h
     have h' : x ∈ (V : Set ℝ) := by rw [h]; exact hx
     exact h'.2 rfl

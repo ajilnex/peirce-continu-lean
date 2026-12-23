@@ -51,7 +51,7 @@ theorem pas_de_point {B : Type*} [CompleteBooleanAlgebra B]
     · exact h
     · exfalso
       rw [hm, compl_sInf', map_sSup] at h
-      simp only [sSup_Prop_eq, Set.mem_image, Set.mem_setOf_eq] at h
+      simp only [sSup_Prop_eq, Set.mem_image, Set.mem_ofPred_eq] at h
       obtain ⟨q, ⟨c, ⟨a, ha, rfl⟩, rfl⟩, hq⟩ := h
       exact hcontra a ha hq
   have hm0 : m ≠ ⊥ := by

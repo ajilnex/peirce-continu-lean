@@ -86,7 +86,7 @@ theorem ligne_a_de_la_place : PlaceEntre Ligne := by
     by_cases h : ∀ δ < α, y δ = s δ
     · exact Or.inl h
     · right
-      push_neg at h
+      push Not at h
       obtain ⟨δ0, hδ0, hne0⟩ := h
       obtain ⟨γ, ⟨hγ, hne⟩, hmin⟩ := wf.has_min {γ | γ < α ∧ y γ ≠ s γ} ⟨δ0, hδ0, hne0⟩
       refine ⟨γ, hγ, fun δ hδ => ?_, hne⟩

@@ -26,7 +26,7 @@ theorem existe_rang_etages {X : Type 1} (r : X → Ordinal.{0})
   have hR : ∀ α : Ordinal.{0}, ∃ R : X → Ordinal.{0},
       ∀ x y, r x = α → r y = α → R x = R y → x = y := by
     intro α
-    haveI := h α
+    have := h α
     obtain ⟨rang, -, hinj, -⟩ := existe_rang (Shrink.{0} {x | r x = α})
     refine ⟨fun x => if hx : r x = α then rang (equivShrink {x | r x = α} ⟨x, hx⟩) else 0, ?_⟩
     intro x y hx hy hxy

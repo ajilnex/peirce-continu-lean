@@ -19,40 +19,24 @@ namespace VargasOrdinal
 
 noncomputable section
 
-/-! Outils sur les ordinaux, écrits de façon à résister aux renommages de Mathlib. -/
+/-! Outils sur les ordinaux. -/
 
-theorem le_add_droite (a b : Ordinal.{0}) : a ≤ a + b := by
-  first
-  | exact Ordinal.le_add_right a b
-  | exact le_self_add
-  | simp
+theorem le_add_droite (a b : Ordinal.{0}) : a ≤ a + b := le_self_add
 
-theorem add_le_iff (a b c : Ordinal.{0}) : a + b ≤ a + c ↔ b ≤ c := by
-  first
-  | exact Ordinal.add_le_add_iff_left a
-  | exact add_le_add_iff_left a
+theorem add_le_iff (a b c : Ordinal.{0}) : a + b ≤ a + c ↔ b ≤ c :=
+  add_le_add_iff_left a
 
-theorem add_lt_iff (a b c : Ordinal.{0}) : a + b < a + c ↔ b < c := by
-  first
-  | exact Ordinal.add_lt_add_iff_left a
-  | exact add_lt_add_iff_left a
+theorem add_lt_iff (a b c : Ordinal.{0}) : a + b < a + c ↔ b < c :=
+  add_lt_add_iff_left a
 
-theorem add_sub_le (a b : Ordinal.{0}) (h : a ≤ b) : a + (b - a) = b := by
-  first
-  | exact Ordinal.add_sub_cancel_of_le h
-  | exact add_tsub_cancel_of_le h
+theorem add_sub_le (a b : Ordinal.{0}) (h : a ≤ b) : a + (b - a) = b :=
+  Ordinal.add_sub_cancel_of_le h
 
-theorem add_sub_gauche (a b : Ordinal.{0}) : a + b - a = b := by
-  first
-  | exact Ordinal.add_sub_cancel a b
-  | exact add_tsub_cancel_left a b
-  | simp
+theorem add_sub_gauche (a b : Ordinal.{0}) : a + b - a = b :=
+  Ordinal.add_sub_cancel a b
 
-theorem sub_le_soi (a b : Ordinal.{0}) : a - b ≤ a := by
-  first
-  | exact Ordinal.sub_le_self a b
-  | exact tsub_le_self
-  | simp
+theorem sub_le_soi (a b : Ordinal.{0}) : a - b ≤ a :=
+  Ordinal.sub_le_self a b
 
 variable {R : Type} [LinearOrder R] [Inhabited R]
 
@@ -108,7 +92,7 @@ def concat (x z : Lieu R) : Lieu R where
   val_eq γ h := by
     have h1 : x.len ≤ γ := le_trans (le_add_droite _ _) h
     show (if γ < x.len then x.val γ else z.val (γ - x.len)) = default
-    rw [if_neg (not_lt.mpr h1)]
+    rw [ite_eq_right (not_lt.mpr h1)]
     apply z.val_eq
     rw [← add_sub_le _ _ h1] at h
     exact (add_le_iff _ _ _).mp h
@@ -116,12 +100,12 @@ def concat (x z : Lieu R) : Lieu R where
 theorem concat_len (x z : Lieu R) : (concat x z).len = x.len + z.len := rfl
 
 theorem concat_val_lt {x z : Lieu R} {γ : Ordinal.{0}} (h : γ < x.len) :
-    (concat x z).val γ = x.val γ := if_pos h
+    (concat x z).val γ = x.val γ := ite_eq_left h
 
 theorem concat_val_add (x z : Lieu R) (δ : Ordinal.{0}) :
     (concat x z).val (x.len + δ) = z.val δ := by
   show (if x.len + δ < x.len then x.val (x.len + δ) else z.val (x.len + δ - x.len)) = z.val δ
-  rw [if_neg (not_lt.mpr (le_add_droite _ _)), add_sub_gauche]
+  rw [ite_eq_right (not_lt.mpr (le_add_droite _ _)), add_sub_gauche]
 
 /-- Ce qui reste de y une fois retiré son début x. -/
 def reste (x y : Lieu R) (h : x.len < y.len) : Lieu R where
@@ -129,11 +113,7 @@ def reste (x y : Lieu R) (h : x.len < y.len) : Lieu R where
   val δ := y.val (x.len + δ)
   len_pos := by
     by_contra h0
-    have h0' : y.len - x.len = 0 := by
-      first
-      | exact Ordinal.le_zero.mp (not_lt.mp h0)
-      | exact le_antisymm (not_lt.mp h0) (Ordinal.zero_le _)
-      | exact nonpos_iff_eq_zero.mp (not_lt.mp h0)
+    have h0' : y.len - x.len = 0 := nonpos_iff_eq_zero.mp (not_lt.mp h0)
     have h2 := add_sub_le x.len y.len h.le
     rw [h0', add_zero] at h2
     exact absurd h2 (ne_of_lt h)
@@ -245,22 +225,14 @@ theorem homogeneite (x y : Lieu R) :
 de l'univers des ensembles `Type`). -/
 theorem supermultitude : ¬ Small.{0} (Lieu R) := by
   intro hs
-  let f : Ordinal.{0} → Lieu R := fun α => Lieu.const (α + 1) (by
-    first
-    | exact Ordinal.add_one_pos α
-    | exact lt_of_lt_of_le zero_lt_one (by simp)
-    | simp)
+  let f : Ordinal.{0} → Lieu R := fun α => Lieu.const (α + 1)
+    (lt_of_lt_of_le zero_lt_one (by simp))
   have hf : Function.Injective f := by
     intro α β h
     have h' : α + 1 = β + 1 := congrArg Lieu.len h
-    first
-    | exact Order.succ_injective (by rwa [Ordinal.add_one_eq_succ, Ordinal.add_one_eq_succ] at h')
-    | exact Order.succ_injective (by simpa [Order.succ_eq_add_one] using h')
-    | simpa using h'
+    exact Order.succ_injective (by simpa [Order.succ_eq_add_one] using h')
   have : Small.{0} Ordinal.{0} := small_of_injective hf
-  first
-  | exact not_small_ordinal.{0, 0} this
-  | exact Ordinal.not_small_ordinal this
+  exact not_small_ordinal.{0, 0} this
 
 /-! Le modèle borné 𝒞_{<b} : les lieux de longueur < b. -/
 

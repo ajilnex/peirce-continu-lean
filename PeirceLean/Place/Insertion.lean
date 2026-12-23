@@ -74,7 +74,7 @@ theorem place_pour_toute_multitude {L : Type 1} [LinearOrder L] (hL : PlaceEntre
           fun q hq hqp => hx2 (Sum.inr ⟨q, hq, hqp⟩)⟩
       have hval : f p = Classical.choose hex := by
         rw [hf p]
-        exact dif_pos hex
+        exact dite_eq_left hex
       rw [hval]
       exact Classical.choose_spec hex
   refine ⟨f, ?_, fun i p => (key p).1 i, fun p j => (key p).2.1 j⟩

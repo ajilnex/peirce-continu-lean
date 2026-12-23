@@ -27,3 +27,5 @@ jobs:
         run: lake exe cache get
       - name: Vérifier les preuves
         run: lake build
+      - name: Contrôler les axiomes
+        run: lake env lean scripts/Axiomes.lean

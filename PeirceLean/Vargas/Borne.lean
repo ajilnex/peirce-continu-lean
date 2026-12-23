@@ -93,10 +93,7 @@ theorem reflexif_ssi_clos (b : Ordinal.{0}) :
     have hle : b ≤ a + c := not_lt.mp hlt
     have ha0 : 0 < a := by
       by_contra h0
-      have h0' : a = 0 := by
-        first
-        | exact nonpos_iff_eq_zero.mp (not_lt.mp h0)
-        | exact Ordinal.le_zero.mp (not_lt.mp h0)
+      have h0' : a = 0 := nonpos_iff_eq_zero.mp (not_lt.mp h0)
       rw [h0', zero_add] at hle
       exact absurd hc (not_lt.mpr hle)
     have hx : (Lieu.const (R := R) a ha0).len < b := ha

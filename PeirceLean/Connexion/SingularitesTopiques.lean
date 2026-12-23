@@ -65,7 +65,7 @@ theorem extremite_singuliere {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1 / 2) :
   have hB : IsPreconnected ({x : Icc (0 : ℝ) 1 | 1 / 2 - ε < x.1 ∧ x.1 < 1 / 2 + ε}ᶜ) := by
     rw [← hh, ← image_compl_eq h.bijective]
     exact hA.image h h.continuous.continuousOn
-  have hC := hB.image Subtype.val continuous_subtype_val.continuousOn
+  have hC := hB.image Subtype.val continuous_subtypeVal.continuousOn
   have hz : (0 : ℝ) ∈ (Subtype.val '' ({x : Icc (0 : ℝ) 1 |
       1 / 2 - ε < x.1 ∧ x.1 < 1 / 2 + ε}ᶜ) : Set ℝ) := by
     refine ⟨⟨0, le_rfl, zero_le_one⟩, ?_, rfl⟩
