@@ -41,7 +41,7 @@ def Semblables (F : Set K) (x y : K) : Prop := SansAxiome.SemblablesPour (Admise
 
 /-- Deux points sont exactement semblables si et seulement si une transformation, qui laisse les
 marques en place, amène l'un sur l'autre. -/
-theorem semblables_ssi_echange {F : Set K} {x y : K} :
+theorem semblables_ssi_deplacement {F : Set K} {x y : K} :
     Semblables F x y ↔ ∃ g : K ≃o K, Fixe F g ∧ g x = y := by
   constructor
   · intro h
@@ -91,7 +91,7 @@ theorem distinct_une_fois_marque {F : Set K} {m x : K} (hm : m ∈ F) (h : Sembl
 semblables, que ce système soit fait de nombres ou d'autre chose. -/
 theorem sans_correspondance {D : Type*} {F : Set K} {x y : K} (h : Semblables F x y)
     (f : K → D) (hf : ∀ g : K ≃o K, Fixe F g → ∀ z, f (g z) = f z) : f x = f y := by
-  obtain ⟨g, hg, rfl⟩ := semblables_ssi_echange.mp h
+  obtain ⟨g, hg, rfl⟩ := semblables_ssi_deplacement.mp h
   exact (hf g hg x).symm
 
 end Ordre
@@ -184,12 +184,12 @@ theorem deplacer {l x y r : K} (hlx : l < x) (hxr : x < r) (hly : l < y) (hyr : 
 theorem semblables_sans_marque_entre {F : Set K} {l r x y : K} (hF : ∀ m ∈ F, m ≤ l ∨ r ≤ m)
     (hx : l < x ∧ x < r) (hy : l < y ∧ y < r) : Semblables F x y := by
   obtain ⟨g, h1, h2⟩ := deplacer hx.1 hx.2 hy.1 hy.2
-  exact semblables_ssi_echange.mpr ⟨g, fun m hm => h2 m (hF m hm), h1⟩
+  exact semblables_ssi_deplacement.mpr ⟨g, fun m hm => h2 m (hF m hm), h1⟩
 
 /-- « per se, they are all exactly alike » (CP 3.568) : sans aucune marque, tous les points de la
 ligne sont exactement semblables. -/
 theorem tous_semblables (x y : K) : Semblables (∅ : Set K) x y :=
-  semblables_ssi_echange.mpr
+  semblables_ssi_deplacement.mpr
     ⟨OrderIso.addRight (y - x), fun m hm => absurd hm (Set.notMem_empty m), by simp⟩
 
 /-- Sans aucune marque, on ne peut pas couper la ligne. -/

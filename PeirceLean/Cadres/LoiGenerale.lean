@@ -242,11 +242,11 @@ theorem indivisible_ssi_semblables (L : Loi a) {M : Type} [IsEmpty M] (rM : Rela
       rcases c.tout Unit ρ hρ j () with h1 | h1
       · refine Or.inl fun T r' hT i' y => ?_
         have h2 := c.P.persiste Unit T ρ r' hρ hT j (g T r' hT i' y) () h1
-        rw [e] at h2
+        rw [e T r' hT i' y] at h2
         exact h2
       · refine Or.inr fun T r' hT i' y => ?_
         have h2 := c.Q.persiste Unit T ρ r' hρ hT j (g T r' hT i' y) () h1
-        rw [e] at h2
+        rw [e T r' hT i' y] at h2
         exact h2
     · exact Or.inl fun S r hS i x => absurd ⟨S, r, hS, i, x, trivial⟩ h0
 
