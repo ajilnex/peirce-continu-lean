@@ -127,3 +127,4 @@ Statut : close — confiance : moyenne
   - J'avais lu dans RLT 160 (« Men will say this is self-contradictory ») une demande de preuve pour les individus indistincts. La phrase porte sur l'explosion d'un point en plusieurs. Elle est maintenant traitée dans E011.
 - 2026-12-23 : close. Trois sens de « non distincts » séparés ; textes de 1897 ajoutés.
 - 2026-12-23 : étape 8 refaite, étapes 9 et 10 ajoutées, après lecture du manuscrit 787 (mai 1896). L'ancienne étape 8 disait que la question n'était pas formalisée. Elle l'est maintenant. Textes de 1900 et Dipert (1997) ajoutés.
+- 2026-12-23 : [E015](E015-quel-cadre.md) montre que l'identité graduée est l'une des deux branches de l'alternative de 1903. L'autre, sans points donnés, est dans [E017](E017-loi-de-relation-en-general.md).

@@ -502,10 +502,10 @@ theorem anneau_coupe {M S : Type} {rM : Relations (fun _ : Unit => Place3) M}
 /-! ### Une loi qui ferme des places -/
 
 /-- La loi d'une série où des membres peuvent se suivre immédiatement. La relation `false` est
-« avant ». La relation `true` est « juste avant » : si elle vaut de x et de y, x est avant y, et
-rien ne peut venir entre eux. -/
+« avant », et range les membres en ligne. La relation `true` est « juste avant » : si elle vaut de
+x et de y, x est avant y, et rien ne peut venir entre eux. -/
 def serie : Loi (fun _ : Bool => Bool) where
-  admet := fun S r => (∀ x : S, ¬ r false (paire x x)) ∧
+  admet := fun S r => ligne.admet S (fun _ => r false) ∧
     (∀ x y : S, r true (paire x y) → r false (paire x y)) ∧
     ∀ x y z : S, r true (paire x y) → ¬ (r false (paire x z) ∧ r false (paire z y))
   parties := by
@@ -514,10 +514,12 @@ def serie : Loi (fun _ : Bool => Bool) where
       intro k x y
       rw [← paire_vers]
       exact f.garde k (paire x y)
-    exact ⟨fun x hx => h.1 _ ((e false x x).mp hx),
-      fun x y h1 => (e false x y).mpr (h.2.1 _ _ ((e true x y).mp h1)),
+    refine ⟨?_, fun x y h1 => (e false x y).mpr (h.2.1 _ _ ((e true x y).mp h1)),
       fun x y z h1 h2 => h.2.2 _ _ (f.vers z) ((e true x y).mp h1)
         ⟨(e false x z).mp h2.1, (e false z y).mp h2.2⟩⟩
+    have g : Passage (fun _ : Unit => r false) (fun _ : Unit => r' false) :=
+      ⟨f.vers, f.distinct, fun _ v => f.garde false v⟩
+    exact ligne.parties g h.1
 
 /-- Une telle série, prise en général, ne se coupe pas non plus tant que rien n'est marqué. -/
 theorem serie_indivisible {M : Type} [IsEmpty M] (rM : Relations (fun _ : Bool => Bool) M) :
@@ -525,8 +527,9 @@ theorem serie_indivisible {M : Type} [IsEmpty M] (rM : Relations (fun _ : Bool =
   refine (indivisible_ssi_semblables serie rM).mpr fun S T r r' hS hT _ _ x y k => ?_
   rw [paire_soi, paire_soi]
   cases k with
-  | false => exact ⟨fun h => absurd h (hS.1 x), fun h => absurd h (hT.1 y)⟩
-  | true => exact ⟨fun h => absurd (hS.2.1 x x h) (hS.1 x), fun h => absurd (hT.2.1 y y h) (hT.1 y)⟩
+  | false => exact ⟨fun h => absurd h (hS.1.1 x), fun h => absurd h (hT.1.1 y)⟩
+  | true =>
+    exact ⟨fun h => absurd (hS.2.1 x x h) (hS.1.1 x), fun h => absurd (hT.2.1 y y h) (hT.1.1 y)⟩
 
 /-- Mais il n'y a plus de place entre deux membres qui se suivent, à aucun stade ultérieur. -/
 theorem serie_sans_place {M S : Type} {rM : Relations (fun _ : Bool => Bool) M}

@@ -9,54 +9,76 @@ En mai 1896, Peirce écrit que l'univers dont on parle peut être continu, et no
 Lean vérifie qu'une conclusion suit d'une traduction. Il ne dit pas si la traduction est fidèle. Cela se juge sur les textes, et chaque [enquête](enquetes/INDEX.md) dit ce qui la ferait réviser. Les résultats obtenus sont dans la [carte](CARTE.md), et les définitions dans le [lexique](LEXIQUE.md).
 
 ## L'hypothèse directrice
-**Un continu est ce qu'on ne peut pas couper. C'est cette impossibilité, et non le nombre, qui retire aux individus leur identité distincte.**
+**Un continu est une loi de relation, prise dans toute sa généralité. Avant toute marque, ses points sont seulement possibles, donc ce ne sont pas des individus distincts. C'est pourquoi on ne peut pas le couper.**
 
-*Couper*, c'est répartir tous les individus en deux groupes non vides, sans reste et sans partage.
+C'est la phrase de 1902, prise à la lettre : « Continuity is nothing but perfect generality of a law of relationship » ([CP 6.172](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=601&passage=Continuity%20is%20nothing%20but%20perfect%20generality%20of%20a%20law%20of%20relationship.)). Peirce le redit de 1898 à 1908, à chaque fois en d'autres termes ([E017](enquetes/E017-loi-de-relation-en-general.md)). *Couper*, c'est répartir tous les individus en deux groupes non vides, sans reste et sans partage.
 
 **Ce qui l'appuie.**
-- Si une ligne ne peut pas être coupée, ses points ne sont pas tous distincts, et le tiers exclu ne vaut pas pour leur identité (démontré, [E012](enquetes/E012-cohesion.md)).
-- Le nombre n'y suffit pas. Il existe une ligne qui a trop de points pour former un ensemble, tous distincts, et qui se coupe librement (démontré, E012).
-- Peirce demande qu'il y ait toujours de la place sur la ligne, et qu'on ne puisse pas la couper. Avec des points distincts, ces demandes se contredisent. Avec une identité graduée, elles s'accordent (démontré, E012).
-- En 1892, Peirce dit que deux états se touchent immédiatement quand l'un est présent dans l'autre à un degré réduit. Des individus ainsi liés de proche en proche ne peuvent pas être coupés, si le temps est d'un seul tenant, et l'inverse est vrai aussi (démontré, [E010](enquetes/E010-mode-de-connexion.md)).
-- Elle ne suppose pas que chaque point soit pleinement lui-même. En 1896, Peirce refuse cette pleine identité aux idées ([SWS 62](https://rayons.kenoseme.fr/lire/Peirce2020Charles?page=70&passage=The%20vagueness%20of%20every%20idea%20deprives%20it%20of%20absolute%20identity%20even%20with%20itself.)). Une fois qu'on y renonce, les résultats précédents sur la coupure et la perte des identités distinctes tiennent encore (démontré, [E009](enquetes/E009-individus-sans-identite.md)).
-- En mars 1900, Peirce publie que les points d'une ligne ne deviennent distincts que lorsqu'on les détermine ([CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=384&passage=any%20possible%20multitude%20of%20points%2C%20once%20determined%2C%20become%20so%20distinct%20by%20the%20act%20of%20determination.)). Sur la ligne qu'on ne peut pas couper, les points marqués sont distincts, et les autres ne le sont pas tous (démontré, E012).
-- En mai 1908, Peirce dit que sa théorie n'exige pas de la place pour une multitude infinie ([PMSW 222](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=267&passage=my%20own%20theory%20nowise%20necessitates%20there%20being%20more%2C%20or%20upon%20there%20necessarily%20being%20any%20at%20all%2C%20although%20it%20does%20suppose%20that%20there%20is%20room%20for%20a%20good%20many%20%28not%20necessarily%2C%20I%20think%2C%20even%20an%20infinite%20multitude%29.)).
+- Chacun des mots de la phrase a un sens qu'on peut mettre à l'épreuve, et chacun peut manquer seul (démontré, E017). Sans *generality*, on coupe avant d'avoir rien marqué. Sans *relationship*, une marque ne sépare rien, et il ne reste que le général de la logique ordinaire. Sans *perfect*, des places se ferment.
+- Les trois façons d'être distinct que Peirce donne en 1900 sont les seules, quelle que soit la loi (démontré, E017).
+- Une ligne qu'on ne peut pas couper, et qui n'est pas réduite à un point, ou bien n'a pas de points donnés, ou bien a des points dont l'identité n'est pas tranchée. C'est l'alternative de 1903, et elle se démontre sans aucun axiome ([E015](enquetes/E015-quel-cadre.md)).
+- Chaque branche a son modèle. Sans points donnés : la loi prise en général (E017). Avec une identité non tranchée : la ligne à identité graduée, où la place que Peirce demande s'accorde avec l'impossibilité de couper ([E012](enquetes/E012-cohesion.md)).
 
-**Ce qui n'est pas de Peirce.** Dans le manuscrit 28, il soutient presque l'inverse : la multitude, devenue assez grande, soude les individus ([NEM 3:98](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=140&passage=a%20collection%20as%20large%20as%20that%20must%20by%20logical%20necessity%20exhibit%20the%20phenomenon%20of%20cementation%2C%20and%20hence%20the%20cementation%20is%20logically%20involved%20in%20the%20greatness%20of%20the%20collection.)). Et en 1900, c'est la place, non l'impossibilité de couper, qui fait la continuité ([CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=384&passage=there%20is%20room%20for%20any%20multitude%20at%20every%20part%20of%20the%20line%2C%20makes%20it%20continuous.%20Every%20point%20actually%20marked%20upon%20it%20breaks%20its%20continuity%2C%20in%20one%20sense.)). L'hypothèse porte sur la théorie de 1908, et c'est notre lecture.
+**Ce qu'elle laisse de côté.**
+- La connexion immédiate entre parties voisines, dont dépend la seconde règle de 1908 ([CP 4.642](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=1005&passage=that%20every%20sufficiently%20small%20part%20has%20the%20same%20mode%20of%20immediate%20connection%20with%20others%20as%20every%20other%20has.%20This%20manifestly)). C'est le principal manque (problème 15).
+- Le nombre. En 1897 et 1898, Peirce fait venir la perte d'identité du possible, mais aussi de la grandeur ([CP 4.175](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=612&passage=when%20the%20units%20lose%20their%20individual%20identity%20because%20the%20collection%20exceeds%20every%20positive%20existence%20of%20the%20universe%2C%20the%20word%20multitude%20ceases%20to%20be%20applicable.)). En 1908, il admet un vrai continu qui n'aurait de place que pour une multitude dénombrable ([PMSW 216](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=261&passage=my%20true%20continuum%20might%20have%20room%20only%20for%20a%20denumeral%20multitude%20of%20points%2C%20or%20it%20might%20have%20room%20for%20just%20any%20abnumeral%20multitude)). L'hypothèse suit 1908. Si l'on donne la ligne d'avance comme une collection de points, le nombre compte ([E016](enquetes/E016-exactement-semblables.md)).
 
 **Ce qui la ferait tomber.**
-- Un texte de 1908 ou d'après où la ligne serait faite de points distincts, ou pourrait être coupée.
-- La preuve que la première règle de 1908 échoue sur la ligne qu'on ne peut pas couper (problème 3).
-- Une autre explication de la perte d'identité, qui rendrait compte des mêmes textes sans parler de coupure.
+- Une loi qui aurait les trois traits, et que Peirce refuserait d'appeler continue (problème 16).
+- Un texte de ces années où *law of relationship* voudrait dire autre chose qu'une condition sur les relations d'individus déterminables.
+- La preuve que la connexion immédiate ne peut pas s'ajouter à ce modèle.
+
+**L'ancienne hypothèse, et pourquoi on l'a quittée.** Jusqu'au 23 décembre 2026, nous écrivions : « Un continu est ce qu'on ne peut pas couper. C'est cette impossibilité, et non le nombre, qui retire aux individus leur identité distincte. »
+- Dans le manuscrit 28, « et non le nombre » est une objection que Peirce se fait ([NEM 3:97](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=139&passage=cohesion%20is%20a%20matter%20of%20arrangement%20and%20not%20of%20multitude)). Il refuse de l'admettre ([NEM 3:98](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=140&passage=a%20collection%20as%20large%20as%20that%20must%20by%20logical%20necessity%20exhibit%20the%20phenomenon%20of%20cementation%2C%20and%20hence%20the%20cementation%20is%20logically%20involved%20in%20the%20greatness%20of%20the%20collection.)).
+- L'ordre des raisons y était renversé. Chez Peirce, on ne peut pas séparer les points parce qu'ils n'existent que par leurs connexions ([NEM 3:95](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=137&passage=It%20is%20impossible%20to%20sever%20a%20continuum%20by%20separating%20the%20connections%20of%20the%20points%2C%20for%20the%20points%20only%20exist%20by%20virtue%20of%20those%20connections.%20The%20only%20way%20to%20sever%20a%20continuum%20is%20to%20burst%20it%2C%20that%20is%2C%20to%20convert%20that%20which%20was%20one%20into%20two.)).
+- Ne pas pouvoir couper n'est pas propre au continu. Une simple collection, prise en général, a ce trait aussi (démontré, E017).
+
+Les théorèmes qui l'appuyaient restent vrais ([E010](enquetes/E010-mode-de-connexion.md), E012). C'est leur lecture qui change.
 
 ## Les problèmes, par ordre de travail
 L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the value of the thing proposed, in itself; and its effect upon other projects » ([CP 7.220](https://rayons.kenoseme.fr/lire/Peirce1958Collected?page=161&passage=cost%3B%20the%20value%20of%20the%20thing%20proposed%2C%20in%20itself%3B%20and%20its%20effect%20upon%20other%20projects.)). Un coût est **faible** si les outils sont déjà dans le dépôt, **moyen** s'il faut une construction nouvelle ou des lectures, **élevé** s'il faut bâtir une théorie. On suit l'ordre du tableau. Les numéros ne changent pas, pour que les renvois restent justes.
 
-| n° | Question | Axe | Coût |
-|---|---|---|---|
-| 1 | La qualité d'un tout se réduit-elle à celles de ses parties ? | Esthétique | faible |
-| 14 | La ressemblance peut-elle tenir lieu d'identité ? | Identité, esthétique | moyen |
-| 2 | Peut-on se passer d'instants ? | Vérité | moyen |
-| 3 | La première règle vaut-elle sur la ligne qu'on ne peut pas couper ? | Parties | faible |
-| 4 | Que dit « Multitude and Number », lu en entier ? | Multitudes | faible |
-| 5 | En quoi l'analyse infinitésimale lisse diffère-t-elle du continu de Peirce ? | Modèles | moyen |
-| 6 | Un point non marqué est-il général, ou vague ? | Identité | moyen |
-| 7 | Le théorème 47 est-il vrai avec sa clause ? | Connexion | faible, puis élevé |
-| 8 | Une même ligne peut-elle avoir l'égalité, la cohésion et la place ? | Modèles | élevé |
-| 9 | Une seule ligne peut-elle avoir de la place pour toute multitude, sans pouvoir être coupée ? | Modèles | élevé |
-| 10 | Que doit être une correspondance donnée par des règles ? | Identité | moyen |
-| 11 | À quoi servent les trois valeurs de 1909 ? | Vérité | moyen |
-| 12 | Que se passe-t-il si de nouveaux points apparaissent quand le savoir s'accroît ? | Possibilité | moyen |
-| 13 | Les singularités et la cyclose des surfaces | Connexion | élevé |
+| n° | Question | Axe | Coût | État |
+|---|---|---|---|---|
+| 16 | L'arbre qui se ramifie sans fin est-il continu, au sens de 1902 ? | Modèles | faible | ouvert |
+| 15 | Que serait une connexion immédiate sans points donnés ? | Connexion | moyen | ouvert |
+| 1 | La qualité d'un tout se réduit-elle à celles de ses parties ? | Esthétique | faible | ouvert |
+| 14 | La ressemblance peut-elle tenir lieu d'identité ? | Identité, esthétique | moyen | ouvert |
+| 2 | Peut-on se passer d'instants ? | Vérité | moyen | ouvert |
+| 3 | La première règle vaut-elle sur la ligne qu'on ne peut pas couper ? | Parties | faible | en partie |
+| 11 | À quoi servent les trois valeurs de 1909 ? | Vérité | moyen | ouvert |
+| 5 | En quoi l'analyse infinitésimale lisse diffère-t-elle du continu de Peirce ? | Modèles | moyen | ouvert |
+| 6 | Un point non marqué est-il général, ou vague ? | Identité | moyen | en partie |
+| 17 | Les points rationnels et les irrationnels ont-ils une partie commune ? | Parties | moyen | ouvert |
+| 7 | Le théorème 47 est-il vrai avec sa clause ? | Connexion | faible, puis élevé | ouvert |
+| 8 | Une même ligne peut-elle avoir l'égalité, la cohésion et la place ? | Modèles | élevé | ouvert |
+| 9 | Une seule ligne peut-elle avoir de la place pour toute multitude, sans pouvoir être coupée ? | Modèles | élevé | en partie |
+| 10 | Que doit être une correspondance donnée par des règles ? | Identité | moyen | ouvert |
+| 13 | Les singularités et la cyclose des surfaces | Connexion | élevé | ouvert |
+| 4 | Que dit « Multitude and Number », lu en entier ? | Multitudes | faible | résolu |
+| 12 | Que se passe-t-il si de nouveaux points apparaissent quand le savoir s'accroît ? | Possibilité | moyen | résolu |
 
 « Esquisse » veut dire que l'idée de preuve paraît bonne, mais que rien n'est encore vérifié.
 
+### 16. L'arbre qui se ramifie sans fin
+- **Pourquoi lui.** C'est l'objection la plus simple à l'hypothèse directrice. Prenons pour relation « plus près de la racine que », dans un arbre où deux branches peuvent toujours se séparer. Cette loi semble avoir les trois traits de 1902.
+- **Texte.** Pour Peirce, une fourche est une singularité, comme un bout ou un point isolé ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=singularity%20of%20a%20place%20is%20a%20place%20within%20that%20place%20from%20which%20the%20modes%20of%20departure%20are%20fewer%20or%20more%20than%20from%20the%20main%20collection%20of%20such%20places%20within%20the%20place.)). Il ne dirait donc pas qu'un tel arbre est un continu parfait.
+- **À démontrer.** (a) La loi de l'arbre, et même celle d'une relation « avant » qui laisserait des points sans ordre entre eux, a les trois traits. (b) La seconde règle de 1908 l'écarte, ou ne l'écarte pas.
+- **Ce qu'on apprendrait.** Si la phrase de 1902 suffit, ou s'il faut y ajouter la seconde règle.
+
+### 15. Une connexion immédiate sans points donnés
+- **Textes.** [CP 4.642](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=1005&passage=that%20every%20sufficiently%20small%20part%20has%20the%20same%20mode%20of%20immediate%20connection%20with%20others%20as%20every%20other%20has.%20This%20manifestly) (1908) : toute partie assez petite a « the same mode of immediate connection with others ». [CP 6.131](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=584&passage=then%20the%20second%20state%20mentioned%20immediately%20affects%20or%20is%20affected%20by%20the%20first%2C%20in%20the%20sense%20that%20in%20the%20one%20the%20other%20is) (1892) : deux états se touchent immédiatement quand l'un est présent dans l'autre à un degré réduit.
+- **Ce qu'on a.** Deux modèles, et chacun a ce qui manque à l'autre. La ligne à identité graduée a une connexion immédiate, mais ses points sont donnés ([E010](enquetes/E010-mode-de-connexion.md)). La loi prise en général n'a pas de points donnés, mais rien n'y est immédiat ([E017](enquetes/E017-loi-de-relation-en-general.md)).
+- **À chercher.** Un modèle qui ait les deux. Piste : des stades où les marques ne sont pas tout à fait distinctes, et où les degrés peuvent se préciser d'un stade à l'autre.
+
 ### 1. La qualité d'un tout se réduit-elle à celles de ses parties ?
 - **Texte.** [EP 2:201](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=242&passage=must%20have%20a%20multitude%20of%20parts%20so%20related%20to%20one%20another%20as%20to%20impart%20a%20positive%20simple%20immediate%20quality%20to%20their%20totality) (1903) : un objet est esthétiquement bon s'il a « a multitude of parts so related to one another as to impart a positive simple immediate quality to their totality ». Les qualités esthétiques sont des qualités de totalités, que les parties ne peuvent porter en entier ([EP 2:201](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=242&passage=All%20there%20will%20be%20will%20be%20various%20esthetic%20qualities%2C%20that%20is%2C%20simple%20qualities%20of%20totalities%20not%20capable%20of)).
-- **Définition.** Une qualité est **répandue** si elle vaut d'un tout exactement quand elle vaut de chacune des parties qui le composent. Peirce donne l'exemple de la couleur, qui n'existe qu'étendue sur une surface ([CP 6.126](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=583&passage=blue%2C%20it%20follows%20that%20the%20boundary%20is%20half%20red%20and%20half%20blue.%20In%20like%20manner%2C%20we%20find%20it%20necessary%20to)).
-- **À démontrer.** (a) Une qualité répandue se ramène à une région : une partie la possède si et seulement si elle est contenue dans cette région. (b) « Être d'un seul tenant » et « revenir sur soi » ne sont pas répandues. (c) Deux touts peuvent avoir les mêmes petites parties et différer par une qualité du tout. L'anneau et la ligne donneraient l'exemple.
-- **Ce qu'on apprendrait.** La phrase de Peirce aurait un sens précis : la qualité du tout vient de la façon dont les parties tiennent ensemble, et cela ne se voit dans aucune.
-- **Réserve.** Une qualité de sentiment n'est pas une propriété topologique. On compare une structure, rien de plus.
+- **Trois traductions, comparées.**
+  1. *Non-répartition* : le tout a une qualité qu'aucune partie n'a entièrement. C'est la lettre du texte, mais c'est trop faible. « Avoir sept morceaux » remplit la condition.
+  2. *Invisibilité locale* : deux touts ont les mêmes petites parties, et l'un des deux seulement a la qualité. C'est la meilleure piste. Mais il faut dire ce qu'est une petite partie, et Peirce ne le dit pas.
+  3. *Défaut de raccord* : chaque morceau se raccorde à ses voisins, et le tour complet ne se referme pas, comme dans l'escalier impossible de Penrose. C'est un exemple, non un cadre. Sur une ligne, il n'y a jamais de défaut, et une mélodie n'aurait donc aucune qualité de tout.
+- **À démontrer.** L'anneau et la ligne donnent-ils un exemple du second sens ? Sur l'anneau, une seule marque ne sépare rien ; sur la ligne, elle sépare (démontré, E017).
+- **Réserves.** Dans les textes lus, Peirce ne relie jamais cette qualité à la continuité. C'est notre rapprochement. Il faut lire d'abord « The Law of Mind » (CP 6.132 et suivants). Et une qualité de sentiment n'est pas une structure : on ne décrit que ce qui la porte.
 
 ### 14. La ressemblance peut-elle tenir lieu d'identité ?
 - **Textes.** En 1896, les idées n'ont rien qui fasse d'elles celle-ci ou celle-là « independently of their likeness to one another » ([SWS 62](https://rayons.kenoseme.fr/lire/Peirce2020Charles?page=70&passage=Ideas%20have%20no%20hic%20et%20nunc%2C%20no%20hecceity%2C%20by%20which%20they%20could%20be%20this%20and%20that%20independently%20of%20their%20likeness%20to%20one%20another.)). En 1903, deux qualités sont « more or less unlike » ([PMSW 95](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=140&passage=Two%20qualities%20are%20more%20or%20less%20unlike.%20Identity%20belongs%20only%20to%20subjects%20of%20blind%20compulsion%20or%20force.%20There%20is%20no%20sense%20for%20example%20in%20asking%20how%20many%20shades%20of%20red%20there%20are)).
@@ -75,12 +97,11 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 
 ### 3. La première règle vaut-elle sur la ligne qu'on ne peut pas couper ?
 - **Textes.** [CP 4.642](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=1005&passage=of%20a%20perfect%20continuum%20is%20the%20absolute%20generality%20with%20which%20two%20rules%20hold%20good%2C%20first%2C%20that%20every%20part%20has%20parts) (1908) : « every part has parts ». [CP 6.168](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=600&passage=contains%20no%20definite%20parts%3B%20that%20its%20parts%20are%20created%20in%20the%20act%20of%20defining%20them%20and%20the%20precise%20definition%20of%20them%20breaks%20the%20continuity.) (1903) : les parties sont créées par l'acte qui les définit.
-- **À démontrer.** Appelons ouverte une partie qui contient, avec chacun de ses points, tout un segment autour de lui. Toute partie ouverte non vide en contient une autre, plus petite, et aucune ne se réduit à un point.
-- **Si cela échoue,** les deux règles de 1908 n'ont pas de modèle commun dans notre cadre, et l'hypothèse directrice perd son principal intérêt.
+- **Ce qu'on a.** Sur la ligne prise en général, la partie comprise entre deux marques voisines suit la loi du tout (démontré, [E017](enquetes/E017-loi-de-relation-en-general.md)).
+- **À démontrer, sur la ligne à identité graduée.** Appelons ouverte une partie qui contient, avec chacun de ses points, tout un segment autour de lui. Toute partie ouverte non vide en contient une autre, plus petite, et aucune ne se réduit à un point.
 
 ### 4. « Multitude and Number », lu en entier
-- **Texte.** CP 4.170-226 (1897). Nous n'en avons lu que le début et la fin.
-- **À chercher.** Peirce y sépare-t-il ce qui vient du nombre et ce qui vient de la connexion ? [E003](enquetes/E003-ranger-les-multitudes.md), [E005](enquetes/E005-trichotomie-et-bon-ordre.md) et [E013](enquetes/E013-reunir-toutes-les-multitudes.md) en dépendent.
+Résolu. Peirce y sépare ce qui vient du nombre et ce qui vient de la connexion, et chacun a son rôle : la grandeur fait cesser la collection d'être discrète, la connexion fait la différence entre deux continus. La réponse est dans [E013](enquetes/E013-reunir-toutes-les-multitudes.md). Reste à vérifier trois pas qui paraissent fautifs, aux § 198, 211 et 213.
 
 ### 5. L'analyse infinitésimale lisse
 - **Pourquoi elle.** Cette théorie admet des grandeurs de carré nul qui ne se réduisent pas à zéro, et sa ligne ne se coupe pas ([Bell 2008, fichier p. 44](https://rayons.kenoseme.fr/lire/Bell2008Primer?page=44&passage=in%20S%2C%20the%20smooth%20line%20is%20indecomposable%20in%20the%20sense%20that%20it%20cannot)). Schmidt la tient pour la candidate la plus prometteuse ([Schmidt 2020, p. 68](https://rayons.kenoseme.fr/lire/Schmidt2020Peirce?page=8&passage=This%20category-theoretic%20approach%20is%20perhaps%20the%20most%20promising%20contemporary%20candidate)).
@@ -89,8 +110,13 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 
 ### 6. Un point non marqué est-il général, ou vague ?
 - **Textes.** De 1897 à 1903, le tiers exclu ne vaut pas pour un possible, qui est donc général ([CP 4.172](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=611&passage=and%20continuity%20and%20generality%20are%20two%20names%20for%20the%20same%20absence%20of%20distinction%20of%20individuals.%20When%20the%20universe%20of%20discourse), [CP 6.168](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=599&passage=we%20must%20either%20say%20that%20a%20continuous%20line%20contains%20no%20points%20or%20we%20must%20say%20that%20the%20principle%20of%20excluded%20middle%20does%20not%20hold%20of%20these%20points.)). À partir de 1905, c'est le principe de contradiction qui ne vaut pas pour lui, et il est donc vague ([LF 1:160](https://rayons.kenoseme.fr/lire/Peirce2020Logic?page=180&passage=possibility%20is%20its%20emancipation%20from%20the%20Principle%20of%20Contradiction%2C%20while%20it%20remains%20subject%20to%20the%20Principle%20of%20Excluded%20Third%3B%20while), [PMSW 215](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=260&passage=the%20unoccupied%20points%20of%20a%20line%20are%20mere%20possibilities%20of%20points%2C%20and%20as%20such%20are%20not%20subject%20to%20the%20law%20of%20contradiction%2C%20for%20what%20merely%20can%20be%20may%20also%20not%20be.)).
-- **Ce qu'on a.** Un même point peut être général sous un rapport et vague sous un autre ([E008](enquetes/E008-possible-et-non-construit.md)). C'est notre reconstruction, non un texte de Peirce.
-- **À faire.** Relire les textes de 1905 à 1909, et dire si un seul modèle peut servir aux deux périodes.
+- **Ce qu'on a.** Un seul modèle peut servir aux deux périodes. Sur la ligne prise en général, « il y a un point après lui » échappe au tiers exclu pour le point en général ; et un point encore possible peut se trouver avant une marque, et aussi après (démontré, [E017](enquetes/E017-loi-de-relation-en-general.md)).
+- **À faire.** Relire les textes de 1905 à 1909, et dire si Peirce change de thèse ou de point de vue.
+
+### 17. Une partie commune sans aucun point
+- **Pourquoi.** En 1903, Peirce dit que la ligne ne contient pas de points. On peut comprendre qu'une partie de la ligne n'est pas un groupe de points. Dans la théorie des lieux, qui part des parties et non des points, il paraît que les points rationnels et les points irrationnels ont une partie commune, partout présente et sans aucun point (Isbell, 1972, connu par une source secondaire).
+- **À démontrer.** Cet énoncé, avec les lieux de Mathlib. Esquisse : prendre la plus petite partie dense.
+- **Ce qu'on apprendrait.** Si « couper » garde un sens quand les parties ne sont pas faites de points.
 
 ### 7. Le théorème 47, avec sa clause
 - **Texte.** [NEM 2:184](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=218&passage=Every%20continuum%20without%20singularities%20returns%20into%20itself.) (vers 1895) : « Every continuum without singularities returns into itself. »
@@ -102,8 +128,8 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 - **Ce qu'on apprendrait.** La définition du manuscrit 28 et la demande de place seraient compatibles sur une seule ligne. Sinon, Peirce aurait dû choisir.
 
 ### 9. Une seule ligne, de la place pour toute multitude
-- **Ce qu'on a.** Avec des points distincts, une seule ligne a toujours de la place, à une similitude près ([E011](enquetes/E011-toujours-de-la-place.md)). La ligne qu'on ne peut pas couper n'en a qu'en puissance : il faut l'agrandir pour chaque multitude.
-- **À chercher.** Existe-t-il une ligne qui réunisse tous ces agrandissements, sans qu'on puisse la couper ? Est-elle unique ?
+- **Ce qu'on a.** Avec des points distincts, une seule ligne a toujours de la place, à une similitude près ([E011](enquetes/E011-toujours-de-la-place.md)). Avec une identité graduée, la ligne n'en a qu'en puissance : il faut l'agrandir pour chaque multitude. La ligne prise en général réunit tous ces agrandissements, et on ne peut pas la couper avant de l'avoir marquée (démontré, [E017](enquetes/E017-loi-de-relation-en-general.md)). Mais ses points ne forment pas une collection.
+- **À chercher.** Existe-t-il une ligne graduée qui fasse de même ? Est-elle unique ?
 
 ### 10. Des correspondances données par des règles
 - **Texte.** [CP 4.178](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=614&passage=it%20must%20not%20be%20supposed%20that%20even%20if%20a%20collection%20is%20so%20great%20that%20the%20constituent%20units%20lose%20their%20individual%20identity%2C%20a%20one-to-one%20relation%20necessarily%20becomes%20impossible.) (1897) : des unités sans identité individuelle peuvent encore être mises en correspondance, par des règles générales ([CP 4.178](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=614&passage=the%20general%20rules%20of%20the%20genesis%20of%20the%20two%20collections%20necessitate%20the%20falling%20of%20all%20the%20other%20individuals%20into%20their%20places%20in%20the%20correspondence)).
@@ -113,12 +139,11 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 
 ### 11. Les trois valeurs de 1909
 - **Ce qu'on a.** Les tables de Peirce ne rendent pas la règle du voisinage pour « et » ni pour « non » (démontré, E014).
-- **À chercher.** À quoi elles servent alors. Il faut d'abord lire l'article de Lane de 1999, qui n'est pas encore dans la bibliothèque de travail.
+- **Une piste.** Donner à chaque énoncé deux parties séparées, celle où il est affirmé et celle où il est refusé. Ce qui reste est la limite. Ces couples ont des tables simples pour « et », « ou » et « non », et trois d'entre elles semblent être de Peirce ([Fisch et Turquette 1966, p. 76](https://rayons.kenoseme.fr/lire/Fisch1966Peirce?page=7&passage=corresponds%20to%20the%20dual%20of%20e%20under%20Peirce%27s%20bar%20negation)). Sa négation qui fait tourner les trois valeurs n'est pas rendue.
+- **À chercher.** À quoi servent ses autres tables. Il faut d'abord lire l'article de Lane de 1999, qui n'est pas encore dans la bibliothèque de travail.
 
 ### 12. De nouveaux points, d'un état du savoir à l'autre
-- **Ce qu'on a.** Si tous les points sont donnés dans un état premier du savoir, la ligne se coupe (démontré, E008).
-- **Texte.** En 1900, il n'y a sur la ligne que les points déterminés, « but ever a greater collection remains determinable » ([CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=383&passage=Those%20do%20form%20a%20collection%3B%20but%20ever%20a%20greater%20collection%20remains%20determinable%20upon%20the%20line.)).
-- **À chercher.** Ce que cela devient si des points nouveaux apparaissent en cours de route. C'est ce qui permettrait de comparer sérieusement Peirce et Brouwer.
+Résolu ([E017](enquetes/E017-loi-de-relation-en-general.md)). Si tous les points sont donnés dans un état premier du savoir, la ligne se coupe ([E008](enquetes/E008-possible-et-non-construit.md)). Si aucun n'est donné et que des points s'ajoutent, elle ne se coupe pas, puis elle se coupe à chaque point qu'on marque, et là seulement. La comparaison avec Brouwer reste à écrire.
 
 ### 13. Les surfaces
 - **Textes.** [CP 4.225](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=652&passage=The%20cyclosis%20of%20a%20spherical%20surface%20is%200%3B%20that%20of%20an%20unlimited%20plane%20is%201) (1897), sur la cyclose. [NEM 3:470](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=514&passage=isolated%20places%20from%20every%20part%20of%20which%20the%20possibilities%20of%20motion%20are%20different%20from%20those%20of%20motion%20from%20ordinary%20places%20of%20the%20same%20dimensionality), sur les places singulières.
@@ -134,7 +159,7 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 
 ## Comment une question avance
 1. On lit les textes, puis ce qu'en disent les spécialistes.
-2. On traduit, en disant ce que la traduction perd.
+2. On cherche le cadre mathématique qui convient à ce problème, et le plus général où il ait un sens ([E015](enquetes/E015-quel-cadre.md)). Puis on traduit, en disant ce que la traduction perd.
 3. On essaie dans Lean : une preuve, un contre-exemple, ou un modèle.
 4. On écrit l'enquête, avec ce qui la ferait réviser.
 5. On met la carte à jour. Si le résultat touche l'hypothèse directrice, on le dit ici.

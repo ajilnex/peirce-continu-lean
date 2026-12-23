@@ -9,6 +9,9 @@ import Mathlib
   y ait des points, seulement de la place pour beaucoup, « not necessarily, I think, even an infinite
   multitude ».
 
+  1902 (CP 6.172) : « Continuity is nothing but perfect generality of a law of relationship. » Le
+  fichier `LoiGenerale.lean` traite d'une loi quelconque. Celui-ci traite de la relation « avant ».
+
   On ne se donne ici ni points, ni grandeurs, ni espace. Un stade est une suite de marques, rangées
   en ligne. On passe d'un stade à un autre en respectant l'ordre. Deux versions :
   - **ajouter** : on ne peut qu'ajouter des marques, et deux marques différentes le restent ;

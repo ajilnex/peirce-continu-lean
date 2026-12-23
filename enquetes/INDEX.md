@@ -40,6 +40,15 @@ Que sont des individus qui ne sont pas distincts ?
 | [E009](E009-individus-sans-identite.md) | Des individus ni identiques ni distincts : est-ce cohérent, et peut-on le modéliser ? | close | moyenne | oui |
 | [E014](E014-au-point-limite.md) | Que vaut un énoncé au point limite ? | ouverte | moyenne | oui |
 
+## Le cadre et la généralité
+Dans quelles mathématiques pose-t-on la question, et que veut dire « prendre une relation en général » ?
+
+| n° | question | statut | confiance | Lean |
+|---|---|---|---|---|
+| [E015](E015-quel-cadre.md) | Lean et Mathlib nous enferment-ils dans un cadre particulier ? | ouverte | moyenne | oui |
+| [E016](E016-exactement-semblables.md) | Des points exactement semblables jusqu'à ce qu'on les marque : est-ce possible sans changer de logique ? | close | moyenne | oui |
+| [E017](E017-loi-de-relation-en-general.md) | « Perfect generality of a law of relationship » : que veut dire chaque mot ? | ouverte | moyenne | oui |
+
 ## La place et les modèles
 Y a-t-il toujours de la place, et quelles lignes en ont ?
 
@@ -50,6 +59,6 @@ Y a-t-il toujours de la place, et quelles lignes en ont ?
 
 ## Questions en attente d'une enquête
 La liste complète, avec un ordre de travail, est dans le [programme](../PROGRAMME.md). Les trois premières :
-1. La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).
-2. La ressemblance peut-elle tenir lieu d'identité ? Nos degrés disent à quelles occasions deux individus se confondent, non combien ils se ressemblent.
-3. Peut-on se passer d'instants ? Nos degrés de vérité sont encore des parties de la ligne de l'analyse, faite d'instants assignés.
+1. L'arbre qui se ramifie sans fin est-il continu, au sens de 1902 ? C'est l'objection la plus simple à notre hypothèse directrice.
+2. Que serait une connexion immédiate sans points donnés ? C'est ce qui manque le plus à notre modèle.
+3. La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).

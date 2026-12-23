@@ -112,3 +112,4 @@ Statut : ouverte — confiance : moyenne
 - 2026-12-23 : ouverte. La question était en attente dans l'index depuis le 20 décembre.
 - 2026-12-23 : traduction d'« immediate » ajoutée (étapes 9 à 12), après lecture de CP 6.107-134. L'enquête reste ouverte : le texte qui appuie cette traduction est de 1892.
 - 2026-12-23 : texte de 1900 ajouté (CP 3.567).
+- 2026-12-23 : le rôle des marques sur l'anneau est démontré dans un cadre plus général ([E017](E017-loi-de-relation-en-general.md)) : une seule n'y sépare rien, deux suffisent.

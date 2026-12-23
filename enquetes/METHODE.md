@@ -27,6 +27,9 @@ Les autres sections sont libres : différences, questions ouvertes, pistes.
 - **Une conclusion s'appuie sur des pièces.** Chaque affirmation sur un texte renvoie au passage. Chaque affirmation mathématique est soit prouvée dans Lean, soit marquée « non vérifiée » avec la référence de sa preuve publiée.
 - **On vérifie la date d'un texte** dans une édition récente. Celles des *Collected Papers* sont parfois fausses : CP 4.647-681 y est daté de 1909 environ, alors que le manuscrit est de l'automne 1907 ([E004](E004-hypothese-du-continu.md)).
 - **On distingue trois choses** : ce que dit Peirce, ce que disent les commentateurs, ce que Lean établit.
+- **On cherche le cadre avant de traduire.** Mathlib a ses propres choix ([E015](E015-quel-cadre.md)). Une enquête dit dans quel cadre elle se place, pourquoi, et ce que son résultat devient ailleurs. Quand c'est possible, on démontre aussi la version la plus générale.
+- **On dit d'où vient une hypothèse.** Elle peut venir d'un texte de Peirce, d'un commentateur, ou d'une idée d'un grand mathématicien. Peirce tient que l'esprit humain devine mieux que le hasard, et il renvoie à Galilée et au *lume naturale* ([RLT 111](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=125&passage=of%20reasoning%20tries%20what%20il%20lume%20naturale%2C%20which%20lit%20the%20footsteps%20of%20Galileo%2C%20can%20do.%20It%20is%20really%20an%20appeal)). Une telle idée est donc bonne à prendre. Mais elle ne prouve rien : on dit de qui elle vient, on la traduit, puis on la met à l'épreuve.
+- **On fait plaider contre soi.** Avant de garder une hypothèse, on fait chercher par une lecture séparée tous les textes qui l'interdisent.
 - **Les enquêtes se citent entre elles** (« voir E002 »). Une enquête qui en rouvre une autre le dit dans les deux historiques.
 - **Chaque texte du dépôt a son rôle.**
   - L'**index** (`enquetes/INDEX.md`) donne l'état de toutes les enquêtes.

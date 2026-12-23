@@ -19,12 +19,14 @@ On garde tout : les preuves, les réfutations, les erreurs de Peirce et les nôt
 ## Où l'on en est
 
 1. **Une ligne qu'on ne peut pas couper n'a pas que des points distincts.** Le tiers exclu ne vaut pas pour l'identité de ses points ([E012](enquetes/E012-cohesion.md)). En 1903, Peirce donnait cela comme l'une des deux issues possibles, l'autre étant que la ligne n'ait pas de points.
-2. **Le nombre des points n'y est pour rien.** Une ligne peut avoir trop de points pour former un ensemble, et se couper quand même (E012). Peirce a cru le contraire vers 1897.
+2. **Le nombre des points n'y suffit pas.** Une ligne peut avoir trop de points pour former un ensemble, et se couper quand même (E012). Peirce a cru le contraire vers 1897. Mais le nombre compte si la ligne est donnée d'avance comme une collection de points ([E016](enquetes/E016-exactement-semblables.md)).
 3. **Ce sont les intermédiaires qui font tenir la ligne.** Il faut et il suffit que deux points quelconques soient reliés par une suite finie de points qui se confondent en partie, dans un temps d'un seul tenant ([E010](enquetes/E010-mode-de-connexion.md)).
 4. **Deux demandes de Peirce sont compatibles à ce prix** : qu'il y ait toujours de la place sur la ligne, et qu'on ne puisse pas la couper. Avec des points distincts, elles se contredisent (E012).
 5. **La réunion de toutes les multitudes n'est pas le continu.** L'argument de Peirce est fautif, mais la définition qu'il en tirait peut être réalisée autrement ([E013](enquetes/E013-reunir-toutes-les-multitudes.md)).
 6. **La règle de vérité de nos modèles est chez Peirce.** Rien n'est vrai en un point sans l'être dans tout un voisinage. Ses tables à trois valeurs de 1909 ne rendent pas cette règle ([E014](enquetes/E014-au-point-limite.md)).
 7. **Des individus sans identité absolue, même avec eux-mêmes : l'idée est cohérente.** Peirce le dit des idées en mai 1896. La perte des identités distinctes sur une ligne qu'on ne peut pas couper n'en dépend pas ([E009](enquetes/E009-individus-sans-identite.md)).
+8. **La phrase de 1902 se prend à la lettre.** « Continuity is nothing but perfect generality of a law of relationship. » Chacun de ses mots a un sens précis, et si l'on en retire un, on perd un trait de la ligne ([E017](enquetes/E017-loi-de-relation-en-general.md)). C'est notre nouvelle hypothèse directrice.
+9. **Mathlib est un cadre particulier, et on peut en sortir.** L'alternative de 1903 (pas de points donnés, ou des points sans tiers exclu) se démontre sans aucun axiome ([E015](enquetes/E015-quel-cadre.md)).
 
 **Ce que cela ne montre pas.** Lean vérifie qu'une conclusion suit d'une traduction. Que la traduction soit fidèle à Peirce se discute sur les textes. Les modèles montrent qu'une idée est cohérente, non qu'elle est vraie du monde.
 
@@ -33,6 +35,7 @@ On garde tout : les preuves, les réfutations, les erreurs de Peirce et les nôt
 - `PeirceLean/` : les preuves, rangées par thème.
   - `Multitudes/`, `Parties/`, `Connexion/`, `Identite/`, `Place/` correspondent aux parties de la carte.
   - `Vargas/` étudie le modèle de Francisco Vargas.
+  - `Cadres/` compare plusieurs cadres mathématiques, et traite de la loi prise en général.
   - `Outils/` contient des lemmes généraux.
 - `enquetes/` : une enquête par question.
 - `scripts/` : les contrôles. À chaque envoi, GitHub vérifie la forme des textes et leurs liens, puis toutes les preuves. Il vérifie aussi qu'aucune preuve n'ajoute d'axiome aux trois que Lean admet d'ordinaire.

@@ -31,6 +31,12 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
   - Erreur corrigée (E004, et le cours du 20 décembre). J'avais écrit que Peirce tenait l'hypothèse du continu pour un acquis. À l'automne 1907, il note qu'elle n'a jamais été exactement démontrée.
 - Problème ajouté au programme : la ressemblance peut-elle tenir lieu d'identité ? (n° 14)
 - Dépôt restructuré : preuves rangées par thème, carte, programme, lexique et bibliographie. Le contrôle automatique vérifie aussi les liens, les pages et les noms cités.
+- Consigne d'Aubin : ne pas s'enfermer dans un formalisme avant d'avoir cherché celui qui convient, et le plus général possible. Sept lectures séparées : cinq défendent chacune un cadre, une plaide contre nous par les textes, une cherche le cadre de l'esthétique.
+- E015 ouverte. Quinze énoncés sont démontrés sans aucun axiome, et un contrôle le vérifie à chaque envoi.
+- E016 close : des points exactement semblables, sur une ligne ordinaire.
+- E017 ouverte : la phrase de 1902 prise à la lettre. Problème 12 résolu.
+- **Hypothèse directrice remplacée.** L'ancienne renversait l'ordre des raisons de Peirce, et reprenait à notre compte une objection qu'il refuse.
+- « Multitude and Number » lu en entier (E013). Problème 4 résolu. Problèmes 15, 16 et 17 ajoutés.
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 

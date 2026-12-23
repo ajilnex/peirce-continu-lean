@@ -58,6 +58,8 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Point général** (`point_general`). Un point y tel que « y est après a, ou avant b » est vrai, sans qu'aucun des deux membres le soit.
 
+**Exactement semblables** (*exactly alike*, `Semblables`). Deux points sont exactement semblables si aucune des qualités qu'on admet ne les distingue. Tout dépend donc des qualités admises. Ils peuvent rester deux points ([E016](enquetes/E016-exactement-semblables.md)).
+
 ## La ligne
 
 **Ligne de l'analyse.** La droite des nombres réels, telle que Cantor et Dedekind la définissent. Ses points sont tous distincts.
@@ -88,6 +90,17 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Cyclose** (*cyclosis*). Pour une surface, un nombre qui compte les façons d'en faire le tour sans pouvoir se resserrer en un point.
 
+## La loi prise en général
+
+**Loi de relation** (*law of relationship*, `Loi`). Des relations, et une règle qui dit quels groupes de marques, munis de ces relations, sont admis. Toute partie d'un groupe admis est admise. Le mot est de Peirce, la définition est la nôtre ([E017](enquetes/E017-loi-de-relation-en-general.md)).
+
+**Marque.** Un point déterminé. Marquer, c'est ajouter un individu dont on dit les relations avec ceux qui sont déjà marqués.
+
+**Stade.** Un groupe de marques admis par la loi. On passe d'un stade à un autre en ajoutant des marques, sans rien changer aux relations des anciennes.
+
+**Prise en général.** On considère tous les stades que la loi admet, sans en choisir un. Une qualité vaut alors d'une marque si elle vaut encore d'elle à tous les stades suivants. Les mathématiciens parlent de *modèle générique*.
+
+
 ## Les axiomes en jeu
 
 **Axiome du choix.** Dans une famille de collections non vides, on peut choisir un individu de chacune, d'un seul coup. Il revient au même de dire que toute collection se range de façon que chacune de ses parties non vides ait un premier individu.
@@ -99,5 +112,9 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 ## La vérification
 
 **Lean.** Un logiciel qui contrôle chaque pas d'une démonstration. **Mathlib** est la bibliothèque de mathématiques déjà vérifiées sur laquelle le dépôt s'appuie.
+
+**Cadre.** Les règles de raisonnement et les objets de départ qu'on se donne. Celui de Mathlib admet le tiers exclu et le choix, et fait des espaces avec des ensembles de points. Un résultat peut dépendre du cadre ([E015](enquetes/E015-quel-cadre.md)).
+
+**Sans aucun axiome.** Se dit d'une preuve qui n'emploie que les règles de base de Lean, sans tiers exclu ni choix. Elle vaut alors aussi en logique intuitionniste.
 
 **Modèle.** Un exemple construit où des énoncés sont vrais. Il montre qu'ils ne se contredisent pas. Il ne montre pas que le monde est ainsi, ni que Peirce y pensait.

@@ -65,3 +65,4 @@ Provisoirement, le possible de Peirce partage un trait avec le « pas encore con
 ## Historique
 - 2026-12-20 : ouverte sur une question d'Aubin.
 - 2026-12-23 : étapes 4, 6 et 7 ajoutées ; textes remis dans l'ordre des dates. **Erreur corrigée** : la formule « indeterminate yet capable of determination » était attribuée à PMSW ; elle est de RLT 247. Pages de Zalamea corrigées : les numéros donnés étaient ceux du fichier, non ceux du livre imprimé.
+- 2026-12-23 : le cas laissé ouvert ici, où des points nouveaux apparaissent en cours de route, est traité dans [E017](E017-loi-de-relation-en-general.md).

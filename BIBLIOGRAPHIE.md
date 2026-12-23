@@ -76,3 +76,11 @@ Déjà dans la bibliothèque de travail :
 - Ø. Linnebo et S. Shapiro, « Actual and Potential Infinity », *Noûs* (problèmes 9 et 12).
 - S. G. Matthews, « Partial Metric Topology », *Annals of the New York Academy of Sciences* 728, 1994, p. 183-197 ([texte libre](https://www.dcs.warwick.ac.uk/pmetric/Ma94.pdf)), sur les écarts non nuls avec soi (problème 14).
 - M. Bukatin, R. Kopperman et S. Matthews, « Some corollaries of the correspondence between partial metrics and multivalued equalities », *Fuzzy Sets and Systems* 256, 2014, p. 57-72 ([présentation](https://www.cs.brandeis.edu/~bukatin/distances_and_equalities.html)) (problème 14).
+- S. Mac Lane et I. Moerdijk, *Sheaves in Geometry and Logic*, Springer, 1992, chapitre VIII (la relation d'ordre prise en général, E017).
+- G. Locke, « Peirce's Metaphysics: Evolution, Synechism, and the Mathematical Conception of the Continuum », *Transactions* 36, 2000, p. 133-147, cité par Zalamea 2012 (généralité et continuité, E017).
+- F. W. Lawvere, « Cohesive Toposes and Cantor's “lauter Einsen” », *Philosophia Mathematica* 2, 1994 (des unités sans différence, E015 et E016).
+- M. Shulman, « Brouwer's fixed-point theorem in real-cohesive homotopy type theory », 2015 ([texte libre](https://arxiv.org/abs/1509.07584)) (la ligne et la cohésion, E015).
+- J. Isbell, « Atomless parts of spaces », *Mathematica Scandinavica* 31, 1972 (parties sans points, problème 17).
+- D. van Dalen, « How connected is the intuitionistic continuum? », *Journal of Symbolic Logic* 62, 1997 (ce qui se coupe chez Brouwer, E015).
+- R. Penrose, « On the Cohomology of Impossible Figures », *Leonardo* 25, 1992 (problème 1).
+- R. Thom, « Local et global dans l'œuvre d'art », *Le Débat* 24, 1983 (problème 1).
