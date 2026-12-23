@@ -55,6 +55,7 @@ Déjà dans la bibliothèque de travail :
 - T. Herron, « C. S. Peirce's Theories of Infinitesimals », *Transactions* 33/3, 1997, p. 590-645 (problème 5).
 - R. Shusterman, « The Aesthetic Imperative: From Normative Science and Self-Control to Somaesthetics », dans *The Oxford Handbook of Charles S. Peirce*, 2024, p. 111 et suiv. (problème 1).
 - K. A. Parker, *The Continuity of Peirce's Thought*, Vanderbilt University Press, 1998 (problème 1).
+- R. R. Dipert, « Peirce's Philosophical Conception of Sets », dans N. Houser, D. D. Roberts et J. Van Evra (dir.), *Studies in the Logic of Charles Sanders Peirce*, Indiana University Press, 1997, p. 53-76 (problèmes 4 et 10).
 
 À obtenir :
 - R. Lane, « Peirce's Triadic Logic Revisited », *Transactions* 35/2, 1999, p. 284-311 (problème 11).
@@ -62,5 +63,6 @@ Déjà dans la bibliothèque de travail :
 - M. E. Moore (dir.), *New Essays on Peirce's Mathematical Philosophy*, Open Court, 2010. On y trouve Ehrlich, « The Absolute Arithmetic Continuum and Its Peircean Counterpart », p. 235-281, et Havenel, « Peirce's Topological Concepts », p. 283-322 (problèmes 9 et 13).
 - M. E. Moore, « Is Synechism Necessary? », *Cognitio* 14/1, 2013, p. 101-121.
 - M. E. Moore, « Peirce's Prepunctual Continuum », et J. Havenel, « Peirce's Meditations on Continuity: From Transitivity to Topology », *Cuadernos de Sistemática Peirceana* 7, 2015.
-- R. R. Dipert, « Peirce's Philosophical Conception of Sets », dans N. Houser et al. (dir.), *Studies in the Logic of Charles S. Peirce*, Indiana University Press, 1997, p. 53-76 (problèmes 4 et 10).
 - M. P. Fourman et D. S. Scott, « Sheaves and Logic », dans *Applications of Sheaves*, Springer, 1979, p. 302-401 (identité graduée, E009).
+- M. E. Moore, « On Peirce's Discovery of Cantor's Theorem », *Cognitio* 8, 2007 (preuve de Peirce sur les sous-collections, E013).
+- Ø. Linnebo et S. Shapiro, « Actual and Potential Infinity », *Noûs* (problèmes 9 et 12).

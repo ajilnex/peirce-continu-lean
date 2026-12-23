@@ -97,7 +97,7 @@ L'ordre suit ce que Peirce appelle l'économie de la recherche : « cost; the va
 ### 10. Des correspondances données par des règles
 - **Texte.** [CP 4.178](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=614&passage=it%20must%20not%20be%20supposed%20that%20even%20if%20a%20collection%20is%20so%20great%20that%20the%20constituent%20units%20lose%20their%20individual%20identity%2C%20a%20one-to-one%20relation%20necessarily%20becomes%20impossible.) (1897) : des unités sans identité individuelle peuvent encore être mises en correspondance, par des règles générales ([CP 4.178](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=614&passage=the%20general%20rules%20of%20the%20genesis%20of%20the%20two%20collections%20necessitate%20the%20falling%20of%20all%20the%20other%20individuals%20into%20their%20places%20in%20the%20correspondence)).
 - **La difficulté.** Si la correspondance respecte elle-même l'identité, aucune collection n'égale ses sous-collections (démontré, E013). Peirce semble pourtant demander les deux.
-- **À chercher.** Un sens du mot « règle » qui lève la difficulté, ou la preuve qu'il n'y en a pas.
+- **À chercher.** Un sens du mot « règle » qui lève la difficulté, ou la preuve qu'il n'y en a pas. À lire d'abord : Dipert (1997), sur ce que Peirce appelle une collection.
 
 ### 11. Les trois valeurs de 1909
 - **Ce qu'on a.** Les tables de Peirce ne rendent pas la règle du voisinage pour « et » ni pour « non » (démontré, E014).
