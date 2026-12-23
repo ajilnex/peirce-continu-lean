@@ -6,6 +6,7 @@ import PeirceLean.Multitudes.SecondeAbnumerable
 import PeirceLean.Multitudes.PreuveDePeirce
 import PeirceLean.Parties.ContinuParfait
 import PeirceLean.Parties.Dilemme1903
+import PeirceLean.Parties.UniversContinu
 import PeirceLean.Identite.Indistincts
 import PeirceLean.Identite.Fusion
 import PeirceLean.Identite.Agregat
