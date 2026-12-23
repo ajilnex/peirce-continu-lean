@@ -10,6 +10,7 @@ import PeirceLean.Identite.Indistincts
 import PeirceLean.Identite.Fusion
 import PeirceLean.Identite.Agregat
 import PeirceLean.Connexion.SingularitesTopiques
+import PeirceLean.Connexion.SingulariteTotale
 import PeirceLean.Connexion.Coupure
 import PeirceLean.Connexion.Relations
 import PeirceLean.Connexion.Cohesion
@@ -26,3 +27,4 @@ import PeirceLean.Place.Hachoir
 import PeirceLean.Place.Unicite
 import PeirceLean.Place.Marquages
 import PeirceLean.Place.Dilemme
+import PeirceLean.Place.Reels
