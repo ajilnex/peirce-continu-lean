@@ -68,7 +68,9 @@ jamais : il vaut toujours, ou il ne vaut jamais. Ce qui change échappe donc au 
 theorem pas_de_changement_soudain (U : Opens ℝ) (h : U ⊔ Uᶜ = ⊤) : U = ⊤ ∨ U = ⊥ := by
   rcases PlaceEtCohesion.occasions_connexes h (inf_compl_self U) with h1 | h1
   · exact Or.inl h1
-  · exact Or.inr (compl_eq_top.mp h1)
+  · have h2 := inf_compl_self U
+    rw [h1, inf_top_eq] at h2
+    exact Or.inr h2
 
 /-- Le présent, pris comme une grandeur : à chaque instant, sa valeur est cet instant. -/
 def present : C(ℝ, ℝ) := ContinuousMap.id ℝ

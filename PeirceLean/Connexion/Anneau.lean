@@ -269,7 +269,7 @@ theorem position_atteinte (c f : Point) (hf : ∀ t, f t ≠ c t) : ∃ a, posit
     have h1 : ContinuousAt (fun t => f t - c t) t :=
       (f.continuous.sub c.continuous).continuousAt
     have h2 : ContinuousAt (fun x : Cercle => (AddCircle.equivIco (1 : ℝ) 0 x).1) (f t - c t) :=
-      continuousAt_subtype_val.comp (AddCircle.continuousAt_equivIco (1 : ℝ) 0 (hd t))
+      continuousAt_subtypeVal.comp (AddCircle.continuousAt_equivIco (1 : ℝ) 0 (hd t))
     exact ContinuousAt.comp (f := fun t => f t - c t) h2 h1
   have hcoe : ∀ t, ((s t : ℝ) : Cercle) = f t - c t := fun t => AddCircle.coe_equivIco
   have hs01 : ∀ t, 0 < s t ∧ s t < 1 := by
