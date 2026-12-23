@@ -112,22 +112,22 @@ theorem indivisible_connexe [Nonempty A] (I : Identite H A) (hI : Indivisible I)
   · exact Or.inl (h x)
   · exact Or.inr (h x)
 
-/-- Quand « p ou q » n'est vrai que si p est vrai ou si q est vrai, la ligne se divise. Il
-suffit qu'elle ait deux points a et b dont l'un est pleinement avant l'autre, et un ordre qui
-se compare : si x est avant y, tout z est après x ou avant y. La cohésion demande donc des
-« ou » vrais dont aucun des deux membres n'est vrai. -/
-theorem disjonction_divise [Nontrivial H] (I : Identite H A) (avant : A → A → H)
+/-- Une ligne se divise à un point b dès que, pour tout x avant b et tout y, la question « y
+est-il après x, ou avant b ? » reçoit toujours l'une des deux réponses. On suppose l'ordre
+comparable (si x est avant b, tout y est après x ou avant b) et on demande qu'un point au
+moins soit pleinement avant b. -/
+theorem reponses_divisent [Nontrivial H] (I : Identite H A) (avant : A → A → H)
     (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
-    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥)
-    (hou : ∀ u v : H, u ⊔ v = ⊤ → u = ⊤ ∨ v = ⊤) {a b : A} (hab : avant a b = ⊤) :
-    ¬ Indivisible I := by
+    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥) {a b : A} (hab : avant a b = ⊤)
+    (hou : ∀ x y, avant x b = ⊤ → avant x y ⊔ avant y b = ⊤ →
+      avant x y = ⊤ ∨ avant y b = ⊤) : ¬ Indivisible I := by
   classical
   intro hI
   have key : ∀ x y, avant x b = ⊤ → avant y b ≠ ⊤ → I.eg x y = ⊥ := by
     intro x y hx hy
     have h1 := hcomp x b y
     rw [hx, top_le_iff] at h1
-    rcases hou _ _ h1 with h2 | h2
+    rcases hou x y hx h1 with h2 | h2
     · have h3 := hexcl x y
       rwa [h2, inf_top_eq] at h3
     · exact absurd h2 hy
@@ -162,20 +162,31 @@ theorem disjonction_divise [Nontrivial H] (I : Identite H A) (avant : A → A �
     rw [ite_eq_left hab] at h1
     exact bot_ne_top h1
 
-/-- Dit positivement : sur une ligne qu'on ne peut pas couper et qui a deux points pleinement
-l'un avant l'autre, il y a un « p ou q » vrai dont ni p ni q n'est vrai, et dont les deux
-membres empiètent l'un sur l'autre. -/
-theorem ou_indecis [Nontrivial H] (I : Identite H A) (hI : Indivisible I) (avant : A → A → H)
+/-- En particulier, la ligne se divise si « p ou q » n'est jamais vrai sans que p soit vrai ou
+que q soit vrai. -/
+theorem disjonction_divise [Nontrivial H] (I : Identite H A) (avant : A → A → H)
+    (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
+    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥)
+    (hou : ∀ u v : H, u ⊔ v = ⊤ → u = ⊤ ∨ v = ⊤) {a b : A} (hab : avant a b = ⊤) :
+    ¬ Indivisible I :=
+  reponses_divisent I avant hirr hcomp hexcl hab fun _ _ _ h => hou _ _ h
+
+/-- Le point général. Sur une ligne qu'on ne peut pas couper et qui a deux points séparés, il y
+a un point y placé comme le triangle en général de Peirce, qui n'est ni isocèle ni scalène
+(CP 5.505). « y est après x ou avant b » est vrai de lui, sans que « y est après x » le soit,
+ni « y est avant b » ; et les deux membres empiètent l'un sur l'autre. -/
+theorem point_general [Nontrivial H] (I : Identite H A) (hI : Indivisible I) (avant : A → A → H)
     (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
     (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥) {a b : A} (hab : avant a b = ⊤) :
-    ∃ u v : H, u ⊔ v = ⊤ ∧ u ≠ ⊤ ∧ v ≠ ⊤ ∧ u ⊓ v ≠ ⊥ := by
+    ∃ x y, avant x b = ⊤ ∧ avant x y ⊔ avant y b = ⊤ ∧ avant x y ≠ ⊤ ∧ avant y b ≠ ⊤ ∧
+      avant x y ⊓ avant y b ≠ ⊥ := by
   by_contra hno
-  refine disjonction_divise I avant hirr hcomp hexcl (fun u v huv => ?_) hab hI
+  refine reponses_divisent I avant hirr hcomp hexcl hab (fun x y hx hxy => ?_) hI
   by_contra h
   rw [not_or] at h
-  refine hno ⟨u, v, huv, h.1, h.2, fun h0 => ?_⟩
+  refine hno ⟨x, y, hx, hxy, h.1, h.2, fun h0 => ?_⟩
   haveI : Nonempty A := ⟨a⟩
-  rcases indivisible_connexe I hI u v huv h0 with h1 | h1
+  rcases indivisible_connexe I hI _ _ hxy h0 with h1 | h1
   · exact h.1 h1
   · exact h.2 h1
 

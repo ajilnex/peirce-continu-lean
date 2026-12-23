@@ -58,6 +58,21 @@ theorem marques_distinctes (L : LigneCohesive H A) {a b : A} (h : L.avant a b = 
     L.identite.eg a b = ⊥ := by
   rw [← L.serre, h, top_sup_eq, compl_top]
 
+/-- Deux points ne sont pas à la fois identiques et l'un avant l'autre. -/
+theorem identiques_ou_ordonnes (L : LigneCohesive H A) (a b : A) :
+    L.identite.eg a b ⊓ L.avant a b = ⊥ := by
+  rw [← L.serre a b, inf_comm]
+  exact le_bot_iff.mp ((inf_le_inf_right _ le_sup_left).trans (inf_compl_self _).le)
+
+/-- Dès que deux points sont marqués sur une ligne cohésive, il y a sur elle un point général,
+au sens de CP 5.505 (voir `Cohesion.point_general`). -/
+theorem point_general (L : LigneCohesive H A) {a b : A} (hab : L.avant a b = ⊤) :
+    ∃ x y, L.avant x b = ⊤ ∧ L.avant x y ⊔ L.avant y b = ⊤ ∧ L.avant x y ≠ ⊤ ∧
+      L.avant y b ≠ ⊤ ∧ L.avant x y ⊓ L.avant y b ≠ ⊥ := by
+  haveI : Nontrivial H := ⟨⊥, ⊤, L.distinguer⟩
+  exact Cohesion.point_general L.identite (indivisible L) L.avant L.irrefl L.compare
+    (identiques_ou_ordonnes L) hab
+
 /-- Règle (2) du continu parfait (CP 4.642) : tous les points se valent. N'importe quel point
 prend la place de n'importe quel autre par un glissement qui conserve l'identité et l'ordre. -/
 theorem homogene (L : LigneCohesive H A) (x y : A) :
