@@ -62,7 +62,7 @@ def eclat (rang : P → Ordinal.{0}) (κ : Ordinal.{0}) (hκ : ∀ p, rang p < �
     Lieu R where
   len := κ
   val γ := if γ < κ then (if ∃ q, rang q = γ ∧ q ≤ p then b else a) else default
-  len_pos := lt_of_le_of_lt (by first | exact zero_le _ | exact Ordinal.zero_le _) (hκ p)
+  len_pos := lt_of_le_of_lt (by first | exact zero_le | exact zero_le _) (hκ p)
   val_eq γ h := by simp [not_lt.mpr h]
 
 open Classical in
@@ -166,7 +166,7 @@ theorem pas_de_place_entre :
   constructor
   · intro n
     refine ⟨0, zero_lt_one, zero_lt_one, fun δ hδ => ?_, ?_⟩
-    · exact absurd hδ (not_lt.mpr (by first | exact zero_le _ | exact Ordinal.zero_le _))
+    · exact absurd hδ (not_lt.mpr (by first | exact zero_le | exact zero_le _))
     · rw [seul_val, seul_val]
       positivity
   · rintro ⟨z, ⟨γ, hγ, -, -, h1⟩, h2⟩

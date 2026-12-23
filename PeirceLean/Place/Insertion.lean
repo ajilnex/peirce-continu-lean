@@ -13,6 +13,17 @@ def PlaceEntre (L : Type 1) [LinearOrder L] : Prop :=
   ∀ (ι κ : Type) (a : ι → L) (b : κ → L), (∀ i j, a i < b j) →
     ∃ x, (∀ i, a i < x) ∧ (∀ j, x < b j)
 
+/-- La même place, dite pour des parties de la ligne au lieu de familles. -/
+theorem PlaceEntre.petits {L : Type 1} [LinearOrder L] (hL : PlaceEntre L) (A B : Set L)
+    [Small.{0} A] [Small.{0} B] (h : ∀ a ∈ A, ∀ b ∈ B, a < b) :
+    ∃ x, (∀ a ∈ A, a < x) ∧ (∀ b ∈ B, x < b) := by
+  obtain ⟨x, h1, h2⟩ := hL (Shrink.{0} A) (Shrink.{0} B)
+    (fun i => ((equivShrink A).symm i).1) (fun j => ((equivShrink B).symm j).1)
+    (fun i j => h _ ((equivShrink A).symm i).2 _ ((equivShrink B).symm j).2)
+  refine ⟨x, fun a ha => ?_, fun b hb => ?_⟩
+  · simpa using h1 (equivShrink A ⟨a, ha⟩)
+  · simpa using h2 (equivShrink B ⟨b, hb⟩)
+
 /-- S'il y a toujours de la place, les points de la ligne ne forment pas un ensemble. -/
 theorem place_donc_supermultitude (L : Type 1) [LinearOrder L] (hL : PlaceEntre L) :
     ¬ Small.{0} L := by
