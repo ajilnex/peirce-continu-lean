@@ -261,8 +261,78 @@ theorem eclatement {T N : Type} [LinearOrder T] [LinearOrder N] (x : T) :
   have hz : StrictMono fun n : N => (toLex (x, n) : T ×ₗ N) := fun a b hab =>
     Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, hab⟩)
   refine ⟨T ×ₗ N, inferInstance, ⟨_, hf⟩, ⟨_, hz.monotone⟩, hz, fun s => ⟨fun h => ?_, ?_⟩⟩
-  · exact ⟨(ofLex s).2, by rw [← h]; rfl⟩
+  · have h' : (ofLex s).1 = x := h
+    exact ⟨(ofLex s).2, congrArg toLex (Prod.ext h'.symm rfl)⟩
   · rintro ⟨n, rfl⟩
     rfl
+
+/-! ### Le tiers exclu et le point général -/
+
+/-- « The principle of excluded middle only applies to an individual » (CP 6.168). Du point en
+général, « il y a un point après lui » n'est ni vrai, ni faux pour toujours : il y a des points
+dont cela devient vrai. -/
+theorem tiers_exclu_du_point_general {Adm : Type → Prop} :
+    ∃ P : Qualite Adm Ajouter (Fin 0),
+      ¬ P.vaut (Fin 1) ⟨fun e => e.elim0, fun e => e.elim0⟩ 0 ∧
+      ∃ f : Fin 1 →o Fin 2, Ajouter (Fin 1) (Fin 2) f ∧
+        P.vaut (Fin 2) ⟨fun e => e.elim0, fun e => e.elim0⟩ (f 0) := by
+  refine ⟨⟨fun S _ _ x => ∃ y, x < y, ?_⟩, ?_, cas 0, cas_permis 0, 1, ?_⟩
+  · rintro S T _ _ _ _ i f _ hf x ⟨y, hy⟩
+    exact ⟨f y, hf hy⟩
+  · rintro ⟨y, hy⟩
+    exact absurd hy (by rw [Subsingleton.elim y 0]; exact lt_irrefl _)
+  · show (0 : Fin 2) < 1
+    decide
+
+/-! ### En quel sens cette ligne est générale -/
+
+/-- La qualité P, lue sur une ligne particulière K où les marques sont placées par j. Elle vaut
+d'un point de K si elle vaut de lui à un stade fini pris sur K. -/
+def Qualite.lue {M : Type} [LinearOrder M] (P : Qualite (fun S => Finite S) Ajouter M) {K : Type}
+    [LinearOrder K] (j : M →o K) (x : K) : Prop :=
+  ∃ (S : Type) (_ : LinearOrder S) (i : M →o S) (e : S →o K) (s : S),
+    Finite S ∧ Ajouter M S i ∧ Ajouter S K e ∧ e.comp i = j ∧ e s = x ∧ P.vaut S i s
+
+/-- Ce qui vaut de la ligne en général vaut de chaque ligne particulière, et rien d'autre ne vaut
+de toutes. -/
+theorem generalite {M : Type} [LinearOrder M] [Finite M]
+    (P : Qualite (fun S => Finite S) Ajouter M) :
+    P.partout ↔ ∀ (K : Type) [LinearOrder K] (j : M →o K), StrictMono j → ∀ x, P.lue j x := by
+  constructor
+  · intro h K _ j hj x
+    let S := {k : K // k = x ∨ ∃ m, j m = k}
+    let g : Option M → S := fun o =>
+      o.elim ⟨x, Or.inl rfl⟩ fun m => ⟨j m, Or.inr ⟨m, rfl⟩⟩
+    have hg : Function.Surjective g := by
+      rintro ⟨k, hk⟩
+      rcases hk with hk | ⟨m, hk⟩
+      · exact ⟨none, Subtype.ext hk.symm⟩
+      · exact ⟨some m, Subtype.ext hk⟩
+    have hS : Finite S := Finite.of_surjective g hg
+    let i : M →o S := ⟨fun m => ⟨j m, Or.inr ⟨m, rfl⟩⟩, fun _ _ h => j.monotone h⟩
+    have hi : Ajouter M S i := fun _ _ h => hj h
+    let e : S →o K := ⟨fun s => s.1, fun _ _ h => h⟩
+    have he : Ajouter S K e := fun _ _ h => h
+    exact ⟨S, inferInstance, i, e, ⟨x, Or.inl rfl⟩, hS, hi, he,
+      OrderHom.ext _ _ (funext fun _ => rfl), rfl, h S hS i hi _⟩
+  · intro h S _ hS i hi x
+    obtain ⟨S', _, i', e, s, hS', hi', he, hc, hx, hv⟩ := h S i hi x
+    have h1 := P.persiste S' S hS' hS i' e hi' he s hv
+    rw [hc, hx] at h1
+    exact h1
+
+/-- Aucune ligne particulière n'est coupée par des qualités générales, c'est-à-dire par des
+qualités qui ne nomment aucun de ses points. -/
+theorem aucune_ligne_coupee (P Q : Qualite (fun S => Finite S) Ajouter (Fin 0))
+    (tout : ∀ (S : Type) [LinearOrder S], Finite S → ∀ i : Fin 0 →o S, Ajouter (Fin 0) S i →
+      ∀ x, P.vaut S i x ∨ Q.vaut S i x)
+    (sans : ∀ (S : Type) [LinearOrder S], Finite S → ∀ i : Fin 0 →o S, Ajouter (Fin 0) S i →
+      ∀ x, ¬ (P.vaut S i x ∧ Q.vaut S i x))
+    (K : Type) [LinearOrder K] (j : Fin 0 →o K) : (∀ x, P.lue j x) ∨ ∀ x, Q.lue j x := by
+  have hj : StrictMono j := fun e => e.elim0
+  have h1 : Finite (Fin 1) := inferInstance
+  rcases sans_marque (Adm := fun S => Finite S) h1 P Q tout sans with h | h
+  · exact Or.inl ((generalite P).mp h K j hj)
+  · exact Or.inr ((generalite Q).mp h K j hj)
 
 end LigneGenerale
