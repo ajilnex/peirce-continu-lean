@@ -1,4 +1,5 @@
 import PeirceLean.Connexion.Immediat
+import PeirceLean.Connexion.Instant
 
 /-!
   Quand rien n'est pleinement identique à soi. Enquête E009.
@@ -10,7 +11,9 @@ import PeirceLean.Connexion.Immediat
   Jusqu'ici, l'identité graduée supposait que chaque individu soit pleinement lui-même. On retire
   cette clause. Il reste une relation symétrique et transitive, à valeurs graduées : c'est la notion
   de Fourman et Scott, qui lisent le degré de « a est a » comme le degré auquel a existe. Peirce parle,
-  lui, du vague d'une idée. Les théorèmes qui suivent ne dépendent pas de la lecture choisie.
+  lui, du vague d'une idée. Les théorèmes généraux ne dépendent pas de la lecture choisie. Les deux
+  exemples de la fin répondent chacun à l'une des deux : dans le premier, un individu n'est lui-même
+  qu'un temps ; dans le second, « a est a » n'est jamais refusé, sans être pleinement vrai.
 -/
 
 open TopologicalSpace
@@ -303,7 +306,69 @@ theorem pendant_indivisible [Nontrivial H] [Nonempty A] (I : Identite H A)
 
 end General
 
-/-! ### Un exemple -/
+section Couvrir
+
+variable {H : Type*} [Order.Frame H] {A : Type*}
+
+/-- Il suffit même que les durées, prises ensemble, couvrent tout. Elles peuvent être faites de
+plusieurs morceaux. -/
+theorem pendant_indivisible_si_couvre (I : Identite H A) (hI : Cohesion.Indivisible I)
+    {D : Type*} (d : D → H) (hd : ⨆ i, d i = ⊤) : Indivisible (pendant I d) := by
+  intro P Q hP hQ htop hbot
+  have hsoi : ∀ a i, soi (pendant I d) (a, i) = d i := fun a i => soi_pendant I d (a, i)
+  have hresp : ∀ R : A × D → H, EstSousCollection (pendant I d) R →
+      Respecte I (fun a => ⨆ i, R (a, i)) := by
+    intro R hR a b
+    show (⨆ i, R (a, i)) ⊓ I.eg a b ≤ ⨆ i, R (b, i)
+    rw [iSup_inf_eq]
+    refine iSup_le fun i => le_trans ?_ (le_iSup (fun i => R (b, i)) i)
+    refine le_trans (le_inf inf_le_left ?_) (hR.respecte (a, i) (b, i))
+    show R (a, i) ⊓ I.eg a b ≤ I.eg a b ⊓ (d i ⊓ d i)
+    rw [inf_idem]
+    exact le_inf inf_le_right (inf_le_left.trans ((hR.borne (a, i)).trans (hsoi a i).le))
+  have hcroise : ∀ a i j, P (a, i) ⊓ Q (a, j) = ⊥ := by
+    intro a i j
+    refine le_bot_iff.mp (le_trans (le_inf ?_ inf_le_right) (hbot (a, j)).le)
+    refine le_trans (le_inf inf_le_left ?_) (hP.respecte (a, i) (a, j))
+    show P (a, i) ⊓ Q (a, j) ≤ I.eg a a ⊓ (d i ⊓ d j)
+    rw [I.refl, top_inf_eq]
+    exact inf_le_inf ((hP.borne (a, i)).trans (hsoi a i).le)
+      ((hQ.borne (a, j)).trans (hsoi a j).le)
+  have h1 : ∀ a, (⨆ i, P (a, i)) ⊔ (⨆ i, Q (a, i)) = ⊤ := by
+    intro a
+    rw [← iSup_sup_eq]
+    exact (iSup_congr fun i => (htop (a, i)).trans (hsoi a i)).trans hd
+  have h2 : ∀ a, (⨆ i, P (a, i)) ⊓ (⨆ i, Q (a, i)) = ⊥ := by
+    intro a
+    rw [iSup_inf_eq]
+    refine iSup_eq_bot.mpr fun i => ?_
+    rw [inf_iSup_eq]
+    exact iSup_eq_bot.mpr fun j => hcroise a i j
+  rcases hI _ _ (hresp P hP) (hresp Q hQ) h1 h2 with h | h
+  · left
+    rintro ⟨a, i⟩
+    have h3 : (⨆ j, P (a, j)) = ⊤ := h a
+    have h4 : Q (a, i) = ⊥ := by
+      have h5 : (⨆ j, P (a, j)) ⊓ Q (a, i) = ⊥ := by
+        rw [iSup_inf_eq]
+        exact iSup_eq_bot.mpr fun j => hcroise a j i
+      rwa [h3, top_inf_eq] at h5
+    have h6 := htop (a, i)
+    rwa [h4, sup_bot_eq] at h6
+  · right
+    rintro ⟨a, i⟩
+    have h3 : (⨆ j, Q (a, j)) = ⊤ := h a
+    have h4 : P (a, i) = ⊥ := by
+      have h5 : P (a, i) ⊓ (⨆ j, Q (a, j)) = ⊥ := by
+        rw [inf_iSup_eq]
+        exact iSup_eq_bot.mpr fun j => hcroise a i j
+      rwa [h3, inf_top_eq] at h5
+    have h6 := htop (a, i)
+    rwa [h4, bot_sup_eq] at h6
+
+end Couvrir
+
+/-! ### Premier exemple : n'être soi qu'un temps -/
 
 /-- Un intervalle est d'un seul tenant. -/
 theorem intervalle_d_un_seul_tenant (a b : ℝ) (u v : Opens ℝ)
@@ -371,5 +436,68 @@ theorem jamais_pleinement (x y : C(ℝ, ℝ) × ℕ) : ligne.eg x y ≠ ⊤ := b
   have h1 : ligne.eg x y ≤ duree x.2 := inf_le_right.trans inf_le_left
   rw [h, top_le_iff] at h1
   exact duree_bornee x.2 h1
+
+/-- Hors de sa durée, « a est a » est refusé : a n'y est pas. -/
+theorem refuse_hors_de_sa_duree (x : C(ℝ, ℝ) × ℕ) : (soi ligne x)ᶜ ≠ ⊥ := by
+  have h : soi ligne x = duree x.2 := soi_pendant _ _ x
+  rw [h]
+  refine PlaceEtCohesion.pas_vide (t := (x.2 : ℝ) + 2) ?_
+  have h1 : (x.2 : ℝ) + 2 ∈ interior ((duree x.2 : Set ℝ))ᶜ := by
+    refine mem_interior.mpr ⟨Set.Ioi ((x.2 : ℝ) + 1), fun s hs => ?_, isOpen_Ioi, ?_⟩
+    · refine (Set.mem_compl_iff _ _).mpr fun hs' => ?_
+      have h2 : (x.2 : ℝ) + 1 < s := hs
+      have h3 : -((x.2 : ℝ) + 1) < s ∧ s < (x.2 : ℝ) + 1 := hs'
+      exact lt_asymm h2 h3.2
+    · show (x.2 : ℝ) + 1 < (x.2 : ℝ) + 2
+      linarith
+  rw [← Opens.coe_compl_eq_interior_compl] at h1
+  exact h1
+
+/-! ### Second exemple : une identité avec soi jamais refusée, jamais pleine -/
+
+/-- Toutes les occasions, sauf l'instant x. -/
+def saufEn (x : ℝ) : Opens ℝ := Instant.autour fun t => t ≠ x
+
+theorem sauf_en_couvre : ⨆ x, saufEn x = ⊤ := by
+  rw [eq_top_iff]
+  intro t _
+  have h : t ∈ saufEn (t + 1) := by
+    show t ∈ ((Instant.autour fun s => s ≠ t + 1 : Opens ℝ) : Set ℝ)
+    rw [Instant.autour_autre]
+    exact Set.mem_compl_singleton_iff.mpr (ne_of_lt (lt_add_one t))
+  exact (le_iSup saufEn (t + 1)) h
+
+theorem sauf_en_incomplet (x : ℝ) : saufEn x ≠ ⊤ := by
+  intro h
+  have h1 : x ∈ saufEn x := by
+    rw [h]
+    exact Opens.mem_top _
+  have h2 : x ∈ ((Instant.autour fun s => s ≠ x : Opens ℝ) : Set ℝ) := h1
+  rw [Instant.autour_autre] at h2
+  exact Set.mem_compl_singleton_iff.mp h2 rfl
+
+/-- Les points de la même ligne, chacun pris partout sauf en un instant. -/
+noncomputable def ligneVague : IdentitePartielle (Opens ℝ) (C(ℝ, ℝ) × ℝ) :=
+  pendant PlacePotentielle.etage.identite saufEn
+
+/-- On ne peut pas couper cette ligne non plus. -/
+theorem ligne_vague_indivisible : Indivisible ligneVague :=
+  pendant_indivisible_si_couvre _ (PlacePotentielle.indivisible PlacePotentielle.etage) saufEn
+    sauf_en_couvre
+
+/-- Rien n'y est pleinement identique à quoi que ce soit, pas même à soi : « it is impossible that
+A and B should be determinately exactly the same » (SWS 62). -/
+theorem vague_jamais_pleinement (x y : C(ℝ, ℝ) × ℝ) : ligneVague.eg x y ≠ ⊤ := by
+  intro h
+  have h1 : ligneVague.eg x y ≤ saufEn x.2 := inf_le_right.trans inf_le_left
+  rw [h, top_le_iff] at h1
+  exact sauf_en_incomplet x.2 h1
+
+/-- Et pourtant « a est a » n'est refusé à aucune occasion. L'individu est indéterminé quant à son
+identité avec soi, au lieu de ne pas exister. -/
+theorem vague_jamais_refuse (x : C(ℝ, ℝ) × ℝ) : (soi ligneVague x)ᶜ = ⊥ := by
+  have h : soi ligneVague x = saufEn x.2 := soi_pendant _ _ x
+  rw [h]
+  exact Instant.refus_autre x.2
 
 end AvecSoi
