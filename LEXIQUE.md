@@ -1,0 +1,97 @@
+# Lexique
+
+Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Peirce quand il y en a un. Entre accents graves, le nom de la définition dans Lean. Si notre sens s'écarte du sien, l'entrée le dit.
+
+## Les collections et les multitudes
+
+**Multitude** (*multitude*). La grandeur d'une collection d'individus distincts. Deux collections ont la même multitude si l'on peut apparier leurs individus un à un. Les mathématiciens disent *cardinal*.
+
+**Dénombrable** (*denumeral*). La multitude des nombres entiers.
+
+**Abnumérable** (*abnumeral*, *abnumerable*). Une multitude infinie qui n'est pas dénombrable. La **première** est celle des collections de nombres entiers, qui est aussi celle des nombres réels. La **seconde** est celle des collections de collections de nombres entiers, et ainsi de suite.
+
+**Supermultitudineux** (*supermultitudinous*). Se dit d'une collection qui dépasse toute multitude. Peirce la définit ainsi dans le manuscrit 28 : elle n'a pas plus de façons d'être répartie en deux demeures qu'elle n'a d'individus. Pour nous, ces deux traits sont différents, et aucun n'entraîne l'autre ([E011](enquetes/E011-toujours-de-la-place.md), [E012](enquetes/E012-cohesion.md)).
+
+**Répartition en deux demeures** (*distribution into two abodes*, `Repartition`). Une façon de placer chaque individu dans l'un de deux groupes, sans reste et sans partage. L'un des groupes peut être vide.
+
+**Sous-collection possible** (`SousCollection`). Elle dit de chaque individu à quel degré il en fait partie. Elle doit respecter l'identité : ce qui vaut de a vaut de b, dans la mesure où a est b (`Respecte`). Quand les individus sont tous distincts, c'est une collection ordinaire de certains d'entre eux.
+
+## La vérité
+
+**Occasion.** Ce selon quoi un énoncé peut valoir ou non : un instant, un lieu, un état. Le mot est le nôtre. Dans nos modèles, les occasions forment une ligne, et cette ligne est encore celle de l'analyse. C'est un défaut connu ([programme](PROGRAMME.md), problème 2).
+
+**Degré de vérité.** La partie des occasions où un énoncé vaut. **Vrai** : il vaut à toutes. **Faux** : il ne vaut à aucune. Entre les deux, il y a d'autres degrés. Un degré n'est pas une probabilité.
+
+**Règle du voisinage.** Un énoncé ne vaut à une occasion que s'il vaut tout autour d'elle. Peirce la donne en 1892, vers 1900 et en 1909 ([E014](enquetes/E014-au-point-limite.md)).
+
+**Refus d'un énoncé.** Son refus vaut à une occasion si l'énoncé ne vaut nulle part autour d'elle.
+
+**Tiers exclu** (*principle of excluded middle*). « p ou non p » est vrai, quel que soit p. Il échoue quand un énoncé change : au point où il change, ni lui ni son refus ne vaut dans tout un voisinage.
+
+**Algèbre de Heyting.** Une famille de degrés de vérité où l'on sait dire « et », « ou », « si » et « non », sans supposer le tiers exclu. Les parties ouvertes d'un espace en donnent l'exemple. Peirce n'a pas ce nom, qui vient d'un mathématicien des années 1930.
+
+**Algèbre de Boole.** La même chose, avec le tiers exclu.
+
+**Nécessaire, possible.** Nécessaire : vrai à toutes les occasions. Possible : vrai à une occasion au moins. Ce sont nos définitions de travail, plus pauvres que la modalité de Peirce ([E008](enquetes/E008-possible-et-non-construit.md)).
+
+**Général** (*general*). Ce pour quoi le tiers exclu ne vaut pas. Le triangle en général n'est ni isocèle ni scalène.
+
+**Vague** (*vague*). Ce pour quoi le principe de contradiction ne vaut pas.
+
+## L'identité
+
+**Identité graduée** (`Identite`). Elle donne à chaque énoncé « a est b » un degré de vérité. Tout individu est pleinement lui-même. L'identité est symétrique, et transitive : a est c au moins dans la mesure où a est b et b est c.
+
+**Distincts.** « a est b » est faux à toutes les occasions.
+
+**Confondus en partie, ou immédiatement liés** (`Lies`). « a est b » n'est pas entièrement faux. C'est notre traduction à l'essai de *immediate connection* ([E010](enquetes/E010-mode-de-connexion.md)). Deux individus peuvent être à la fois non identiques et non distincts.
+
+**Liés de proche en proche** (`DeProcheEnProche`). On passe de l'un à l'autre par une suite finie d'individus, chacun immédiatement lié au suivant.
+
+**Point marqué** (*marked*). Un point dont la place est fixée par rapport aux autres points marqués : il est pleinement avant, ou pleinement après chacun d'eux. Deux points marqués sont distincts.
+
+**Point général** (`point_general`). Un point y tel que « y est après a, ou avant b » est vrai, sans qu'aucun des deux membres le soit.
+
+## La ligne
+
+**Ligne de l'analyse.** La droite des nombres réels, telle que Cantor et Dedekind la définissent. Ses points sont tous distincts.
+
+**Couper** (*sever*, `Indivisible`). Répartir tous les points en deux groupes non vides, sans reste et sans partage. Une ligne qu'on ne peut pas couper est dite **indivisible**, ou **cohésive**. C'est bien plus fort que d'être d'un seul tenant : la ligne de l'analyse se coupe.
+
+**Couper librement** (`CoupureLibre`). Couper une ligne ordonnée sans qu'aucun des deux morceaux ait un bout à l'endroit de la coupure. La ligne de l'analyse se coupe, mais jamais librement : l'un des deux morceaux garde toujours un bout.
+
+**Inséparable** (`Inseparable`). Se dit d'une collection dont aucune répartition ne sépare deux individus : ils vont tous du même côté, au même degré. Indivisible veut dire : inséparable, avec des degrés de vérité d'un seul tenant.
+
+**D'un seul tenant.** Des degrés de vérité sont d'un seul tenant si l'on ne peut pas partager les occasions en deux parties ouvertes non vides, sans reste. Les mathématiciens disent *connexe*.
+
+**Place** (*room*, `PlaceEntre`). Une ligne a toujours de la place si, entre deux groupes de points marqués, dont le premier est tout entier avant le second, il y a encore un point, si nombreux que soient ces points.
+
+**Place en puissance** (`Agrandit`). La ligne donnée n'a pas toute la place demandée, mais elle s'agrandit en une ligne de même nature qui l'a.
+
+**Semblable.** Deux lignes sont semblables s'il y a de l'une à l'autre une correspondance un à un qui conserve l'ordre, et l'identité avec ses degrés s'il y a lieu.
+
+**Réflexif.** Se dit d'un tout dont chaque partie contient une partie semblable au tout. Le mot est de Zalamea ([Zalamea 2012, p. 16](https://rayons.kenoseme.fr/lire/Zalamea2012Peirce?page=29&passage=any%20of%20its%20parts%20possesses%20in%20turn%20another%20part%20similar%20to%20the%20whole)). Nous vérifions un trait plus fort : chaque partie est elle-même semblable au tout. Aucun des deux ne sépare Peirce de Cantor, si l'on ne compte pas les points pour des parties ([E011](enquetes/E011-toujours-de-la-place.md)).
+
+**Homogène.** N'importe quel point prend la place de n'importe quel autre par une transformation qui conserve toutes les relations.
+
+**Singularité topique** (*topical singularity*). Une place d'où l'on peut partir de moins de façons, ou de plus de façons, que des autres. Sur une ligne : un bout ou un embranchement.
+
+**Mode de connexion** (*mode of connection*, `MemeMode`). La façon dont une partie tient au reste. Deux parties ont le même mode si une transformation continue et réversible du tout envoie l'une sur l'autre.
+
+**Anneau** (*self-returning line*). Une ligne qui revient sur elle-même. Une seule marque ne la partage pas.
+
+**Cyclose** (*cyclosis*). Pour une surface, un nombre qui compte les façons d'en faire le tour sans pouvoir se resserrer en un point.
+
+## Les axiomes en jeu
+
+**Axiome du choix.** Dans une famille de collections non vides, on peut choisir un individu de chacune, d'un seul coup. Il revient au même de dire que toute collection se range de façon que chacune de ses parties non vides ait un premier individu.
+
+**Axiome de remplacement.** Si l'on associe un ensemble à chaque élément d'un ensemble, tous les ensembles obtenus forment à leur tour un ensemble. Il permet de dépasser l'échelle des multitudes de Peirce ([E006](enquetes/E006-echelle-des-multitudes.md)).
+
+**Hypothèse du continu.** Il n'y a pas de multitude entre celle des entiers et celle des nombres réels. L'hypothèse **généralisée** dit la même chose à chaque degré de l'échelle. Les axiomes usuels ne permettent ni de les démontrer ni de les réfuter.
+
+## La vérification
+
+**Lean.** Un logiciel qui contrôle chaque pas d'une démonstration. **Mathlib** est la bibliothèque de mathématiques déjà vérifiées sur laquelle le dépôt s'appuie.
+
+**Modèle.** Un exemple construit où des énoncés sont vrais. Il montre qu'ils ne se contredisent pas. Il ne montre pas que le monde est ainsi, ni que Peirce y pensait.

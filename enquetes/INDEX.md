@@ -49,6 +49,7 @@ Y a-t-il toujours de la place, et quelles lignes en ont ?
 | [E011](E011-toujours-de-la-place.md) | Y a-t-il toujours de la place pour d'autres points ? | close | moyenne | oui |
 
 ## Questions en attente d'une enquête
-La liste complète, avec un ordre de travail, est dans le [programme](../PROGRAMME.md). Les deux premières :
-- La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).
-- Les parties de la ligne qu'on ne peut pas couper suivent-elles la première règle, et un point en est-il une ?
+La liste complète, avec un ordre de travail, est dans le [programme](../PROGRAMME.md). Les trois premières :
+1. La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).
+2. Peut-on se passer d'instants ? Nos degrés de vérité sont encore des parties de la ligne de l'analyse, faite d'instants assignés.
+3. Les parties de la ligne qu'on ne peut pas couper suivent-elles la première règle, et un point en est-il une ?

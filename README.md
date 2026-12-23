@@ -1,13 +1,41 @@
-# Peirce, le continu et l'esthétique — essais dans Lean
+# Peirce, le continu et l'esthétique : essais dans Lean
 
-Dépôt d'Aubin et de Claude. On y formalise des thèses de Peirce sur le continu (surtout la théorie mûre, après 1895) et sur ses liens avec l'esthétique, et on les met à l'épreuve dans Lean 4 avec Mathlib.
+Dépôt d'Aubin et de Claude. On y traduit des thèses de Peirce sur le continu en énoncés précis, et on les met à l'épreuve dans Lean 4, un logiciel qui contrôle chaque pas d'une démonstration. L'objet principal est la théorie mûre, de 1897 à 1909. La suite du travail porte sur son lien avec l'esthétique.
 
-On garde tout : les preuves positives, les réfutations, et les erreurs de Peirce quand on en trouve.
+On garde tout : les preuves, les réfutations, les erreurs de Peirce et les nôtres.
 
-- `enquetes/` : **l'état des connaissances**. Une enquête par question, avec textes, raisonnement, preuves et clause de révision. Commencer par [enquetes/INDEX.md](enquetes/INDEX.md) ; la méthode est dans [enquetes/METHODE.md](enquetes/METHODE.md).
-- `JOURNAL.md` : la chronologie des séances.
-- `PeirceLean/` : un fichier par chantier. Chaque énoncé porte en commentaire le texte de Peirce qu'il traduit (référence canonique : CP, W, NEM, EP, RLT, MS) et les autres traductions possibles.
-- À chaque envoi, GitHub Actions contrôle la forme des enquêtes (`scripts/verifier_enquetes.py`), puis vérifie toutes les preuves Lean. Rien n'est compilé sur l'ordinateur local. Chaque fichier peut aussi être essayé dans Lean Web (live.lean-lang.org).
-- Statuts : **démontré** (Lean accepte), **réfuté** (Lean démontre la négation), **ouvert**, **hors d'atteinte** (pas formalisable tel quel, et pourquoi).
+## Par où commencer
 
-Les citations de Peirce sont données en anglais, avec leur référence canonique (CP, EP, PMSW = *Philosophy of Mathematics: Selected Writings*, éd. M. Moore, 2010) et un lien vers le passage dans la bibliothèque de travail (accès réservé).
+| Pour savoir | Lire |
+|---|---|
+| ce que devient chaque intuition de Peirce une fois traduite | [CARTE.md](CARTE.md) |
+| ce qu'on cherche, dans quel ordre, et ce qui nous donnerait tort | [PROGRAMME.md](PROGRAMME.md) |
+| ce que veut dire un mot | [LEXIQUE.md](LEXIQUE.md) |
+| le détail d'une question : textes, raisonnement, preuves, réserves | [enquetes/INDEX.md](enquetes/INDEX.md) |
+| quels livres et articles sont utilisés | [BIBLIOGRAPHIE.md](BIBLIOGRAPHIE.md) |
+| ce qui a été fait, jour par jour | [JOURNAL.md](JOURNAL.md) |
+| comment on travaille | [enquetes/METHODE.md](enquetes/METHODE.md) |
+
+## Où l'on en est
+
+1. **Une ligne qu'on ne peut pas couper n'a pas que des points distincts.** Le tiers exclu ne vaut pas pour l'identité de ses points ([E012](enquetes/E012-cohesion.md)). En 1903, Peirce donnait cela comme l'une des deux issues possibles, l'autre étant que la ligne n'ait pas de points.
+2. **Le nombre des points n'y est pour rien.** Une ligne peut avoir trop de points pour former un ensemble, et se couper quand même (E012). Peirce a cru le contraire vers 1897.
+3. **Ce sont les intermédiaires qui font tenir la ligne.** Il faut et il suffit que deux points quelconques soient reliés par une suite finie de points qui se confondent en partie, dans un temps d'un seul tenant ([E010](enquetes/E010-mode-de-connexion.md)).
+4. **Deux demandes de Peirce sont compatibles à ce prix** : qu'il y ait toujours de la place sur la ligne, et qu'on ne puisse pas la couper. Avec des points distincts, elles se contredisent (E012).
+5. **La réunion de toutes les multitudes n'est pas le continu.** L'argument de Peirce est fautif, mais la définition qu'il en tirait peut être réalisée autrement ([E013](enquetes/E013-reunir-toutes-les-multitudes.md)).
+6. **La règle de vérité de nos modèles est chez Peirce.** Rien n'est vrai en un point sans l'être dans tout un voisinage. Ses tables à trois valeurs de 1909 ne rendent pas cette règle ([E014](enquetes/E014-au-point-limite.md)).
+
+**Ce que cela ne montre pas.** Lean vérifie qu'une conclusion suit d'une traduction. Que la traduction soit fidèle à Peirce se discute sur les textes. Les modèles montrent qu'une idée est cohérente, non qu'elle est vraie du monde.
+
+## Ce que contient le dépôt
+
+- `PeirceLean/` : les preuves, rangées par thème.
+  - `Multitudes/`, `Parties/`, `Connexion/`, `Identite/`, `Place/` correspondent aux parties de la carte.
+  - `Vargas/` étudie le modèle de Francisco Vargas.
+  - `Outils/` contient des lemmes généraux.
+- `enquetes/` : une enquête par question.
+- `scripts/` : les contrôles. À chaque envoi, GitHub vérifie la forme des textes et leurs liens, puis toutes les preuves. Il vérifie aussi qu'aucune preuve n'ajoute d'axiome aux trois que Lean admet d'ordinaire.
+
+## Citations
+
+Peirce est cité en anglais, avec la référence usuelle des chercheurs (CP, EP, NEM, PMSW, RLT, MS) et un lien vers le passage. Les liens ouvrent une bibliothèque de travail dont l'accès est réservé. Les sigles sont expliqués dans la [bibliographie](BIBLIOGRAPHIE.md).

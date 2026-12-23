@@ -17,7 +17,19 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Modèle de Vargas aux longueurs ordinales (E007) : théorème 2.1 et supermultitude démontrés ; la réflexivité d'un modèle borné exige une borne close par addition.
 - Remarque d'Aubin : la fusion des individus touche à l'ontologie des possibles. E009 ouverte : modèle à identité graduée (ni identiques ni distincts) et argument de Lawvere vérifiés.
 
+## 2026-12-23
+- Retour aux textes, à la demande d'Aubin : la perte d'identité des individus devient la question centrale.
+- Erreur corrigée (E009). J'avais conclu que le raisonnement de Peirce, de l'égalité avec les sous-collections à la perte d'identité, ne passait pas. J'avais testé un mauvais énoncé. Le raisonnement est valide, si les sous-collections respectent l'identité.
+- Autres corrections : pages imprimées confondues avec les pages du fichier (E001, E002, E004, E006, E007, E008) ; phrase de RLT 160 citée à contresens, car elle porte sur l'éclatement d'un point ; citation de RLT 247 attribuée à tort à PMSW (E008).
+- E003 rouverte : rangée sans mesure, la seconde multitude abnumérable donne raison au doute de Peirce.
+- Nouvelles enquêtes : la règle de connexion et l'anneau (E010), la place (E011), la ligne qu'on ne peut pas couper (E012), la réunion des multitudes (E013), la vérité au point limite (E014).
+- « Immediate » reçoit une traduction à l'essai, tirée de CP 6.131 (E010).
+- L'hypothèse directrice est formulée, avec ce qui la ferait tomber (`PROGRAMME.md`).
+- Dépôt restructuré : preuves rangées par thème, carte, programme, lexique et bibliographie. Le contrôle automatique vérifie aussi les liens, les pages et les noms cités.
+
 ## Ancien tableau des énoncés (avant le 2026-12-20)
+
+*Tableau conservé tel quel. Les fichiers ont été déplacés depuis : `Cardinaux.lean` est dans `PeirceLean/Multitudes/`, `ContinuParfait.lean` et `Dilemme1903.lean` sont dans `PeirceLean/Parties/`. L'énoncé 3 est maintenant dans `PeirceLean/Multitudes/SecondeAbnumerable.lean`. L'état actuel est dans la [carte](CARTE.md).*
 
 
 Statuts : **démontré** (Lean accepte), **réfuté** (Lean démontre la négation), **ouvert**, **hors d'atteinte** (pas formalisable tel quel, et pourquoi), **indépendant** (ni démontrable ni réfutable dans les axiomes usuels).

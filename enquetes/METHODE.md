@@ -27,4 +27,11 @@ Les autres sections sont libres : différences, questions ouvertes, pistes.
 - **Une conclusion s'appuie sur des pièces.** Chaque affirmation sur un texte renvoie au passage. Chaque affirmation mathématique est soit prouvée dans Lean, soit marquée « non vérifiée » avec la référence de sa preuve publiée.
 - **On distingue trois choses** : ce que dit Peirce, ce que disent les commentateurs, ce que Lean établit.
 - **Les enquêtes se citent entre elles** (« voir E002 »). Une enquête qui en rouvre une autre le dit dans les deux historiques.
-- **L'index** (`enquetes/INDEX.md`) donne l'état de toutes les enquêtes. Le **journal** (`JOURNAL.md`) garde la chronologie des séances.
+- **Chaque texte du dépôt a son rôle.**
+  - L'**index** (`enquetes/INDEX.md`) donne l'état de toutes les enquêtes.
+  - La **carte** (`CARTE.md`) donne un verdict par intuition de Peirce. Elle ne contient rien qui ne soit établi dans une enquête.
+  - Le **programme** (`PROGRAMME.md`) dit ce qu'on cherche, dans quel ordre, et ce qui ferait tomber l'hypothèse directrice.
+  - Le **lexique** (`LEXIQUE.md`) fixe le sens des mots. La **bibliographie** (`BIBLIOGRAPHIE.md`) liste les ouvrages.
+  - Le **journal** (`JOURNAL.md`) garde la chronologie des séances.
+- **Un résultat se reporte partout où il compte** : l'enquête d'abord, puis l'index et la carte, puis le programme s'il touche un problème ou l'hypothèse directrice.
+- **Les contrôles automatiques** portent sur la forme : sections, statuts, noms des théorèmes, liens, pages. Ils ne disent rien de la justesse d'une lecture.
