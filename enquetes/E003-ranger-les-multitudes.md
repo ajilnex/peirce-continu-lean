@@ -10,7 +10,7 @@ Statut : rouverte — confiance : moyenne
 - [PMSW 213](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=258&passage=of%20a%20first-abnumerable%20collection%20are%20capable%20of%20being%20ranged%20in%20a%20linear%20series%2C%20and%20of%20being%20so%20described%20that) : les membres d'une collection de la première multitude abnumérable peuvent être rangés en série linéaire.
 - [PMSW 214](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=259&passage=Should%20further%20investigation%20prove%20that%20a%20second-abnumeral%20multitude%20can%20in%20no%20way%20be%20linearly%20arranged%2C%20my%20former%20opinion%20that) : « Should further investigation prove that a second-abnumeral multitude can in no way be linearly arranged… ».
 
-- {{cp3526}} (1897) : « Is it, or is it not, logically possible for two collections to be so multitudinous that neither can be put into a one-to-one correspondence with a part or the whole of the other? » La question de la comparabilité est encore ouverte pour Peirce à cette date.
+- [CP 3.526](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=353&passage=Is%20it%2C%20or%20is%20it%20not%2C%20logically%20possible%20for%20two%20collections%20to%20be%20so%20multitudinous%20that%20neither%20can%20be%20put%20into%20a%20one-to-one%20correspondence%20with%20a%20part%20or%20the%20whole%20of%20the%20other%3F) (1897) : « Is it, or is it not, logically possible for two collections to be so multitudinous that neither can be put into a one-to-one correspondence with a part or the whole of the other? » La question de la comparabilité est encore ouverte pour Peirce à cette date.
 - CP 4.177-179 (1897) : une tentative de réponse. Seul CP 4.178 a été lu pour l'instant.
 
 ## Littérature secondaire

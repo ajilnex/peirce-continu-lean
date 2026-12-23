@@ -42,3 +42,4 @@ Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heyting
 ## Historique
 - 2026-12-20 : ouverte sur une question d'Aubin, à propos de ma première traduction booléenne ; close le même jour.
 - 2026-12-23 : étape 5 ajoutée (cohésion et tiers exclu) ; « exactement » retiré de l'étape 4, qui disait plus que la preuve. Pages corrigées : les numéros de page donnés dans les liens étaient ceux du fichier, non ceux du livre imprimé.
+- 2026-12-23 : le texte où Peirce justifie lui-même la mesure de la vérité par les parties ouvertes est trouvé (manuscrit 144). Il est traité dans [E014](E014-au-point-limite.md).
