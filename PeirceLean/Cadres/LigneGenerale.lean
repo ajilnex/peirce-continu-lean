@@ -232,21 +232,98 @@ theorem peuvent_se_fondre {S : Type} [LinearOrder S] (x y : S) :
     ∃ f : S →o Fin 1, f x = f y :=
   ⟨⟨fun _ => 0, fun _ _ _ => le_rfl⟩, rfl⟩
 
+/-- Le stade obtenu en ajoutant, juste après chaque marque de S, une suite de marques rangées
+comme N. -/
+abbrev Ajout (S N : Type) := S ×ₗ WithBot N
+
+/-- Les anciennes marques, dans le nouveau stade. -/
+def ancienne (S N : Type) [LinearOrder S] [LinearOrder N] : S →o Ajout S N :=
+  ⟨fun s => toLex (s, ⊥), fun _ _ hab => Prod.Lex.toLex_mono ⟨hab, le_rfl⟩⟩
+
+/-- Les nouvelles marques placées juste après x. -/
+def nouvelle {S : Type} (N : Type) [LinearOrder S] [LinearOrder N] (x : S) : N →o Ajout S N :=
+  ⟨fun n => toLex (x, (n : WithBot N)), fun _ _ hab =>
+    Prod.Lex.toLex_mono ⟨le_rfl, WithBot.coe_le_coe.mpr hab⟩⟩
+
+theorem ancienne_permise (S N : Type) [LinearOrder S] [LinearOrder N] :
+    Ajouter S (Ajout S N) (ancienne S N) := fun _ _ hab =>
+  Prod.Lex.toLex_lt_toLex.mpr (Or.inl hab)
+
+theorem nouvelle_permise {S N : Type} [LinearOrder S] [LinearOrder N] (x : S) :
+    Ajouter N (Ajout S N) (nouvelle N x) := fun _ _ hab =>
+  Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, WithBot.coe_lt_coe.mpr hab⟩)
+
+theorem nouvelle_entre {S N : Type} [LinearOrder S] [LinearOrder N] {x y : S} (hxy : x < y)
+    (n : N) : ancienne S N x < nouvelle N x n ∧ nouvelle N x n < ancienne S N y :=
+  ⟨Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, WithBot.bot_lt_coe n⟩),
+    Prod.Lex.toLex_lt_toLex.mpr (Or.inl hxy)⟩
+
 /-- Il y a toujours de la place. Entre deux marques, on peut en ajouter autant qu'on veut et dans
 l'ordre qu'on veut. Si l'on part d'une suite finie et qu'on ajoute un nombre fini de marques, on
 reste dans les suites finies. -/
 theorem place {S N : Type} [LinearOrder S] [LinearOrder N] {x y : S} (hxy : x < y) :
     ∃ (T : Type) (_ : LinearOrder T) (f : S →o T) (z : N →o T), Ajouter S T f ∧ Ajouter N T z ∧
-      (∀ n, f x < z n ∧ z n < f y) ∧ (Finite S → Finite N → Finite T) := by
-  have hf : StrictMono fun s : S => (toLex (s, ⊥) : S ×ₗ WithBot N) := fun a b hab =>
-    Prod.Lex.toLex_lt_toLex.mpr (Or.inl hab)
-  have hz : StrictMono fun n : N => (toLex (x, (n : WithBot N)) : S ×ₗ WithBot N) := fun a b hab =>
-    Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, WithBot.coe_lt_coe.mpr hab⟩)
-  refine ⟨S ×ₗ WithBot N, inferInstance, ⟨_, hf.monotone⟩, ⟨_, hz.monotone⟩, hf, hz,
-    fun n => ⟨?_, ?_⟩, fun _ _ => ?_⟩
-  · exact Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨rfl, WithBot.bot_lt_coe n⟩)
-  · exact Prod.Lex.toLex_lt_toLex.mpr (Or.inl hxy)
-  · exact inferInstanceAs (Finite (S × Option N))
+      (∀ n, f x < z n ∧ z n < f y) ∧ (Finite S → Finite N → Finite T) :=
+  ⟨Ajout S N, inferInstance, ancienne S N, nouvelle N x, ancienne_permise S N, nouvelle_permise x,
+    nouvelle_entre hxy, fun _ _ => inferInstanceAs (Finite (S × Option N))⟩
+
+/-- « whatever multitude of points be placed upon a line, they leave room for the same multitude
+that there was room for on the line before placing any points upon it » (PMSW 214). Quelle que soit
+la multitude infinie dont la ligne a la place, elle en a encore la place après l'avoir reçue. -/
+theorem place_inchangee {κ : Cardinal.{0}} (hκ : Cardinal.aleph0 ≤ κ) {S N : Type} [LinearOrder S]
+    [LinearOrder N] (hS : Cardinal.mk S ≤ κ) (hN : Cardinal.mk N ≤ κ) {x y : S} (hxy : x < y) :
+    ∃ (T : Type) (_ : LinearOrder T) (f : S →o T) (z : N →o T), Ajouter S T f ∧ Ajouter N T z ∧
+      (∀ n, f x < z n ∧ z n < f y) ∧ Cardinal.mk T ≤ κ := by
+  refine ⟨Ajout S N, inferInstance, ancienne S N, nouvelle N x, ancienne_permise S N,
+    nouvelle_permise x, nouvelle_entre hxy, ?_⟩
+  have h1 : Cardinal.mk (Ajout S N) = Cardinal.mk S * Cardinal.mk (Option N) :=
+    Cardinal.mk_congr (ofLex : Ajout S N ≃ S × WithBot N)
+  rw [h1, Cardinal.mk_option]
+  exact Cardinal.mul_le_of_le hκ hS
+    (Cardinal.add_le_of_le hκ hN (Cardinal.one_le_aleph0.trans hκ))
+
+/-- « a whole all whose parts without any exception whatsoever conform to one general law to which
+same law conform likewise all the parts of each single part » (PMSW 225). La partie comprise entre
+deux marques voisines suit la loi de la ligne entière : elle reçoit autant de marques et dans
+l'ordre qu'on veut, et ne contient rien d'autre. -/
+theorem partie_comme_le_tout {M : Type} (N : Type) [LinearOrder M] [LinearOrder N] {a b : M}
+    (hab : a < b) (voisines : ∀ m, ¬ (a < m ∧ m < b)) :
+    ∃ (S : Type) (_ : LinearOrder S) (i : M →o S) (z : N →o S), Ajouter M S i ∧ Ajouter N S z ∧
+      ∀ s, (i a < s ∧ s < i b) ↔ ∃ n, z n = s := by
+  refine ⟨Ajout M N, inferInstance, ancienne M N, nouvelle N a, ancienne_permise M N,
+    nouvelle_permise a, fun s => ⟨?_, ?_⟩⟩
+  · rintro ⟨h1, h2⟩
+    rcases Prod.Lex.lt_iff.mp h1 with h3 | ⟨h3, h4⟩
+    · rcases Prod.Lex.lt_iff.mp h2 with h5 | ⟨_, h6⟩
+      · exact absurd ⟨h3, h5⟩ (voisines (ofLex s).1)
+      · exact absurd h6 not_lt_bot
+    · obtain ⟨n, hn⟩ := WithBot.ne_bot_iff_exists.mp h4.ne'
+      exact ⟨n, congrArg toLex (Prod.ext h3 hn)⟩
+  · rintro ⟨n, rfl⟩
+    exact nouvelle_entre hab n
+
+/-- « what merely can be may also not be » (PMSW 215). Une fois la marque m faite, un point qui
+n'est pas encore marqué peut se trouver avant m, et peut aussi se trouver après. -/
+theorem possibles_contraires {M : Type} [LinearOrder M] (m : M) :
+    ∃ (S : Type) (_ : LinearOrder S) (i : M →o S) (x y : S), Ajouter M S i ∧
+      (∀ k, i k ≠ x) ∧ (∀ k, i k ≠ y) ∧ x < i m ∧ i m < y := by
+  let i : M →o WithBot (WithTop M) :=
+    ⟨fun k => ((k : WithTop M) : WithBot (WithTop M)), fun _ _ h =>
+      WithBot.coe_le_coe.mpr (WithTop.coe_le_coe.mpr h)⟩
+  refine ⟨WithBot (WithTop M), inferInstance, i, ⊥, ((⊤ : WithTop M) : WithBot (WithTop M)),
+    fun _ _ h => WithBot.coe_lt_coe.mpr (WithTop.coe_lt_coe.mpr h), fun k => WithBot.coe_ne_bot,
+    fun k h => WithTop.coe_ne_top (WithBot.coe_injective h), WithBot.bot_lt_coe _,
+    WithBot.coe_lt_coe.mpr (WithTop.coe_lt_top m)⟩
+
+/-- Si des marques peuvent se confondre, l'identité de deux marques n'est pas tranchée : elles sont
+différentes ici, et ne le sont pas pour toujours. -/
+theorem identite_non_tranchee :
+    ¬ ∀ (S : Type) [LinearOrder S] (x y : S), x = y ∨
+      ∀ (T : Type) [LinearOrder T] (f : S →o T), Fondre S T f → f x ≠ f y := by
+  intro h
+  rcases h (Fin 2) 0 1 with h1 | h1
+  · exact absurd h1 (by decide)
+  · exact h1 (Fin 1) ⟨fun _ => 0, fun _ _ _ => le_rfl⟩ trivial rfl
 
 /-- Un point peut éclater en autant de points qu'on veut, qui n'en faisaient qu'un (RLT 160). Vu
 dans l'autre sens : tous ces points se fondent en lui, et eux seuls. -/
