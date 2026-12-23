@@ -102,6 +102,16 @@ theorem indivisible_si_relies (I : Identite H A)
     rw [h3] at h2
     exact le_bot_iff.mp h2
 
+/-- La première de ces deux conditions est nécessaire : si la collection est indivisible, les
+degrés de vérité sont d'un seul tenant. -/
+theorem indivisible_connexe [Nonempty A] (I : Identite H A) (hI : Indivisible I) (u v : H)
+    (h1 : u ⊔ v = ⊤) (h2 : u ⊓ v = ⊥) : u = ⊤ ∨ v = ⊤ := by
+  obtain ⟨x⟩ := ‹Nonempty A›
+  rcases hI (fun _ => u) (fun _ => v) (fun _ _ => inf_le_left) (fun _ _ => inf_le_left)
+    (fun _ => h1) (fun _ => h2) with h | h
+  · exact Or.inl (h x)
+  · exact Or.inr (h x)
+
 /-- Quand « p ou q » n'est vrai que si p est vrai ou si q est vrai, la ligne se divise. Il
 suffit qu'elle ait deux points a et b dont l'un est pleinement avant l'autre, et un ordre qui
 se compare : si x est avant y, tout z est après x ou avant y. La cohésion demande donc des
@@ -151,6 +161,23 @@ theorem disjonction_divise [Nontrivial H] (I : Identite H A) (avant : A → A �
   · have h1 : (if avant a b = ⊤ then (⊥ : H) else ⊤) = ⊤ := h a
     rw [ite_eq_left hab] at h1
     exact bot_ne_top h1
+
+/-- Dit positivement : sur une ligne qu'on ne peut pas couper et qui a deux points pleinement
+l'un avant l'autre, il y a un « p ou q » vrai dont ni p ni q n'est vrai, et dont les deux
+membres empiètent l'un sur l'autre. -/
+theorem ou_indecis [Nontrivial H] (I : Identite H A) (hI : Indivisible I) (avant : A → A → H)
+    (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
+    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥) {a b : A} (hab : avant a b = ⊤) :
+    ∃ u v : H, u ⊔ v = ⊤ ∧ u ≠ ⊤ ∧ v ≠ ⊤ ∧ u ⊓ v ≠ ⊥ := by
+  by_contra hno
+  refine disjonction_divise I avant hirr hcomp hexcl (fun u v huv => ?_) hab hI
+  by_contra h
+  rw [not_or] at h
+  refine hno ⟨u, v, huv, h.1, h.2, fun h0 => ?_⟩
+  haveI : Nonempty A := ⟨a⟩
+  rcases indivisible_connexe I hI u v huv h0 with h1 | h1
+  · exact h.1 h1
+  · exact h.2 h1
 
 /-- C'est le cas chaque fois qu'il y a une occasion première, telle que ce qui vaut à cette
 occasion vaut partout : par exemple l'état présent des connaissances, quand les occasions

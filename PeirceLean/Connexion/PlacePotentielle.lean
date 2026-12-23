@@ -39,6 +39,11 @@ structure LigneCohesive (H A : Type u) [HeytingAlgebra H] [AddGroup A] where
   /-- il y a de la place entre deux groupes finis de points -/
   place : ∀ s t : Finset A, (∀ a ∈ s, ∀ b ∈ t, avant a b = ⊤) →
     ∃ x, (∀ a ∈ s, avant a x = ⊤) ∧ ∀ b ∈ t, avant x b = ⊤
+  /-- deux points pleinement identiques sont un seul point -/
+  separe : ∀ a b, identite.eg a b = ⊤ → a = b
+  /-- le segment entre deux points pleinement séparés est semblable à la ligne entière -/
+  semblable : ∀ a b, avant a b = ⊤ → ∃ g : A → A, (∀ x y, avant (g x) (g y) = avant x y) ∧
+    ∀ z, (∃ x, g x = z) ↔ avant a z = ⊤ ∧ avant z b = ⊤
 
 section Proprietes
 
@@ -66,6 +71,28 @@ theorem homogene (L : LigneCohesive H A) (x y : A) :
     refine ⟨h1 a b, ?_⟩
     show L.identite.eg (a + (-x + y)) (b + (-x + y)) = L.identite.eg a b
     rw [← L.serre, h1, h1, L.serre]
+
+/-- Réflexivité : le segment compris entre deux points pleinement séparés est semblable à la
+ligne entière. La correspondance conserve l'identité et l'ordre, avec leurs degrés. -/
+theorem reflexif (L : LigneCohesive H A) {a b : A} (h : L.avant a b = ⊤) :
+    ∃ φ : A ≃ {z // L.avant a z = ⊤ ∧ L.avant z b = ⊤},
+      ∀ x y, L.avant (φ x) (φ y) = L.avant x y ∧
+        L.identite.eg (φ x) (φ y) = L.identite.eg x y := by
+  obtain ⟨g, h1, h2⟩ := L.semblable a b h
+  have h3 : ∀ x y, L.identite.eg (g x) (g y) = L.identite.eg x y := by
+    intro x y
+    rw [← L.serre, h1, h1, L.serre]
+  let φ₀ : A → {z // L.avant a z = ⊤ ∧ L.avant z b = ⊤} := fun x => ⟨g x, (h2 _).mp ⟨x, rfl⟩⟩
+  have hφ : Function.Bijective φ₀ := by
+    constructor
+    · intro x y hxy
+      have h4 : g x = g y := congrArg Subtype.val hxy
+      apply L.separe
+      rw [← h3, h4, L.identite.refl]
+    · intro z
+      obtain ⟨x, hx⟩ := (h2 z.1).mpr z.2
+      exact ⟨x, Subtype.ext hx⟩
+  exact ⟨Equiv.ofBijective φ₀ hφ, fun x y => ⟨h1 x y, h3 x y⟩⟩
 
 /-- Entre deux groupes finis de points, on peut marquer un nombre fini de points dans l'ordre
 qu'on veut. -/
@@ -230,6 +257,63 @@ noncomputable def limite (L : LigneCohesive H A) {I : Type u} (U : Ultrafilter I
         exact (hx i hi).2 b hb
       rw [hρ] at h5
       exact h5
+  separe a b := by
+    refine Germ.inductionOn₂ a b fun f g h => ?_
+    have h' : (Germ.ofFun (fun i => L.identite.eg (f i) (g i)) : Germ (U : Filter I) H) = ⊤ := h
+    exact Germ.coe_eq.mpr (((germe_vrai _ _).mp h').mono fun i hi => L.separe _ _ hi)
+  semblable a b := by
+    classical
+    refine Germ.inductionOn₂ a b fun f h hab => ?_
+    have hab₀ : (Germ.ofFun (fun i => L.avant (f i) (h i)) : Germ (U : Filter I) H) = ⊤ := hab
+    have hab' : ∀ᶠ i in (U : Filter I), L.avant (f i) (h i) = ⊤ := (germe_vrai _ _).mp hab₀
+    have hch : ∀ i, ∃ g : A → A, (∀ x y, L.avant (g x) (g y) = L.avant x y) ∧
+        (L.avant (f i) (h i) = ⊤ →
+          ∀ z, (∃ x, g x = z) ↔ L.avant (f i) z = ⊤ ∧ L.avant z (h i) = ⊤) := by
+      intro i
+      by_cases hi : L.avant (f i) (h i) = ⊤
+      · obtain ⟨g, h1, h2⟩ := L.semblable _ _ hi
+        exact ⟨g, h1, fun _ => h2⟩
+      · exact ⟨id, fun _ _ => rfl, fun h' => absurd h' hi⟩
+    choose g hg1 hg2 using hch
+    refine ⟨Germ.map' (fun k i => g i (k i))
+      (fun k k' hk => hk.mono fun i hi => congrArg (g i) hi), fun x y => ?_, fun z => ?_⟩
+    · refine Germ.inductionOn₂ x y fun k k' => ?_
+      show (Germ.ofFun (fun i => L.avant (g i (k i)) (g i (k' i))) : Germ (U : Filter I) H) =
+        Germ.ofFun fun i => L.avant (k i) (k' i)
+      exact Germ.coe_eq.mpr (Eventually.of_forall fun i => hg1 i (k i) (k' i))
+    · refine Germ.inductionOn z fun m => ?_
+      constructor
+      · rintro ⟨x, hx⟩
+        revert hx
+        refine Germ.inductionOn x fun k hk => ?_
+        have hk₀ : (Germ.ofFun (fun i => g i (k i)) : Germ (U : Filter I) A) = Germ.ofFun m := hk
+        have hk' : ∀ᶠ i in (U : Filter I), g i (k i) = m i := Germ.coe_eq.mp hk₀
+        have h3 : ∀ᶠ i in (U : Filter I),
+            L.avant (f i) (m i) = ⊤ ∧ L.avant (m i) (h i) = ⊤ := by
+          filter_upwards [hab', hk'] with i h1 h2
+          exact (hg2 i h1 (m i)).mp ⟨k i, h2⟩
+        constructor
+        · show (Germ.ofFun (fun i => L.avant (f i) (m i)) : Germ (U : Filter I) H) = ⊤
+          exact (germe_vrai _ _).mpr (h3.mono fun i hi => hi.1)
+        · show (Germ.ofFun (fun i => L.avant (m i) (h i)) : Germ (U : Filter I) H) = ⊤
+          exact (germe_vrai _ _).mpr (h3.mono fun i hi => hi.2)
+      · rintro ⟨h1, h2⟩
+        have h1₀ : (Germ.ofFun (fun i => L.avant (f i) (m i)) : Germ (U : Filter I) H) = ⊤ := h1
+        have h2₀ : (Germ.ofFun (fun i => L.avant (m i) (h i)) : Germ (U : Filter I) H) = ⊤ := h2
+        have h3 : ∀ i, ∃ x, L.avant (f i) (h i) = ⊤ → L.avant (f i) (m i) = ⊤ →
+            L.avant (m i) (h i) = ⊤ → g i x = m i := by
+          intro i
+          by_cases hi : L.avant (f i) (h i) = ⊤ ∧ L.avant (f i) (m i) = ⊤ ∧
+              L.avant (m i) (h i) = ⊤
+          · obtain ⟨x, hx⟩ := (hg2 i hi.1 (m i)).mpr hi.2
+            exact ⟨x, fun _ _ _ => hx⟩
+          · exact ⟨0, fun a1 a2 a3 => absurd ⟨a1, a2, a3⟩ hi⟩
+        choose k hk using h3
+        refine ⟨Germ.ofFun k, ?_⟩
+        show (Germ.ofFun (fun i => g i (k i)) : Germ (U : Filter I) A) = Germ.ofFun m
+        apply Germ.coe_eq.mpr
+        filter_upwards [hab', (germe_vrai _ _).mp h1₀, (germe_vrai _ _).mp h2₀] with i a1 a2 a3
+        exact hk i a1 a2 a3
 
 /-- L' agrandit L : les points et les degrés de L s'y retrouvent, avec la même identité et le
 même ordre. -/
@@ -349,6 +433,107 @@ theorem place_groupes (s t : Finset C(ℝ, ℝ)) (h : ∀ a ∈ s, ∀ b ∈ t, 
         show (s.sup' hs (fun a => a u) + t.inf' ht fun b => b u) / 2 < b u
         linarith
 
+/-- La droite réelle, aplatie sur le segment de -1 à 1. -/
+noncomputable def aplatir (y : ℝ) : ℝ := y / (1 + |y|)
+
+theorem aplatir_croit : StrictMono aplatir := by
+  intro x y h
+  have hx : 0 < 1 + |x| := by positivity
+  have hy : 0 < 1 + |y| := by positivity
+  show x / (1 + |x|) < y / (1 + |y|)
+  rw [div_lt_div_iff₀ hx hy]
+  rcases le_total 0 x with h1 | h1
+  · have h2 : 0 ≤ y := h1.trans h.le
+    rw [abs_of_nonneg h1, abs_of_nonneg h2]
+    nlinarith
+  · rcases le_total 0 y with h2 | h2
+    · rw [abs_of_nonpos h1, abs_of_nonneg h2]
+      nlinarith [mul_nonneg h2 (neg_nonneg.mpr h1)]
+    · rw [abs_of_nonpos h1, abs_of_nonpos h2]
+      nlinarith
+
+theorem aplatir_bornes (y : ℝ) : -1 < aplatir y ∧ aplatir y < 1 := by
+  have hy : 0 < 1 + |y| := by positivity
+  constructor
+  · show -1 < y / (1 + |y|)
+    rw [lt_div_iff₀ hy]
+    linarith [neg_abs_le y]
+  · show y / (1 + |y|) < 1
+    rw [div_lt_iff₀ hy]
+    linarith [le_abs_self y]
+
+theorem aplatir_atteint {s : ℝ} (h1 : -1 < s) (h2 : s < 1) : aplatir (s / (1 - |s|)) = s := by
+  have h : 0 < 1 - |s| := by linarith [abs_lt.mpr ⟨h1, h2⟩]
+  have h3 : 1 + |s| / (1 - |s|) = 1 / (1 - |s|) := by
+    rw [eq_div_iff h.ne', add_mul, div_mul_cancel₀ _ h.ne']
+    ring
+  show s / (1 - |s|) / (1 + |s / (1 - |s|)|) = s
+  rw [abs_div, abs_of_pos h, h3, div_div_eq_mul_div, div_mul_cancel₀ _ h.ne', div_one]
+
+theorem aplatir_continue : Continuous aplatir :=
+  continuous_id.div (continuous_const.add continuous_abs) fun y =>
+    ne_of_gt (by positivity : (0 : ℝ) < 1 + |y|)
+
+/-- À un étage, le segment entre deux grandeurs séparées est semblable à la ligne entière. -/
+theorem segment_semblable (a b : C(ℝ, ℝ)) (h : ∀ t, a t < b t) :
+    ∃ g : C(ℝ, ℝ) → C(ℝ, ℝ), (∀ x y t, g x t < g y t ↔ x t < y t) ∧
+      ∀ z, (∃ x, g x = z) ↔ (∀ t, a t < z t) ∧ ∀ t, z t < b t := by
+  have hk : ∀ t, 0 < (b t - a t) / 2 := fun t => by linarith [h t]
+  refine ⟨fun x => ⟨fun t => (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t),
+    ((a.continuous.add b.continuous).div_const 2).add
+      (((b.continuous.sub a.continuous).div_const 2).mul
+        (aplatir_continue.comp x.continuous))⟩, fun x y t => ?_, fun z => ?_⟩
+  · show (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t) <
+      (a t + b t) / 2 + (b t - a t) / 2 * aplatir (y t) ↔ x t < y t
+    constructor
+    · intro hlt
+      have h1 : (b t - a t) / 2 * aplatir (x t) < (b t - a t) / 2 * aplatir (y t) := by linarith
+      exact aplatir_croit.lt_iff_lt.mp (lt_of_mul_lt_mul_left h1 (hk t).le)
+    · intro hlt
+      have h1 := mul_lt_mul_of_pos_left (aplatir_croit hlt) (hk t)
+      linarith
+  · constructor
+    · rintro ⟨x, rfl⟩
+      constructor
+      · intro t
+        have h1 := mul_lt_mul_of_pos_left (aplatir_bornes (x t)).1 (hk t)
+        show a t < (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t)
+        linarith
+      · intro t
+        have h1 := mul_lt_mul_of_pos_left (aplatir_bornes (x t)).2 (hk t)
+        show (a t + b t) / 2 + (b t - a t) / 2 * aplatir (x t) < b t
+        linarith
+    · rintro ⟨h1, h2⟩
+      have hd : ∀ t, 0 < b t - a t := fun t => sub_pos.mpr (h t)
+      have hs : Continuous fun t => (2 * z t - a t - b t) / (b t - a t) :=
+        (((continuous_const.mul z.continuous).sub a.continuous).sub b.continuous).div
+          (b.continuous.sub a.continuous) fun t => (hd t).ne'
+      have hs1 : ∀ t, -1 < (2 * z t - a t - b t) / (b t - a t) := by
+        intro t
+        rw [lt_div_iff₀ (hd t)]
+        linarith [h1 t]
+      have hs2 : ∀ t, (2 * z t - a t - b t) / (b t - a t) < 1 := by
+        intro t
+        rw [div_lt_iff₀ (hd t)]
+        linarith [h2 t]
+      have hs3 : ∀ t, 1 - |(2 * z t - a t - b t) / (b t - a t)| ≠ 0 := by
+        intro t
+        have h3 := abs_lt.mpr ⟨hs1 t, hs2 t⟩
+        exact ne_of_gt (by linarith)
+      refine ⟨⟨fun t => (2 * z t - a t - b t) / (b t - a t) /
+        (1 - |(2 * z t - a t - b t) / (b t - a t)|),
+        hs.div (continuous_const.sub hs.abs) hs3⟩, ?_⟩
+      ext t
+      show (a t + b t) / 2 + (b t - a t) / 2 * aplatir ((2 * z t - a t - b t) / (b t - a t) /
+        (1 - |(2 * z t - a t - b t) / (b t - a t)|)) = z t
+      rw [aplatir_atteint (hs1 t) (hs2 t)]
+      have h3 : (2 * z t - a t - b t) / (b t - a t) * (b t - a t) = 2 * z t - a t - b t :=
+        div_mul_cancel₀ _ (hd t).ne'
+      have h4 : (b t - a t) / 2 * ((2 * z t - a t - b t) / (b t - a t)) =
+          (2 * z t - a t - b t) / (b t - a t) * (b t - a t) / 2 := by ring
+      rw [h4, h3]
+      ring
+
 /-- L'étage de départ : les grandeurs qui varient continûment selon l'occasion, les occasions
 formant elles-mêmes une droite. -/
 noncomputable def etage : LigneCohesive (Opens ℝ) C(ℝ, ℝ) where
@@ -378,6 +563,21 @@ noncomputable def etage : LigneCohesive (Opens ℝ) C(ℝ, ℝ) where
     obtain ⟨x, h1, h2⟩ := place_groupes s t fun a ha b hb => (avant_top a b).mp (h a ha b hb)
     exact ⟨x, fun a ha => (avant_top a x).mpr (h1 a ha),
       fun b hb => (avant_top x b).mpr (h2 b hb)⟩
+  separe f g h := by
+    ext t
+    have h1 : t ∈ ident f g := by
+      rw [h]
+      exact Opens.mem_top t
+    have h2 : t ∈ interior {t : ℝ | f t = g t} := h1
+    exact interior_subset h2
+  semblable a b h := by
+    obtain ⟨g, h1, h2⟩ := segment_semblable a b ((avant_top a b).mp h)
+    refine ⟨g, fun x y => ?_, fun z => ?_⟩
+    · apply Opens.ext
+      show {t : ℝ | g x t < g y t} = {t : ℝ | x t < y t}
+      ext t
+      exact h1 x y t
+    · rw [h2 z, avant_top, avant_top]
 
 /-- En particulier, toute multitude rangée en ordre linéaire se marque sur une ligne qu'on ne
 peut pas couper. -/
