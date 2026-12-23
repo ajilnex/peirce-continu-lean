@@ -22,7 +22,7 @@ Statut : close — confiance : moyenne
 ## Raisonnement
 1. **Exactement semblable, défini.** On prend une ligne faite de points, au sens usuel, et l'on y fait des marques. On n'admet d'une qualité que ceci : elle ne change pas quand on déforme la ligne sans changer l'ordre ni bouger les marques. Deux points sont exactement semblables si aucune qualité admise ne les distingue. On démontre que cela revient à dire : une déformation permise amène l'un sur l'autre (`semblables_ssi_deplacement`). Elle ne les échange pas. Si l'un vient avant l'autre, aucune déformation qui garde l'ordre ne peut les permuter.
 2. **Avant toute marque.** Tous les points sont exactement semblables (`tous_semblables`), et on ne peut pas couper la ligne (`sans_marque_indivisible`).
-3. **Avec un nombre fini de marques.** Un point marqué n'est semblable à aucun autre (`distinct_une_fois_marque`). La ligne se coupe en chaque marque (`marquer_rompt`), et nulle part ailleurs (`coupe_aux_marques`). Les seuls points qu'une qualité admise désigne sont les points marqués (`designe_ssi_marque`). C'est la lettre de quatre phrases de 1900.
+3. **Avec un nombre fini de marques.** Un point marqué n'est semblable à aucun autre (`distinct_une_fois_marque`). La ligne se coupe en chaque marque (`marquer_rompt`), et nulle part ailleurs (`coupe_aux_marques`). Les seuls points qu'une qualité admise désigne sont les points marqués (`designe_ssi_marque`). C'est la lettre de trois phrases de 1900. Une quatrième, qu'il n'y a sur la ligne que les points marqués, n'est rendue qu'à moitié : les autres points existent, mais rien ne les désigne.
 4. **Le nombre.** Tant qu'il n'y a qu'un nombre fini de marques, le nombre des points n'y change rien. Tout ce qui précède vaut déjà de la série des fractions, qui n'est que dénombrable. Avec une infinité de marques, il compte.
    - La ligne de l'analyse s'épuise : quand on marque les points rationnels, tous les points deviennent distincts (`reels_epuises`).
    - Une ligne plus grande ne s'épuise pas. Pour toute multitude, il y a une ligne dont aucun marquage de cette multitude ne distingue tous les points (`jamais_toutes_distinctes`).
@@ -33,7 +33,7 @@ Statut : close — confiance : moyenne
    - Couper au point marqué laisse la marque d'un seul côté. Chez Peirce, le point marqué devient deux points ([RLT 159](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=173&passage=where%20is%20that%20marked%20point%20now%3F%20It%20has%20become%20two%20points.)).
 
 ## Conclusion
-Quatre phrases de 1900 s'accordent entre elles et sont vraies d'une ligne ordinaire, à condition de n'admettre que les qualités qui ne nomment aucun point. Mais on n'y perd que les moyens de distinguer. On n'y perd pas la distinction. Pour ce que Peirce appelle une simple possibilité, il faut un cadre sans points donnés ([E017](E017-loi-de-relation-en-general.md)).
+Trois phrases de 1900 s'accordent entre elles et sont vraies d'une ligne ordinaire, à condition de n'admettre que les qualités qui ne nomment aucun point. Mais on n'y perd que les moyens de distinguer. On n'y perd pas la distinction. Pour ce que Peirce appelle une simple possibilité, il faut un cadre sans points donnés ([E017](E017-loi-de-relation-en-general.md)).
 
 ## Preuves Lean
 - `PeirceLean/Cadres/Marques.lean` : `semblables_ssi_deplacement`

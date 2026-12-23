@@ -59,13 +59,13 @@ Statut : ouverte — confiance : moyenne
 9. **Le nombre.** Aucun de ces résultats ne dépend de la multitude des marques admises. Cela convient à 1908, où Peirce admet un vrai continu qui n'aurait de place que pour une multitude dénombrable ([PMSW 216](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=261&passage=my%20true%20continuum%20might%20have%20room%20only%20for%20a%20denumeral%20multitude%20of%20points%2C%20or%20it%20might%20have%20room%20for%20just%20any%20abnumeral%20multitude)). Cela ne convient pas à 1897-1898, où la perte d'identité vient aussi de la grandeur ([CP 4.175](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=612&passage=when%20the%20units%20lose%20their%20individual%20identity%20because%20the%20collection%20exceeds%20every%20positive%20existence%20of%20the%20universe%2C%20the%20word%20multitude%20ceases%20to%20be%20applicable.), [RLT 160](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=174&passage=a%20continuum%20is%20a%20collection%20of%20so%20vast%20a%20multitude%20that%20in%20the%20whole%20universe%20of%20possibility%20there%20is%20not%20room%20for%20them%20to%20retain%20their%20distinct%20identities%3B%20but%20they%20become%20welded%20into%20one%20another.)).
 
 ## Ce que ce modèle ne dit pas
-- **Il ne dérive pas la continuité.** La relation « avant » est supposée. Le modèle montre que les thèses de 1898 à 1908 tiennent ensemble, non qu'elles sont vraies du temps ou de l'espace.
+- **Il ne dérive pas la continuité.** La relation « avant » est supposée. Le modèle montre que ces thèses de 1898 à 1908 tiennent ensemble, non qu'elles sont vraies du temps ou de l'espace.
 - **La connexion immédiate** entre parties voisines n'y figure pas ([CP 4.642](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=1005&passage=that%20every%20sufficiently%20small%20part%20has%20the%20same%20mode%20of%20immediate%20connection%20with%20others%20as%20every%20other%20has.%20This%20manifestly)). C'est le principal manque, et la seconde règle de 1908 en dépend.
 - **La coupure** y est un partage. Peirce dit que couper, c'est faire d'un point deux points ([RLT 159](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=173&passage=where%20is%20that%20marked%20point%20now%3F%20It%20has%20become%20two%20points.)).
 - **Les degrés.** Deux possibles y sont semblables, ou ne le sont pas. Ils ne le sont pas plus ou moins.
 
 ## Conclusion
-On peut prendre la phrase de 1902 à la lettre. Chacun de ses mots a un sens qu'on peut mettre à l'épreuve, et chacun peut manquer seul. Sans *generality*, on coupe avant d'avoir rien marqué. Sans *relationship*, une marque ne sépare rien : il reste le général de la logique ordinaire. Sans *perfect*, des places se ferment. La phrase dit donc trois choses, et aucune n'est de trop.
+On peut prendre la phrase de 1902 à la lettre. Chacun de ses mots a un sens qu'on peut mettre à l'épreuve, et chacun peut manquer seul. Sans *generality*, on coupe avant d'avoir rien marqué. Sans *relationship*, une marque ne sépare rien : il reste le général de la logique ordinaire. Sans *perfect*, des places se ferment. Dans cette traduction, la phrase dit donc trois choses, et aucune n'est de trop.
 
 La portée exacte : c'est vrai des lois que toute partie d'un groupe admis respecte encore. Les lois qui exigent l'existence de quelque chose, comme « entre deux marques il y en a une troisième », n'en sont pas.
 
@@ -103,6 +103,7 @@ La portée exacte : c'est vrai des lois que toute partie d'un groupe admis respe
 - `PeirceLean/Cadres/LigneGenerale.lean` : `aucune_ligne_coupee`
 
 ## Ce qui ferait réviser
+- Cette lecture n'a pas encore été attaquée. Une lecture séparée, chargée de la contester, est la prochaine étape.
 - Un texte où *law of relationship* voudrait dire autre chose qu'une condition sur des relations entre individus déterminables, par exemple une loi de la nature.
 - Une loi, au sens de l'étape 1, qui aurait les trois traits et que Peirce refuserait d'appeler continue. L'arbre qui se ramifie sans fin est à essayer.
 - L'article de Moore sur le « prepunctual continuum ».

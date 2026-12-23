@@ -28,6 +28,8 @@ C'est la phrase de 1902, prise à la lettre : « Continuity is nothing but perfe
 - Un texte de ces années où *law of relationship* voudrait dire autre chose qu'une condition sur les relations d'individus déterminables.
 - La preuve que la connexion immédiate ne peut pas s'ajouter à ce modèle.
 
+Elle n'a pas encore été attaquée par une lecture séparée. C'est la prochaine étape du travail.
+
 **L'ancienne hypothèse, et pourquoi on l'a quittée.** Jusqu'au 23 décembre 2026, nous écrivions : « Un continu est ce qu'on ne peut pas couper. C'est cette impossibilité, et non le nombre, qui retire aux individus leur identité distincte. »
 - Dans le manuscrit 28, « et non le nombre » est une objection que Peirce se fait ([NEM 3:97](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=139&passage=cohesion%20is%20a%20matter%20of%20arrangement%20and%20not%20of%20multitude)). Il refuse de l'admettre ([NEM 3:98](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=140&passage=a%20collection%20as%20large%20as%20that%20must%20by%20logical%20necessity%20exhibit%20the%20phenomenon%20of%20cementation%2C%20and%20hence%20the%20cementation%20is%20logically%20involved%20in%20the%20greatness%20of%20the%20collection.)).
 - L'ordre des raisons y était renversé. Chez Peirce, on ne peut pas séparer les points parce qu'ils n'existent que par leurs connexions ([NEM 3:95](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=137&passage=It%20is%20impossible%20to%20sever%20a%20continuum%20by%20separating%20the%20connections%20of%20the%20points%2C%20for%20the%20points%20only%20exist%20by%20virtue%20of%20those%20connections.%20The%20only%20way%20to%20sever%20a%20continuum%20is%20to%20burst%20it%2C%20that%20is%2C%20to%20convert%20that%20which%20was%20one%20into%20two.)).
