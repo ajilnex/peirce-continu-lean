@@ -53,6 +53,17 @@ theorem relation_dyadique_non_homogene {X : Type*} [CompleteLinearOrder X] [Nont
   rw [φ.map_bot]
   exact bot_ne_top
 
+/-- L'ordre circulaire ne change pas quand le cercle tourne. -/
+theorem btw_tourner (a b c s : AddCircle (1 : ℝ)) :
+    Btw.btw (a + s) (b + s) (c + s) ↔ Btw.btw a b c := by
+  induction a using QuotientAddGroup.induction_on with | _ a => ?_
+  induction b using QuotientAddGroup.induction_on with | _ b => ?_
+  induction c using QuotientAddGroup.induction_on with | _ c => ?_
+  induction s using QuotientAddGroup.induction_on with | _ s => ?_
+  rw [← QuotientAddGroup.mk_add, ← QuotientAddGroup.mk_add, ← QuotientAddGroup.mk_add,
+    QuotientAddGroup.btw_coe_iff', QuotientAddGroup.btw_coe_iff', add_sub_add_right_eq_sub,
+    add_sub_add_right_eq_sub]
+
 /-- Relation triadique : « A is r to B for C », en partant de A dans un sens donné on atteint
 B avant C. Sur le cercle, tous les points se valent : une transformation qui respecte la
 relation envoie n'importe quel point sur n'importe quel autre. -/
@@ -62,14 +73,6 @@ theorem relation_triadique_homogene (x y : AddCircle (1 : ℝ)) :
   refine ⟨Equiv.addRight (y - x), ?_, fun a b c => ?_⟩
   · show x + (y - x) = y
     abel
-  · show Btw.btw (a + (y - x)) (b + (y - x)) (c + (y - x)) ↔ Btw.btw a b c
-    generalize y - x = s
-    induction a using QuotientAddGroup.induction_on with | _ a => ?_
-    induction b using QuotientAddGroup.induction_on with | _ b => ?_
-    induction c using QuotientAddGroup.induction_on with | _ c => ?_
-    induction s using QuotientAddGroup.induction_on with | _ s => ?_
-    rw [← QuotientAddGroup.mk_add, ← QuotientAddGroup.mk_add, ← QuotientAddGroup.mk_add,
-      QuotientAddGroup.btw_coe_iff', QuotientAddGroup.btw_coe_iff', add_sub_add_right_eq_sub,
-      add_sub_add_right_eq_sub]
+  · exact btw_tourner a b c (y - x)
 
 end Relations

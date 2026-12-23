@@ -18,6 +18,7 @@ import PeirceLean.Connexion.Repartitions
 import PeirceLean.Connexion.PlaceEtCohesion
 import PeirceLean.Connexion.PlacePotentielle
 import PeirceLean.Connexion.AutantDeParties
+import PeirceLean.Connexion.Anneau
 import PeirceLean.Vargas.Fini
 import PeirceLean.Vargas.Ordinal
 import PeirceLean.Vargas.Borne
