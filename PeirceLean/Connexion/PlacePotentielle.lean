@@ -75,11 +75,11 @@ theorem place_ordre_fini (L : LigneCohesive H A) {P : Type u} [LinearOrder P] (s
       (∀ a ∈ s, ∀ p ∈ F, L.avant a (g p) = ⊤) ∧ ∀ b ∈ t, ∀ p ∈ F, L.avant (g p) b = ⊤ := by
   classical
   induction F using Finset.induction_on_max with
-  | h0 =>
+  | empty =>
     exact ⟨fun _ => 0, fun p hp => absurd hp (Finset.notMem_empty p),
       fun _ _ p hp => absurd hp (Finset.notMem_empty p),
       fun _ _ p hp => absurd hp (Finset.notMem_empty p)⟩
-  | step m F hm ih =>
+  | insert m F hm ih =>
     obtain ⟨g, hg1, hg2, hg3⟩ := ih
     obtain ⟨x, hx1, hx2⟩ := L.place (s ∪ F.image g) t (by
       intro a ha b hb
