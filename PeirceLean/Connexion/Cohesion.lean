@@ -70,4 +70,99 @@ theorem cohesion_sans_tiers_exclu [Nontrivial H] (I : Identite H A) (hI : Indivi
     rw [I.refl, compl_top] at h5
     exact bot_ne_top h5
 
+/-- Deux conditions suffisent pour qu'une collection soit indivisible : que les degrés de
+vérité soient d'un seul tenant, et que deux individus quelconques soient reliés par un
+troisième, qui se confond en partie avec chacun d'eux. -/
+theorem indivisible_si_relies (I : Identite H A)
+    (hH : ∀ u v : H, u ⊔ v = ⊤ → u ⊓ v = ⊥ → u = ⊤ ∨ v = ⊤)
+    (hI : ∀ x y, ∃ z, I.eg x z ≠ ⊥ ∧ I.eg z y ≠ ⊥) : Indivisible I := by
+  intro P Q hP hQ htop hbot
+  have dich : ∀ x, P x = ⊤ ∨ Q x = ⊤ := fun x => hH _ _ (htop x) (hbot x)
+  by_contra hno
+  rw [not_or] at hno
+  push Not at hno
+  obtain ⟨⟨x, hx⟩, ⟨y, hy⟩⟩ := hno
+  have hQx : Q x = ⊤ := (dich x).resolve_left hx
+  have hPy : P y = ⊤ := (dich y).resolve_right hy
+  obtain ⟨z, hz1, hz2⟩ := hI x y
+  have h1 : I.eg x z ≤ Q z := by
+    have h := hQ x z
+    rwa [hQx, top_inf_eq] at h
+  have h2 : I.eg z y ≤ P z := by
+    have h := hP y z
+    rwa [hPy, top_inf_eq, I.symm y z] at h
+  have h3 := hbot z
+  rcases dich z with h | h
+  · apply hz1
+    rw [h, top_inf_eq] at h3
+    rw [h3] at h1
+    exact le_bot_iff.mp h1
+  · apply hz2
+    rw [h, inf_top_eq] at h3
+    rw [h3] at h2
+    exact le_bot_iff.mp h2
+
+/-- Quand « p ou q » n'est vrai que si p est vrai ou si q est vrai, la ligne se divise. Il
+suffit qu'elle ait deux points a et b dont l'un est pleinement avant l'autre, et un ordre qui
+se compare : si x est avant y, tout z est après x ou avant y. La cohésion demande donc des
+« ou » vrais dont aucun des deux membres n'est vrai. -/
+theorem disjonction_divise [Nontrivial H] (I : Identite H A) (avant : A → A → H)
+    (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
+    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥)
+    (hou : ∀ u v : H, u ⊔ v = ⊤ → u = ⊤ ∨ v = ⊤) {a b : A} (hab : avant a b = ⊤) :
+    ¬ Indivisible I := by
+  classical
+  intro hI
+  have key : ∀ x y, avant x b = ⊤ → avant y b ≠ ⊤ → I.eg x y = ⊥ := by
+    intro x y hx hy
+    have h1 := hcomp x b y
+    rw [hx, top_le_iff] at h1
+    rcases hou _ _ h1 with h2 | h2
+    · have h3 := hexcl x y
+      rwa [h2, inf_top_eq] at h3
+    · exact absurd h2 hy
+  have hP : Respecte I (fun x => if avant x b = ⊤ then ⊤ else ⊥) := by
+    intro x y
+    show (if avant x b = ⊤ then (⊤ : H) else ⊥) ⊓ I.eg x y ≤ if avant y b = ⊤ then ⊤ else ⊥
+    by_cases hx : avant x b = ⊤
+    · by_cases hy : avant y b = ⊤
+      · rw [ite_eq_left hy]
+        exact le_top
+      · rw [key x y hx hy, inf_bot_eq]
+        exact bot_le
+    · rw [ite_eq_right hx, bot_inf_eq]
+      exact bot_le
+  have hQ : Respecte I (fun x => if avant x b = ⊤ then ⊥ else ⊤) := by
+    intro x y
+    show (if avant x b = ⊤ then (⊥ : H) else ⊤) ⊓ I.eg x y ≤ if avant y b = ⊤ then ⊥ else ⊤
+    by_cases hx : avant x b = ⊤
+    · rw [ite_eq_left hx, bot_inf_eq]
+      exact bot_le
+    · by_cases hy : avant y b = ⊤
+      · rw [I.symm x y, key y x hy hx, inf_bot_eq]
+        exact bot_le
+      · rw [ite_eq_right hy]
+        exact le_top
+  rcases hI _ _ hP hQ (fun x => by by_cases h : avant x b = ⊤ <;> simp [h])
+    (fun x => by by_cases h : avant x b = ⊤ <;> simp [h]) with h | h
+  · have h1 : (if avant b b = ⊤ then (⊤ : H) else ⊥) = ⊤ := h b
+    rw [ite_eq_right (by rw [hirr b]; exact bot_ne_top)] at h1
+    exact bot_ne_top h1
+  · have h1 : (if avant a b = ⊤ then (⊥ : H) else ⊤) = ⊤ := h a
+    rw [ite_eq_left hab] at h1
+    exact bot_ne_top h1
+
+/-- C'est le cas chaque fois qu'il y a une occasion première, telle que ce qui vaut à cette
+occasion vaut partout : par exemple l'état présent des connaissances, quand les occasions
+sont les états à venir. -/
+theorem occasion_premiere {T : Type*} [TopologicalSpace T] (r : T)
+    (hr : ∀ U : TopologicalSpace.Opens T, r ∈ U → U = ⊤) (u v : TopologicalSpace.Opens T)
+    (h : u ⊔ v = ⊤) : u = ⊤ ∨ v = ⊤ := by
+  have h1 : r ∈ u ⊔ v := by
+    rw [h]
+    exact TopologicalSpace.Opens.mem_top r
+  rcases TopologicalSpace.Opens.mem_sup.mp h1 with h2 | h2
+  · exact Or.inl (hr u h2)
+  · exact Or.inr (hr v h2)
+
 end Cohesion

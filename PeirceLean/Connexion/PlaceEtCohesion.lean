@@ -1,4 +1,5 @@
 import PeirceLean.Connexion.Cohesion
+import PeirceLean.Outils.Germes
 
 /-!
   Une ligne qui a de la place partout et qu'on ne peut pas couper. Enquête E012.
@@ -208,21 +209,6 @@ abbrev Degre := Germ (hyperfilter ℕ : Filter ℕ) (Opens ℝ)
 /-- Les points de la ligne. -/
 abbrev Point := Germ (hyperfilter ℕ : Filter ℕ) C(ℝ, ℝ)
 
-instance : HeytingAlgebra Degre where
-  __ := (inferInstance : Lattice Degre)
-  __ := (inferInstance : BoundedOrder Degre)
-  himp := Germ.map₂ (· ⇨ ·)
-  le_himp_iff a b c := by
-    refine Germ.inductionOn₃ a b c fun f g h => ?_
-    show (∀ᶠ k in (hyperfilter ℕ : Filter ℕ), f k ≤ g k ⇨ h k) ↔
-      ∀ᶠ k in (hyperfilter ℕ : Filter ℕ), f k ⊓ g k ≤ h k
-    exact eventually_congr (Eventually.of_forall fun k => le_himp_iff)
-  compl := Germ.map (·ᶜ)
-  himp_bot a := by
-    refine Germ.inductionOn a fun f => ?_
-    show (Germ.ofFun (fun k => f k ⇨ ⊥) : Degre) = Germ.ofFun fun k => (f k)ᶜ
-    exact Germ.coe_eq.mpr (Eventually.of_forall fun k => himp_bot (f k))
-
 theorem degre_connexe {u v : Degre} (h1 : u ⊔ v = ⊤) (h2 : u ⊓ v = ⊥) : u = ⊤ ∨ v = ⊤ := by
   revert h1 h2
   refine Germ.inductionOn₂ u v fun f g h1 h2 => ?_
@@ -360,32 +346,8 @@ theorem relier (x y : Point) : ∃ z, identite.eg x z ≠ ⊥ ∧ identite.eg z 
 
 /-- Pas de coupure. On ne peut pas répartir les points de cette ligne en deux
 sous-collections, sans reste et sans partage. -/
-theorem indivisible : Cohesion.Indivisible identite := by
-  intro P Q hP hQ htop hbot
-  have dich : ∀ x, P x = ⊤ ∨ Q x = ⊤ := fun x => degre_connexe (htop x) (hbot x)
-  by_contra hno
-  rw [not_or] at hno
-  push Not at hno
-  obtain ⟨⟨x, hx⟩, ⟨y, hy⟩⟩ := hno
-  have hQx : Q x = ⊤ := (dich x).resolve_left hx
-  have hPy : P y = ⊤ := (dich y).resolve_right hy
-  obtain ⟨z, hz1, hz2⟩ := relier x y
-  have h1 : identite.eg x z ≤ Q z := by
-    have h := hQ x z
-    rwa [hQx, top_inf_eq] at h
-  have h2 : identite.eg z y ≤ P z := by
-    have h := hP y z
-    rwa [hPy, top_inf_eq, identite.symm y z] at h
-  have h3 := hbot z
-  rcases dich z with h | h
-  · apply hz1
-    rw [h, top_inf_eq] at h3
-    rw [h3] at h1
-    exact le_bot_iff.mp h1
-  · apply hz2
-    rw [h, inf_top_eq] at h3
-    rw [h3] at h2
-    exact le_bot_iff.mp h2
+theorem indivisible : Cohesion.Indivisible identite :=
+  Cohesion.indivisible_si_relies _ (fun _ _ => degre_connexe) relier
 
 /-- Les deux demandes de Peirce dans le manuscrit 28 (NEM 3:94-95) sont compatibles, une fois
 l'identité des points graduée : il y a toujours de la place entre une suite et sa limite, et

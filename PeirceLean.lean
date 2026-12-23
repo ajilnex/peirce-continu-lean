@@ -1,4 +1,5 @@
 import PeirceLean.Outils.Rang
+import PeirceLean.Outils.Germes
 import PeirceLean.Multitudes.Cardinaux
 import PeirceLean.Multitudes.Echelle
 import PeirceLean.Multitudes.SecondeAbnumerable
@@ -13,6 +14,7 @@ import PeirceLean.Connexion.Coupure
 import PeirceLean.Connexion.Relations
 import PeirceLean.Connexion.Cohesion
 import PeirceLean.Connexion.PlaceEtCohesion
+import PeirceLean.Connexion.PlacePotentielle
 import PeirceLean.Vargas.Fini
 import PeirceLean.Vargas.Ordinal
 import PeirceLean.Vargas.Borne
