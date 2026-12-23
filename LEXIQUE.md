@@ -4,6 +4,8 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 ## Les collections et les multitudes
 
+**Collection** (*collection*). Un tout fait d'individus. Vers 1897, Peirce emploie le mot même quand les individus sont soudés. En 1900, il le réserve aux individus distincts ([CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=383&passage=The%20explanation%20of%20their%20not%20forming%20a%20collection%20is%20that%20all%20the%20determinable%20points%20are%20not%20individuals%2C%20distinct%2C%20each%20from%20all%20the%20rest.)). Nous gardons l'usage large.
+
 **Multitude** (*multitude*). La grandeur d'une collection d'individus distincts. Deux collections ont la même multitude si l'on peut apparier leurs individus un à un. Les mathématiciens disent *cardinal*.
 
 **Dénombrable** (*denumeral*). La multitude des nombres entiers.
@@ -32,6 +34,8 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Algèbre de Boole.** La même chose, avec le tiers exclu.
 
+**Univers continu** (*continuous universe*, `UniversContinu`). Un univers dont on parle est continu si, de chacune de ses parties, on peut affirmer quelque chose qui n'y est ni entièrement vrai, ni entièrement faux. La définition est de 1896. Elle équivaut à la première règle de 1908 ([E001](enquetes/E001-continu-parfait-sans-points.md)).
+
 **Nécessaire, possible.** Nécessaire : vrai à toutes les occasions. Possible : vrai à une occasion au moins. Ce sont nos définitions de travail, plus pauvres que la modalité de Peirce ([E008](enquetes/E008-possible-et-non-construit.md)).
 
 **Général** (*general*). Ce pour quoi le tiers exclu ne vaut pas. Le triangle en général n'est ni isocèle ni scalène.
@@ -41,6 +45,8 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 ## L'identité
 
 **Identité graduée** (`Identite`). Elle donne à chaque énoncé « a est b » un degré de vérité. Tout individu est pleinement lui-même. L'identité est symétrique, et transitive : a est c au moins dans la mesure où a est b et b est c.
+
+**Identité partielle** (`IdentitePartielle`). La même chose, sans demander que tout individu soit pleinement lui-même. « a est a » a donc lui aussi un degré (`soi`). C'est la notion de Fourman et Scott. Elle rend mieux ce que Peirce dit des idées en 1896 ([E009](enquetes/E009-individus-sans-identite.md)).
 
 **Distincts.** « a est b » est faux à toutes les occasions.
 

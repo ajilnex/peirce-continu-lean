@@ -12,6 +12,7 @@ Statut : rouverte — confiance : moyenne
 
 - [CP 3.526](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=353&passage=Is%20it%2C%20or%20is%20it%20not%2C%20logically%20possible%20for%20two%20collections%20to%20be%20so%20multitudinous%20that%20neither%20can%20be%20put%20into%20a%20one-to-one%20correspondence%20with%20a%20part%20or%20the%20whole%20of%20the%20other%3F) (1897) : « Is it, or is it not, logically possible for two collections to be so multitudinous that neither can be put into a one-to-one correspondence with a part or the whole of the other? » La question de la comparabilité est encore ouverte pour Peirce à cette date.
 - CP 4.177-179 (1897) : une tentative de réponse. Seul CP 4.178 a été lu pour l'instant.
+- [CP 4.675](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=1036&passage=that%20of%20ascertaining%20whether%20or%20not%20the%20singulars%20of%20every%20collection%2C%20however%20great%2C%20can%20be%20the%20subjects%20of%20a%20linear%20relation) (octobre-novembre 1907, [manuscrit 200](E004-hypothese-du-continu.md)) : savoir si les individus de toute collection peuvent être rangés par une relation linéaire est une recherche « of the greatest urgency for logic, for metaphysics, and for cosmogony ». Peirce connaît la série « well-ordered » de Cantor. Il en construit une autre à sa façon (CP 4.676 et suivants, à étudier).
 
 ## Littérature secondaire
 - Moore ([PMSW 217 (note de Moore)](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=262&passage=on%2024%20May%201908%20Peirce%20abandoned%20the%20supermultitudinous%20conception%20of%20continuity)) relie ce doute à la trichotomie des cardinaux, qui équivaut à l'axiome du choix (voir E005).
@@ -32,8 +33,9 @@ Avec le choix, un rangement existe. Mais tout rangement de la seconde multitude 
 
 ## Ce qui ferait réviser
 - Un résultat de ZF montrant que 𝒫(𝒫(ℕ)) n'est pas totalement ordonnable dans certains modèles. Cela donnerait raison au doute de Peirce sans le choix. Le théorème de l'étape 3 y mène, si la lecture de Solovay le confirme.
-- La lecture complète de « Multitude and Number » (CP 4.170-226), où Peirce essaie lui-même de comparer les multitudes.
+- La lecture complète de « Multitude and Number » (CP 4.170-226), où Peirce essaie lui-même de comparer les multitudes, et celle de CP 4.676-681, où il cherche une série bien ordonnée aussi nombreuse que possible.
 
 ## Historique
 - 2026-12-19 et 2026-12-20 : démontré dans Lean.
 - 2026-12-23 : rouverte. Le théorème sur les ensembles non mesurables montre que « levé par le choix » était une réponse trop courte : elle ne disait pas ce que coûte le rangement.
+- 2026-12-23 : texte de l'automne 1907 ajouté (CP 4.675).

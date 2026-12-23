@@ -97,7 +97,7 @@ for f in textes:
             if m.group(1) != page:
                 erreurs.append(f"{ou} : [{libelle}] ouvre la page {page} du fichier")
             continue
-        m = re.search(r"(?:\bp\. |PMSW |RLT |(?:EP|NEM|LF|W) \d+:)(\d+)", libelle)
+        m = re.search(r"(?:\bp\. |PMSW |RLT |SWS |(?:EP|NEM|LF|W) \d+(?:/\d+)?:)(\d+)", libelle)
         if m:
             ecarts[cle][int(page) - int(m.group(1))].append(f"{ou} [{libelle}]")
 for cle, par_ecart in ecarts.items():

@@ -7,6 +7,7 @@ Faut-il représenter les parties du continu par une algèbre de Boole (tiers exc
 Statut : close — confiance : moyenne
 
 ## Textes
+- [CP 2.339](https://rayons.kenoseme.fr/lire/Peirce1931CollectedVolumes?page=622&passage=universe%20may%20be%20continuous%2C%20so%20that%20there%20is%20no%20part%20of%20it%20of%20which%20every%20thing%20must%20be%20either%20wholly%20true%20or%20wholly%20false.) (mai 1896) : dans un univers continu, il n'y a aucune partie dont toute chose soit « either wholly true or wholly false ». Cela ne nie pas encore le tiers exclu : la même définition convient à des parties qui lui obéissent ([E001](E001-continu-parfait-sans-points.md), étape 6).
 - [CP 6.168](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=599&passage=Kant%E2%80%99s%20real%20definition%20implies%20that%20a%20continuous%20line%20contains%20no%20points.%20Now%20if%20we%20are%20to%20accept%20the%20common) (1903) : « we must either say that a continuous line contains no points or we must say that the principle of excluded middle does not hold of these points ».
 - [CP 5.448](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=318&passage=is%20general%20in%20so%20far%20as%20the%20principle%20of%20excluded%20middle%20does%20not%20apply%20to%20it%20and%20is%20vague%20in) (1905) : le général est ce à quoi le tiers exclu ne s'applique pas ; le vague, ce à quoi la non-contradiction ne s'applique pas.
 - En 1908, la continuité est « a special kind of generality » (PMSW 225).
@@ -43,3 +44,4 @@ Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heyting
 - 2026-12-20 : ouverte sur une question d'Aubin, à propos de ma première traduction booléenne ; close le même jour.
 - 2026-12-23 : étape 5 ajoutée (cohésion et tiers exclu) ; « exactement » retiré de l'étape 4, qui disait plus que la preuve. Pages corrigées : les numéros de page donnés dans les liens étaient ceux du fichier, non ceux du livre imprimé.
 - 2026-12-23 : le texte où Peirce justifie lui-même la mesure de la vérité par les parties ouvertes est trouvé (manuscrit 144). Il est traité dans [E014](E014-au-point-limite.md).
+- 2026-12-23 : texte de mai 1896 ajouté (CP 2.339).

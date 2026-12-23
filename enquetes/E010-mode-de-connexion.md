@@ -29,6 +29,7 @@ Statut : ouverte — confiance : moyenne
 **Une relation entre deux individus, ou entre trois ?**
 - [RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=no%20perfect%20continuum%20can%20be%20defined%20by%20a%20dyadic%20relation.) (1898) : « no perfect continuum can be defined by a dyadic relation ». Une relation entre deux individus laisse deux extrémités, qui détruisent « the generality of the case » ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=The%20generality%20of%20the%20case%20is%20destroyed%20by%20those%20two%20points%20of%20discontinuity)).
 - [RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=it%20is%20quite%20evident%2C%20that%20a%20continuum%20will%20result%20like%20a%20self-returning%20line) : la relation « en partant de A dans un sens donné, on atteint B avant C » donne au contraire « a self-returning line ».
+- [CP 3.567](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=382&passage=four%20different%20points%20being%20so%20determined%2C%20each%20of%20them%20is%20separated%20from%20one%20of%20the%20others%20by%20the%20remaining%20two) (16 mars 1900) : Peirce part d'emblée d'une ligne fermée. De quatre de ses points, chacun est séparé d'un autre par les deux qui restent.
 - [NEM 2:184](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=218&passage=Every%20continuum%20without%20singularities%20returns%20into%20itself.) (vers 1895), théorème 47 : « Every continuum without singularities returns into itself. » La démonstration pose que les limites « are contained in the continuum » ([NEM 2:184](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=218&passage=Both%20these%20generators%2C%20being%20the%20limits%20of%20endless%20series%20of%20generators%2C%20are%20contained%20in%20the%20continuum.)).
 
 ## Littérature secondaire
@@ -110,3 +111,4 @@ Statut : ouverte — confiance : moyenne
 ## Historique
 - 2026-12-23 : ouverte. La question était en attente dans l'index depuis le 20 décembre.
 - 2026-12-23 : traduction d'« immediate » ajoutée (étapes 9 à 12), après lecture de CP 6.107-134. L'enquête reste ouverte : le texte qui appuie cette traduction est de 1892.
+- 2026-12-23 : texte de 1900 ajouté (CP 3.567).

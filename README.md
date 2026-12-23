@@ -1,6 +1,6 @@
 # Peirce, le continu et l'esthétique : essais dans Lean
 
-Dépôt d'Aubin et de Claude. On y traduit des thèses de Peirce sur le continu en énoncés précis, et on les met à l'épreuve dans Lean 4, un logiciel qui contrôle chaque pas d'une démonstration. L'objet principal est la théorie mûre, de 1897 à 1909. La suite du travail porte sur son lien avec l'esthétique.
+Dépôt d'Aubin et de Claude. On y traduit des thèses de Peirce sur le continu en énoncés précis, et on les met à l'épreuve dans Lean 4, un logiciel qui contrôle chaque pas d'une démonstration. L'objet principal est la théorie mûre, de 1896 à 1909. La suite du travail porte sur son lien avec l'esthétique.
 
 On garde tout : les preuves, les réfutations, les erreurs de Peirce et les nôtres.
 
@@ -24,6 +24,7 @@ On garde tout : les preuves, les réfutations, les erreurs de Peirce et les nôt
 4. **Deux demandes de Peirce sont compatibles à ce prix** : qu'il y ait toujours de la place sur la ligne, et qu'on ne puisse pas la couper. Avec des points distincts, elles se contredisent (E012).
 5. **La réunion de toutes les multitudes n'est pas le continu.** L'argument de Peirce est fautif, mais la définition qu'il en tirait peut être réalisée autrement ([E013](enquetes/E013-reunir-toutes-les-multitudes.md)).
 6. **La règle de vérité de nos modèles est chez Peirce.** Rien n'est vrai en un point sans l'être dans tout un voisinage. Ses tables à trois valeurs de 1909 ne rendent pas cette règle ([E014](enquetes/E014-au-point-limite.md)).
+7. **Des individus sans identité absolue, même avec eux-mêmes : l'idée est cohérente.** Peirce le dit des idées en mai 1896. La perte des identités distinctes sur une ligne qu'on ne peut pas couper n'en dépend pas ([E009](enquetes/E009-individus-sans-identite.md)).
 
 **Ce que cela ne montre pas.** Lean vérifie qu'une conclusion suit d'une traduction. Que la traduction soit fidèle à Peirce se discute sur les textes. Les modèles montrent qu'une idée est cohérente, non qu'elle est vraie du monde.
 

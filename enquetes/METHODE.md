@@ -25,6 +25,7 @@ Les autres sections sont libres : différences, questions ouvertes, pistes.
 
 - **Rien ne se perd.** Une erreur, la nôtre ou celle de Peirce, est consignée avec sa correction. Les essais Lean qui ont échoué restent dans l'historique git, et on ne réécrit jamais un historique déjà publié.
 - **Une conclusion s'appuie sur des pièces.** Chaque affirmation sur un texte renvoie au passage. Chaque affirmation mathématique est soit prouvée dans Lean, soit marquée « non vérifiée » avec la référence de sa preuve publiée.
+- **On vérifie la date d'un texte** dans une édition récente. Celles des *Collected Papers* sont parfois fausses : CP 4.647-681 y est daté de 1909 environ, alors que le manuscrit est de l'automne 1907 ([E004](E004-hypothese-du-continu.md)).
 - **On distingue trois choses** : ce que dit Peirce, ce que disent les commentateurs, ce que Lean établit.
 - **Les enquêtes se citent entre elles** (« voir E002 »). Une enquête qui en rouvre une autre le dit dans les deux historiques.
 - **Chaque texte du dépôt a son rôle.**

@@ -13,7 +13,6 @@ Statut : close — confiance : moyenne
 - [NEM 3:95](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=137&passage=So%20whenever%20a%20line%20is%20severed%20in%20the%20middle%2C%20one%20of%20the%20parts%20will%20necessarily%20have%20an%20extreme%20point%20while%20the%20other%20will%20necessarily%20be%20left%20without%20any%20extremity.) : au contraire, quand on coupe la ligne de l'analyse, une partie garde un point extrême et l'autre n'en a pas.
 - [CP 4.219](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=649&passage=there%20is%20no%20particular%20point%20of%20the%20yet%20unbroken%20oval%20which%20can%20be%20identified%2C%20even%20approximately%2C%20with%20the%20point%20which%20bursts.) (1897) : sur un ovale continu, aucun point n'est, avant la rupture, « the point which bursts ».
 - [CP 6.168](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=600&passage=I%20think%20we%20must%20say%20that%20continuity%20is%20the%20relation%20of%20the%20parts%20of%20an%20unbroken%20space%20or%20time.) (1903) : la continuité est la relation des parties « of an unbroken space or time ». Peirce ne prétend pas savoir dire ce qu'est cette absence de rupture : « whatever that may be » ([PMSW 225](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=270&passage=for%20continuity%20is%20unbrokenness%20%28whatever%20that%20may%20be%2C%29%20and%20this%20seems%20to%20imply%20a%20passage%20from%20one%20part%20to%20a%20contiguous%20part.), 1908).
-
 - [MS 144, dans Schmidt 2020, p. 65](https://rayons.kenoseme.fr/lire/Schmidt2020Peirce?page=5&passage=The%20third%20property%20is%20that%20in%20order%20to%20make%20up%20a%20continuum%2C%20two%20continua%20must%20have%20something%20in%20common%2C%20but%20their%20common%20part%20need%20not%20be%20like%20them%20in%20complexity%20of%20its%20composition.) (vers 1900) : « in order to make up a continuum, two continua must have something in common ». Ainsi deux durées ne font une durée que si l'instant qui les sépare est dans les deux ([MS 144, dans Schmidt 2020, p. 69](https://rayons.kenoseme.fr/lire/Schmidt2020Peirce?page=9&passage=Hence%2C%20the%20two%20lapses%20cannot%20form%20a%20lapse%2C%20unless%20the%20limiting%20instant%20is%20in%20both.)).
 
 **Conséquence pour les points.**
@@ -23,6 +22,7 @@ Statut : close — confiance : moyenne
 
 **La place, dans la même page que la coupure.**
 - [NEM 3:94](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=136&passage=there%20is%20nothing%20in%20the%20nature%20of%20numbers%20to%20forbid%20the%20interpolation%20of%20any%20multitude%20of%20quantities%20between%20all%20the%20approximations%20of%20a%20convergent%20series%20and%20its%20limit.) : rien n'interdit d'insérer autant de grandeurs qu'on veut entre une série et sa limite.
+- [CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=384&passage=any%20possible%20multitude%20of%20points%2C%20once%20determined%2C%20become%20so%20distinct%20by%20the%20act%20of%20determination.) (16 mars 1900) : les points possibles d'une ligne ne sont pas tous distincts, « although any possible multitude of points, once determined, become so distinct by the act of determination ».
 
 **Nombre ou arrangement ?**
 - [NEM 3:97](https://rayons.kenoseme.fr/lire/Peirce1976NewIII?page=139&passage=cohesion%20is%20a%20matter%20of%20arrangement%20and%20not%20of%20multitude) : Peirce se fait l'objection que « cohesion is a matter of arrangement and not of multitude ».
@@ -63,7 +63,7 @@ Statut : close — confiance : moyenne
    - Entre deux groupes dénombrables de points, dont le premier est tout entier avant le second, il y a toujours un point. En particulier, il y en a un entre une série et sa limite.
    - On ne peut pas couper la ligne.
    Les deux demandes du manuscrit 28 sont donc compatibles, une fois l'identité graduée.
-9. **De la place pour toute multitude, en puissance.** Si nombreux que soient les points déjà marqués, la ligne s'agrandit en une ligne de même nature, où l'on marque autant de nouveaux points qu'on veut, dans l'ordre qu'on veut. À aucun moment on ne peut la couper (démontré). C'est la lettre d'EP 2:100 ([EP 2:100](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=141&passage=and%20however%20many%20be%20separately%20marked%2C%20there%20is%20room%20to%20mark%20more%20in%20any%20multitude.%20Returning%20to%20the%20first%20genus)). Une seule ligne, donnée d'un coup, qui aurait de la place pour toute multitude, reste à trouver.
+9. **De la place pour toute multitude, en puissance.** Si nombreux que soient les points déjà marqués, la ligne s'agrandit en une ligne de même nature, où l'on marque autant de nouveaux points qu'on veut, dans l'ordre qu'on veut. À aucun moment on ne peut la couper (démontré). C'est ce que dit CP 3.568 en 1900 : les points déterminés sont distincts, et une plus grande multitude reste toujours déterminable. Une différence : Peirce tire la non-distinction des autres points de ce qu'il n'y a pas de multitude maximale ; ici, elle vient de l'impossibilité de couper. C'est aussi la lettre d'EP 2:100 ([EP 2:100](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=141&passage=and%20however%20many%20be%20separately%20marked%2C%20there%20is%20room%20to%20mark%20more%20in%20any%20multitude.%20Returning%20to%20the%20first%20genus)). Une seule ligne, donnée d'un coup, qui aurait de la place pour toute multitude, reste à trouver.
 10. **Ce que donne cette ligne.**
     - Aucun point ne fait exception ([E010](E010-mode-de-connexion.md)).
     - Tout segment entre deux points séparés est semblable à la ligne entière.
@@ -75,7 +75,7 @@ Statut : close — confiance : moyenne
 
 ## Conclusion
 - « On ne peut pas la couper » veut dire : aucune répartition de tous les points en deux groupes, sans reste et sans partage.
-- Cela suffit à faire perdre aux points leur identité distincte. Le nombre n'y suffit pas.
+- Cela suffit à faire perdre aux points leur identité distincte. Le nombre n'y suffit pas. Il n'est pas nécessaire pour cela que chaque point soit pleinement identique à soi ([E009](E009-individus-sans-identite.md), étape 8).
 - C'est cette perte qui rend compatibles les deux demandes de Peirce : toujours de la place, et pas de coupure. Avec des points distincts, elles se contredisent.
 - La réponse de Peirce à l'objection est à moitié juste. Le nombre ne fait rien, mais les intermédiaires font tout.
 
@@ -94,6 +94,9 @@ Statut : close — confiance : moyenne
 - `PeirceLean/Connexion/Cohesion.lean` : `point_general`
 - `PeirceLean/Connexion/Cohesion.lean` : `occasion_premiere`
 - `PeirceLean/Connexion/Immediat.lean` : `indivisible_ssi_lies`
+- `PeirceLean/Connexion/AvecSoi.lean` : `fusion_sans_identite_pleine`
+- `PeirceLean/Connexion/AvecSoi.lean` : `lies_si_indivisible`
+- `PeirceLean/Connexion/AvecSoi.lean` : `indivisible_si_lies`
 - `PeirceLean/Connexion/Repartitions.lean` : `deux_repartitions`
 - `PeirceLean/Connexion/Repartitions.lean` : `cohesion_donne_la_condition`
 - `PeirceLean/Connexion/Repartitions.lean` : `condition_sans_cohesion`
@@ -107,10 +110,11 @@ Statut : close — confiance : moyenne
 - `PeirceLean/Connexion/AutantDeParties.lean` : `rationnels_marques`
 
 ## Ce qui ferait réviser
-- Un texte où Peirce admettrait une ligne faite de points distincts et qu'on ne peut pas couper.
+- Un texte où Peirce admettrait une ligne faite de points distincts et qu'on ne peut pas couper. Un brouillon du 23 décembre 1900 dit bien que « the line consists of points, not the points of lines » ([NEM 3:774](https://rayons.kenoseme.fr/lire/Peirce1976NewIII-b?page=16&passage=the%20truth%20is%20that%20the%20line%20consists%20of%20points%2C%20not%20the%20points%20of%20lines)). Mais il y est question de ce qui est premier, du point ou de la droite, non de la coupure. Et neuf mois plus tôt, une lettre publiée disait que les points « cannot be regarded as constituent parts of the line » ([CP 3.568](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=383&passage=it%20follows%20that%20the%20points%20cannot%20be%20regarded%20as%20constituent%20parts%20of%20the%20line%2C%20existing%20on%20it%20by%20virtue%20of%20the%20line%E2%80%99s%20existence.)). Dipert juge ces brouillons exploratoires ([Houser et al. 1997, p. 68](https://rayons.kenoseme.fr/lire/Houser1997Studies?page=84&passage=indicate%20that%20these%20were%20tentative%20and%20exploratory)).
 - Une autre définition de la coupure. La nôtre porte sur les points. Peirce, dans sa maturité, parle plutôt de parties. Il reste à dire ce que sont les parties de cette ligne, et à vérifier qu'aucune n'est un point (règle 1 de CP 4.642).
 - Le temps des occasions est ici la ligne de l'analyse. Un temps qui serait lui-même un continu de Peirce pourrait changer le résultat.
 
 ## Historique
 - 2026-12-23 : ouverte et close. Elle vient de E009, où la perte d'identité n'avait été cherchée que du côté du nombre.
 - 2026-12-23 : texte du manuscrit 144 ajouté à l'étape 1 ; étape 6 complétée. Les intermédiaires sont nécessaires, et non seulement suffisants.
+- 2026-12-23 : texte de 1900 ajouté (CP 3.568). Le lien entre coupure et identité est étendu aux individus qui ne sont pas pleinement eux-mêmes.

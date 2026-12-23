@@ -25,6 +25,11 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Nouvelles enquêtes : la règle de connexion et l'anneau (E010), la place (E011), la ligne qu'on ne peut pas couper (E012), la réunion des multitudes (E013), la vérité au point limite (E014).
 - « Immediate » reçoit une traduction à l'essai, tirée de CP 6.131 (E010).
 - L'hypothèse directrice est formulée, avec ce qui la ferait tomber (`PROGRAMME.md`).
+- Lecture de textes de 1896, de 1900 et de 1907.
+  - En mai 1896, Peirce définit l'univers continu. Sa définition équivaut à la première règle de 1908 (E001). Il refuse aux idées une identité absolue, même avec elles-mêmes. On retire donc cette clause des modèles, et la perte des identités distinctes demeure (E009).
+  - En mars 1900, il publie que les points d'une ligne ne sont distincts qu'une fois déterminés (E009, E011, E012).
+  - Erreur corrigée (E004, et le cours du 20 décembre). J'avais écrit que Peirce tenait l'hypothèse du continu pour un acquis. À l'automne 1907, il note qu'elle n'a jamais été exactement démontrée.
+- Problème ajouté au programme : la ressemblance peut-elle tenir lieu d'identité ? (n° 14)
 - Dépôt restructuré : preuves rangées par thème, carte, programme, lexique et bibliographie. Le contrôle automatique vérifie aussi les liens, les pages et les noms cités.
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
