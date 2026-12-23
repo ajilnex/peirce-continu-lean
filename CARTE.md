@@ -83,7 +83,7 @@ Sauf mention contraire, le verdict est vérifié dans Lean. Le nom entre accents
 
 ## 6. L'esthétique
 
-Rien n'est encore traduit. Les deux textes d'entrée sont [EP 2:201](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=242&passage=must%20have%20a%20multitude%20of%20parts%20so%20related%20to%20one%20another%20as%20to%20impart%20a%20positive%20simple%20immediate%20quality%20to%20their%20totality) (1903), où un objet est esthétiquement bon si ses parties sont « so related to one another as to impart a positive simple immediate quality to their totality », et [EP 2:194](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=235&passage=they%20are%20all%20meant%20to%20go%20together%20to%20make%20up%20the%20intended%20Quality) (1903), sur le tableau impressionniste. Le [programme](PROGRAMME.md) dit par quelle question commencer.
+Trois traductions ont été comparées ([programme](PROGRAMME.md), problème 1). Aucune n'est encore vérifiée. Les deux textes d'entrée sont [EP 2:201](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=242&passage=must%20have%20a%20multitude%20of%20parts%20so%20related%20to%20one%20another%20as%20to%20impart%20a%20positive%20simple%20immediate%20quality%20to%20their%20totality) (1903), où un objet est esthétiquement bon si ses parties sont « so related to one another as to impart a positive simple immediate quality to their totality », et [EP 2:194](https://rayons.kenoseme.fr/lire/Peirce1998Essential?page=235&passage=they%20are%20all%20meant%20to%20go%20together%20to%20make%20up%20the%20intended%20Quality) (1903), sur le tableau impressionniste. Le [programme](PROGRAMME.md) dit par quelle question commencer.
 
 ## Les erreurs de Peirce, réunies
 

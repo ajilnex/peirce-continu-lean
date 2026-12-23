@@ -64,6 +64,7 @@ Déjà dans la bibliothèque de travail :
 - T. Herron, « C. S. Peirce's Theories of Infinitesimals », *Transactions* 33/3, 1997, p. 590-645 (problème 5).
 - R. Shusterman, « The Aesthetic Imperative: From Normative Science and Self-Control to Somaesthetics », dans *The Oxford Handbook of Charles S. Peirce*, 2024, p. 111 et suiv. (problème 1).
 - K. A. Parker, *The Continuity of Peirce's Thought*, Vanderbilt University Press, 1998 (problème 1).
+- S. Mac Lane et I. Moerdijk, *Sheaves in Geometry and Logic*, Springer, 1992, chapitre VIII (dans la bibliothèque de travail ; la relation d'ordre prise en général, E017).
 
 À obtenir :
 - R. Lane, « Peirce's Triadic Logic Revisited », *Transactions* 35/2, 1999, p. 284-311 (problème 11).
@@ -76,7 +77,6 @@ Déjà dans la bibliothèque de travail :
 - Ø. Linnebo et S. Shapiro, « Actual and Potential Infinity », *Noûs* (problèmes 9 et 12).
 - S. G. Matthews, « Partial Metric Topology », *Annals of the New York Academy of Sciences* 728, 1994, p. 183-197 ([texte libre](https://www.dcs.warwick.ac.uk/pmetric/Ma94.pdf)), sur les écarts non nuls avec soi (problème 14).
 - M. Bukatin, R. Kopperman et S. Matthews, « Some corollaries of the correspondence between partial metrics and multivalued equalities », *Fuzzy Sets and Systems* 256, 2014, p. 57-72 ([présentation](https://www.cs.brandeis.edu/~bukatin/distances_and_equalities.html)) (problème 14).
-- S. Mac Lane et I. Moerdijk, *Sheaves in Geometry and Logic*, Springer, 1992, chapitre VIII (la relation d'ordre prise en général, E017).
 - G. Locke, « Peirce's Metaphysics: Evolution, Synechism, and the Mathematical Conception of the Continuum », *Transactions* 36, 2000, p. 133-147, cité par Zalamea 2012 (généralité et continuité, E017).
 - F. W. Lawvere, « Cohesive Toposes and Cantor's “lauter Einsen” », *Philosophia Mathematica* 2, 1994 (des unités sans différence, E015 et E016).
 - M. Shulman, « Brouwer's fixed-point theorem in real-cohesive homotopy type theory », 2015 ([texte libre](https://arxiv.org/abs/1509.07584)) (la ligne et la cohésion, E015).
