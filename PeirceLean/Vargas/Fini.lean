@@ -2,19 +2,19 @@
   Le modèle de Vargas pour le continu de Peirce, à profondeur finie. Enquête E007.
 
   Peirce, MS S-14 et MS 718 (cité par F. Vargas, dans Zalamea éd., Advances in Peircean
-  Mathematics, 2022, p. 43) :
+  Mathematics, 2022, fichier p. 43) :
   « We have a series of series of series, ad infinitum. Every part, however closely
   designated, is still a series and divisible into further series. »
   https://rayons.kenoseme.fr/lire/Zalamea2022Advances?page=43&passage=We%20have%20a%20series%20of%20series%20of%20series%2C%20ad%20infinitum.%20Every%20part%2C%20however%20closely%20designated%2C%20is%20still%20a%20series%20and%20divisible%20into%20further%20series
 
-  Vargas (ibid., p. 44-45) : un « lieu » est une suite de réels de longueur ordinale α ≥ 1 ;
+  Vargas (ibid., fichier p. 44-45) : un « lieu » est une suite de réels de longueur ordinale α ≥ 1 ;
   les lieux sont comparés dans l'ordre lexicographique jusqu'à la plus courte longueur ;
   y est « dans » x (y E x) quand y prolonge strictement x ; la monade de x est l'ensemble
   des lieux qui sont dans x. Théorème 2.1 : chaque monade est isomorphe au tout.
   https://rayons.kenoseme.fr/lire/Zalamea2022Advances?page=45&passage=The%20isomorphism%20follows%20because%20any%20sequence%20of%20ordinals%20cofinal%20in%20Ord%20is%20order-isomorphic%20to%20this%20class
 
-  Ici : les longueurs finies seulement (le modèle 𝒞_{<ω}, qui est exactement la construction
-  du MS S-14), et pour un ordre linéaire R quelconque (R = ℝ chez Vargas). Un lieu est une
+  Ici : les longueurs finies seulement (le modèle 𝒞_{<ω}, une traduction directe du passage
+  du MS S-14 cité plus haut), et pour un ordre linéaire R quelconque (R = ℝ chez Vargas). Un lieu est une
   liste non vide. Résultats : l'ordre est strict (irréflexif, transitif) mais non total ;
   tout lieu a des lieux en lui (règle (1) de CP 4.642) ; chaque monade est isomorphe au tout,
   pour l'ordre et pour la relation « dans » (reflexivite) ; deux monades quelconques sont

@@ -16,6 +16,58 @@ def Indivisible (I : Identite H A) : Prop :=
   ∀ P Q : A → H, Respecte I P → Respecte I Q → (∀ x, P x ⊔ Q x = ⊤) → (∀ x, P x ⊓ Q x = ⊥) →
     (∀ x, P x = ⊤) ∨ ∀ x, Q x = ⊤
 
+/-- Une notion plus faible, qui suffit à presque tout ce qui suit. Une collection est inséparable
+si aucune répartition en deux sous-collections, sans reste et sans partage, ne sépare deux
+individus : ils vont tous du même côté, au même degré. -/
+def Inseparable (I : Identite H A) : Prop :=
+  ∀ P Q : A → H, Respecte I P → Respecte I Q → (∀ x, P x ⊔ Q x = ⊤) → (∀ x, P x ⊓ Q x = ⊥) →
+    ∀ x y, P x = P y
+
+theorem indivisible_inseparable (I : Identite H A) (hI : Indivisible I) : Inseparable I := by
+  intro P Q hP hQ h1 h2 x y
+  rcases hI P Q hP hQ h1 h2 with h | h
+  · rw [h x, h y]
+  · have h3 : ∀ z, P z = ⊥ := by
+      intro z
+      have h4 := h2 z
+      rwa [h z, inf_top_eq] at h4
+    rw [h3 x, h3 y]
+
+/-- Le contraire d'un prédicat qui respecte l'identité la respecte aussi. -/
+theorem compl_respecte (I : Identite H A) {P : A → H} (hP : Respecte I P) :
+    Respecte I (fun x => (P x)ᶜ) := by
+  intro x y
+  show (P x)ᶜ ⊓ I.eg x y ≤ (P y)ᶜ
+  rw [le_compl_iff_disjoint_right, disjoint_iff_inf_le]
+  have h1 : (P x)ᶜ ⊓ I.eg x y ⊓ P y ≤ P x := by
+    refine le_trans (le_inf inf_le_right ?_) (hP y x)
+    rw [I.symm y x]
+    exact inf_le_left.trans inf_le_right
+  have h2 : (P x)ᶜ ⊓ I.eg x y ⊓ P y ≤ (P x)ᶜ := inf_le_left.trans inf_le_left
+  exact (le_inf h1 h2).trans (inf_compl_self _).le
+
+/-- Aucune qualité tranchée ne distingue deux individus d'une collection inséparable : une
+qualité qui respecte l'identité et qui obéit au tiers exclu vaut de tous au même degré.
+Peirce le dit des individus d'un continu : « there cannot be a distinctive quality for each
+individual » (RLT 248). -/
+theorem aucune_qualite_distinctive (I : Identite H A) (hI : Inseparable I) (P : A → H)
+    (hP : Respecte I P) (htiers : ∀ x, P x ⊔ (P x)ᶜ = ⊤) (x y : A) : P x = P y :=
+  hI P _ hP (compl_respecte I hP) htiers (fun _ => inf_compl_self _) x y
+
+/-- Si le tiers exclu vaut pour l'identité, une collection inséparable n'a qu'un individu. -/
+theorem inseparable_avec_tiers_exclu (I : Identite H A) (hI : Inseparable I)
+    (htiers : ∀ x y, I.eg x y ⊔ (I.eg x y)ᶜ = ⊤) (a b : A) : I.eg a b = ⊤ := by
+  have h : I.eg a b = I.eg a a :=
+    aucune_qualite_distinctive I hI (fun x => I.eg a x) (fun x y => I.trans a x y)
+      (htiers a) b a
+  rw [h, I.refl]
+
+/-- En particulier, dans une logique classique, si nombreux que soient les degrés de vérité, une
+collection inséparable n'a qu'un individu. -/
+theorem inseparable_classique {B : Type*} [BooleanAlgebra B] (I : Identite B A)
+    (hI : Inseparable I) (a b : A) : I.eg a b = ⊤ :=
+  inseparable_avec_tiers_exclu I hI (fun _ _ => sup_compl_eq_top) a b
+
 /-- Une collection indivisible n'est pas faite d'individus distincts : s'il y a au moins deux
 individus, il y en a deux qui ne sont pas distincts l'un de l'autre. -/
 theorem cohesion_force_fusion [Nontrivial H] (I : Identite H A) (hI : Indivisible I) {a b : A}
@@ -112,15 +164,31 @@ theorem indivisible_connexe [Nonempty A] (I : Identite H A) (hI : Indivisible I)
   · exact Or.inl (h x)
   · exact Or.inr (h x)
 
-/-- Une ligne se divise à un point b dès que, pour tout x avant b et tout y, la question « y
+/-- Les deux notions diffèrent par cette seule condition : une collection est indivisible si et
+seulement si elle est inséparable et que les degrés de vérité sont d'un seul tenant. -/
+theorem indivisible_ssi [Nonempty A] (I : Identite H A) :
+    Indivisible I ↔
+      (∀ u v : H, u ⊔ v = ⊤ → u ⊓ v = ⊥ → u = ⊤ ∨ v = ⊤) ∧ Inseparable I := by
+  constructor
+  · exact fun hI => ⟨indivisible_connexe I hI, indivisible_inseparable I hI⟩
+  · rintro ⟨hH, hI⟩ P Q hP hQ h1 h2
+    obtain ⟨a⟩ := ‹Nonempty A›
+    have hP' : ∀ x, P x = P a := fun x => hI P Q hP hQ h1 h2 x a
+    have hQ' : ∀ x, Q x = Q a := fun x =>
+      hI Q P hQ hP (fun z => (sup_comm _ _).trans (h1 z)) (fun z => (inf_comm _ _).trans (h2 z)) x a
+    rcases hH (P a) (Q a) (h1 a) (h2 a) with h | h
+    · exact Or.inl fun x => (hP' x).trans h
+    · exact Or.inr fun x => (hQ' x).trans h
+
+/-- Une ligne se sépare à un point b dès que, pour tout x avant b et tout y, la question « y
 est-il après x, ou avant b ? » reçoit toujours l'une des deux réponses. On suppose l'ordre
 comparable (si x est avant b, tout y est après x ou avant b) et on demande qu'un point au
 moins soit pleinement avant b. -/
-theorem reponses_divisent [Nontrivial H] (I : Identite H A) (avant : A → A → H)
+theorem reponses_separent [Nontrivial H] (I : Identite H A) (avant : A → A → H)
     (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
     (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥) {a b : A} (hab : avant a b = ⊤)
     (hou : ∀ x y, avant x b = ⊤ → avant x y ⊔ avant y b = ⊤ →
-      avant x y = ⊤ ∨ avant y b = ⊤) : ¬ Indivisible I := by
+      avant x y = ⊤ ∨ avant y b = ⊤) : ¬ Inseparable I := by
   classical
   intro hI
   have key : ∀ x y, avant x b = ⊤ → avant y b ≠ ⊤ → I.eg x y = ⊥ := by
@@ -153,14 +221,18 @@ theorem reponses_divisent [Nontrivial H] (I : Identite H A) (avant : A → A →
         exact bot_le
       · rw [ite_eq_right hy]
         exact le_top
-  rcases hI _ _ hP hQ (fun x => by by_cases h : avant x b = ⊤ <;> simp [h])
-    (fun x => by by_cases h : avant x b = ⊤ <;> simp [h]) with h | h
-  · have h1 : (if avant b b = ⊤ then (⊤ : H) else ⊥) = ⊤ := h b
-    rw [ite_eq_right (by rw [hirr b]; exact bot_ne_top)] at h1
-    exact bot_ne_top h1
-  · have h1 : (if avant a b = ⊤ then (⊥ : H) else ⊤) = ⊤ := h a
-    rw [ite_eq_left hab] at h1
-    exact bot_ne_top h1
+  have h : (if avant a b = ⊤ then (⊤ : H) else ⊥) = if avant b b = ⊤ then ⊤ else ⊥ :=
+    hI _ _ hP hQ (fun x => by by_cases h : avant x b = ⊤ <;> simp [h])
+      (fun x => by by_cases h : avant x b = ⊤ <;> simp [h]) a b
+  rw [ite_eq_left hab, ite_eq_right (by rw [hirr b]; exact bot_ne_top)] at h
+  exact top_ne_bot h
+
+theorem reponses_divisent [Nontrivial H] (I : Identite H A) (avant : A → A → H)
+    (hirr : ∀ a, avant a a = ⊥) (hcomp : ∀ a b c, avant a b ≤ avant a c ⊔ avant c b)
+    (hexcl : ∀ a b, I.eg a b ⊓ avant a b = ⊥) {a b : A} (hab : avant a b = ⊤)
+    (hou : ∀ x y, avant x b = ⊤ → avant x y ⊔ avant y b = ⊤ →
+      avant x y = ⊤ ∨ avant y b = ⊤) : ¬ Indivisible I :=
+  fun hI => reponses_separent I avant hirr hcomp hexcl hab hou (indivisible_inseparable I hI)
 
 /-- En particulier, la ligne se divise si « p ou q » n'est jamais vrai sans que p soit vrai ou
 que q soit vrai. -/

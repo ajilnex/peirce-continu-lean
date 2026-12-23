@@ -12,7 +12,7 @@ Statut : close — confiance : forte
 - [PMSW 217 (note de Moore)](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=262&passage=on%2024%20May%201908%20Peirce%20abandoned%20the%20supermultitudinous%20conception%20of%20continuity) : Moore date de ce jour l'abandon du continu supermultitudinaire.
 
 ## Littérature secondaire
-- Johanson propose de lire le continu de Peirce comme une topologie sans points ([Johanson 2001, p. 9](https://rayons.kenoseme.fr/lire/Johanson2001Modern?page=9&passage=consequently%20Peirce%27s%20continuum%20would%20not%20be%20a%20Hausdorff%20space)). Il en tire que ce continu n'est pas séparé au sens de Hausdorff.
+- Johanson propose de lire le continu de Peirce comme une topologie sans points ([Johanson 2001, p. 8](https://rayons.kenoseme.fr/lire/Johanson2001Modern?page=9&passage=consequently%20Peirce%27s%20continuum%20would%20not%20be%20a%20Hausdorff%20space)). Il en tire que ce continu n'est pas séparé au sens de Hausdorff.
 
 ## Raisonnement
 1. **Parties.** On les représente par une algèbre de Boole complète B : réunion, intersection, complément.
@@ -34,3 +34,4 @@ Dans une algèbre de Boole complète sans atome, il n'y a aucun point. La règle
 ## Historique
 - 2026-12-20 : démontré dans Lean.
 - 2026-12-20 : portée restreinte après E002 : le résultat tient au caractère booléen des parties autant qu'à la règle (1).
+- 2026-12-23 : référence à Johanson corrigée ; les numéros de page donnés dans les liens étaient ceux du fichier, non ceux du livre imprimé.

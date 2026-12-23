@@ -12,15 +12,16 @@ Statut : close — confiance : moyenne
 - En 1908, la continuité est « a special kind of generality » (PMSW 225).
 
 ## Littérature secondaire
-- Zalamea : la logique naturelle des modes de connexion du continu est intuitionniste ([Zalamea 2012, p. 39](https://rayons.kenoseme.fr/lire/Zalamea2012Peirce?page=39&passage=of%20the%20continuum%20is%20really%20an%20intermediate%20logic%20%E2%80%93the%20intuitionistic%20logic%E2%80%93%20in%20which%20the%20principle%20of%20excluded%20middle%20does%20not)). Il rapproche les continus de Peirce et de Brouwer ([Zalamea 2012, p. 51](https://rayons.kenoseme.fr/lire/Zalamea2012Peirce?page=51&passage=the%20law%20of%20excluded%20middle%20fails%20%28as%20in%20Peirce%E2%80%99s%20continuum%29.%20Also%2C%20Brouwer%E2%80%99s%20and%20Peirce%E2%80%99s%20continua%20are%20both)).
-- Kauffman : les ouverts forment une algèbre de Heyting non booléenne ; l'échec du tiers exclu vient de la connexité ([Waal 2024, p. 329 (Kauffman)](https://rayons.kenoseme.fr/lire/Waal2024Oxford?page=329&passage=The%20collection%20of%20open%20sets%20has%20a%20logical%20structure%20%28a%20Heyting%20algebra%20%5BVickers%201989%5D%29%20that%20is%20not%20Boolean%20and%20that)).
-- Johanson : le tiers exclu échoue dans le topos de l'analyse infinitésimale lisse, et c'est ce qui la fait marcher ([Johanson 2001, p. 11](https://rayons.kenoseme.fr/lire/Johanson2001Modern?page=11&passage=that%20the%20law%20of%20excluded%20middle%20does%20not%20hold%20in%20this%20topos%2C%20something%20that%20Peirce%20might%20appreciate%20since%2C%20as%20Herr%C3%B3n)).
+- Zalamea : la logique naturelle des modes de connexion du continu est intuitionniste ([Zalamea 2012, p. 26](https://rayons.kenoseme.fr/lire/Zalamea2012Peirce?page=39&passage=of%20the%20continuum%20is%20really%20an%20intermediate%20logic%20%E2%80%93the%20intuitionistic%20logic%E2%80%93%20in%20which%20the%20principle%20of%20excluded%20middle%20does%20not)). Il rapproche les continus de Peirce et de Brouwer ([Zalamea 2012, p. 38](https://rayons.kenoseme.fr/lire/Zalamea2012Peirce?page=51&passage=the%20law%20of%20excluded%20middle%20fails%20%28as%20in%20Peirce%E2%80%99s%20continuum%29.%20Also%2C%20Brouwer%E2%80%99s%20and%20Peirce%E2%80%99s%20continua%20are%20both)).
+- Kauffman : les ouverts forment une algèbre de Heyting non booléenne ; l'échec du tiers exclu vient de la connexité ([Waal 2024, p. 292 (Kauffman)](https://rayons.kenoseme.fr/lire/Waal2024Oxford?page=329&passage=The%20collection%20of%20open%20sets%20has%20a%20logical%20structure%20%28a%20Heyting%20algebra%20%5BVickers%201989%5D%29%20that%20is%20not%20Boolean%20and%20that)).
+- Johanson : le tiers exclu échoue dans le topos de l'analyse infinitésimale lisse, et c'est ce qui la fait marcher ([Johanson 2001, p. 10](https://rayons.kenoseme.fr/lire/Johanson2001Modern?page=11&passage=that%20the%20law%20of%20excluded%20middle%20does%20not%20hold%20in%20this%20topos%2C%20something%20that%20Peirce%20might%20appreciate%20since%2C%20as%20Herr%C3%B3n)).
 
 ## Raisonnement
 1. **Algèbre de Heyting.** La négation d'une partie U est la plus grande partie disjointe de U. Dans les ouverts de ℝ, avec U = ]0, +∞[, on a ¬U = ]−∞, 0[, et U ∨ ¬U laisse de côté le point 0.
 2. **La règle (1) tient.** Dans cette algèbre, toute partie non vide a des parties propres.
 3. **Il y a pourtant des points.** « Être en 0 » respecte réunions et intersections : c'est un point.
-4. **Ce qui sépare les deux cas.** Le théorème de E001 dépend donc du tiers exclu pour les parties. Avec Boole, il n'y a plus de points ; avec Heyting, il y a des points, mais pas de tiers exclu. Ce sont exactement les deux branches du dilemme de 1903.
+4. **Ce qui sépare les deux cas.** Le théorème de E001 dépend donc du tiers exclu pour les parties. Avec Boole, il n'y a plus de points ; avec Heyting, il y a des points, mais pas de tiers exclu. On retrouve les deux branches du dilemme de 1903 : ou bien pas de points, ou bien des points pour lesquels le tiers exclu ne vaut pas.
+5. **La connexité, cause de l'échec ?** Kauffman le dit. Il faut préciser le sens de l'implication. Si une ligne ne peut pas être coupée, le tiers exclu échoue pour l'identité de ses points : c'est démontré ([E012](E012-cohesion.md)). La réciproque est fausse : une figure faite de deux droites séparées se coupe entre les deux, et le tiers exclu y échoue quand même, au bord d'une demi-droite.
 
 ## Conclusion
 Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heytingien est plus fidèle aux textes de 1903-1908. La littérature mathématique (Zalamea, Kauffman, Johanson) le confirme.
@@ -32,6 +33,7 @@ Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heyting
 - `PeirceLean/Parties/Dilemme1903.lean` : `la_droite_a_des_points`
 - `PeirceLean/Parties/Dilemme1903.lean` : `tiers_exclu_echoue`
 - `PeirceLean/Parties/ContinuParfait.lean` : `pas_de_point`
+- `PeirceLean/Connexion/Cohesion.lean` : `cohesion_sans_tiers_exclu`
 
 ## Ce qui ferait réviser
 - Une traduction où la règle (2) (connexion homogène) impose des parties booléennes.
@@ -39,3 +41,4 @@ Le choix entre Boole et Heyting tranche le dilemme de CP 6.168. Le choix heyting
 
 ## Historique
 - 2026-12-20 : ouverte sur une question d'Aubin, à propos de ma première traduction booléenne ; close le même jour.
+- 2026-12-23 : étape 5 ajoutée (cohésion et tiers exclu) ; « exactement » retiré de l'étape 4, qui disait plus que la preuve. Pages corrigées : les numéros de page donnés dans les liens étaient ceux du fichier, non ceux du livre imprimé.

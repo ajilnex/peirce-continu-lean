@@ -17,7 +17,7 @@ Statut : close — confiance : forte
 Hartogs (1915) a montré que la trichotomie des cardinaux entraîne le bon ordre, donc l'axiome du choix.
 
 ## Conclusion
-- L'implication affirmée par Peirce est **vraie**, et peu de gens la connaissaient en 1908.
+- L'implication affirmée par Peirce est **vraie**. Elle n'a été démontrée qu'en 1915, par Hartogs.
 - L'attribution à Borel est une **méprise**.
 
 ## Preuves Lean
@@ -28,3 +28,4 @@ Aucune. Mathlib suppose déjà le choix, si bien que la trichotomie y est imméd
 
 ## Historique
 - 2026-12-20 : close.
+- 2026-12-23 : retiré « peu de gens la connaissaient en 1908 », que rien n'appuyait.
