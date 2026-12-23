@@ -99,8 +99,10 @@ theorem aucune_suite_ne_distingue (B : ℕ → Set Cercle) (hm : ∀ n, Measurab
   have hz : ∀ z : Cercle, (volume : Measure Cercle) {z} = 0 := by
     intro z
     have h := AddCircle.volume_closedBall (T := (1 : ℝ)) (x := z) 0
-    simpa using h
-  have : NoAtoms (volume : Measure Cercle) := ⟨hz⟩
+    rw [Metric.closedBall_zero] at h
+    rw [h]
+    simp
+  have : NullSingletonClass (volume : Measure Cercle) := ⟨hz⟩
   obtain ⟨x, hx⟩ := hc.exists
   have h1 : ∀ᵐ y ∂(volume : Measure Cercle), ¬ MemeIndividu x y := by
     have h2 : (volume : Measure Cercle) (Set.range fun q : ℚ => x + ((q : ℝ) : Cercle)) = 0 :=

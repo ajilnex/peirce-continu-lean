@@ -42,10 +42,10 @@ theorem coincidence_se_detache {X D : C} (d : Distincts D) (f g : X ⟶ D) :
   have h1 : IsPullback (pullback.fst k (diag D)) (pullback.snd k (diag D)) k (diag D) :=
     IsPullback.of_hasPullback _ _
   have h2 : IsPullback (pullback.fst k r) (pullback.snd k r) k r := IsPullback.of_hasPullback _ _
-  have hvk := (BinaryCofan.isVanKampen_iff _).mp (FinitaryExtensive.vanKampen _ hc)
   have hcol : Nonempty (IsColimit
       (BinaryCofan.mk (pullback.fst k (diag D)) (pullback.fst k r))) :=
-    (hvk (BinaryCofan.mk (pullback.fst k (diag D)) (pullback.fst k r))
+    ((BinaryCofan.isVanKampen_iff _).mp (FinitaryExtensive.vanKampen _ hc)
+      (BinaryCofan.mk (pullback.fst k (diag D)) (pullback.fst k r))
       (pullback.snd k (diag D)) (pullback.snd k r) k h1.w.symm h2.w.symm).mpr ⟨h1, h2⟩
   have ef : pullback.fst k (diag D) ≫ f = pullback.snd k (diag D) := by
     have h := congrArg (fun m => m ≫ prod.fst) h1.w

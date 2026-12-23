@@ -110,13 +110,13 @@ noncomputable def coude (p c : K) (hc : 0 < c) : K ≃o K :=
       show (if x ≤ p then x else p + c * (x - p)) < if y ≤ p then y else p + c * (y - p)
       by_cases hx : x ≤ p
       · by_cases hy : y ≤ p
-        · rw [if_pos hx, if_pos hy]
+        · rw [ite_eq_left hx, ite_eq_left hy]
           exact hxy
-        · rw [if_pos hx, if_neg hy]
+        · rw [ite_eq_left hx, ite_eq_right hy]
           have h := mul_pos hc (sub_pos.mpr (not_le.mp hy))
           linarith
       · have hy : ¬ y ≤ p := fun h => hx (hxy.le.trans h)
-        rw [if_neg hx, if_neg hy]
+        rw [ite_eq_right hx, ite_eq_right hy]
         have h := mul_lt_mul_of_pos_left (sub_lt_sub_right hxy p) hc
         linarith)
     (fun y => if y ≤ p then y else p + c⁻¹ * (y - p))
@@ -126,21 +126,21 @@ noncomputable def coude (p c : K) (hc : 0 < c) : K ≃o K :=
           then (if y ≤ p then y else p + c⁻¹ * (y - p))
           else p + c * ((if y ≤ p then y else p + c⁻¹ * (y - p)) - p)) = y
       by_cases hy : y ≤ p
-      · rw [if_pos hy, if_pos hy]
+      · rw [ite_eq_left hy, ite_eq_left hy]
       · have h1 : ¬ p + c⁻¹ * (y - p) ≤ p := by
           have h := mul_pos (inv_pos.mpr hc) (sub_pos.mpr (not_le.mp hy))
           linarith
-        rw [if_neg hy, if_neg h1, add_sub_cancel_left, mul_inv_cancel_left₀ hc.ne',
+        rw [ite_eq_right hy, ite_eq_right h1, add_sub_cancel_left, mul_inv_cancel_left₀ hc.ne',
           add_sub_cancel])
 
 theorem coude_avant {p c : K} (hc : 0 < c) {x : K} (hx : x ≤ p) : coude p c hc x = x := by
   show (if x ≤ p then x else p + c * (x - p)) = x
-  rw [if_pos hx]
+  rw [ite_eq_left hx]
 
 theorem coude_apres {p c : K} (hc : 0 < c) {x : K} (hx : p < x) :
     coude p c hc x = p + c * (x - p) := by
   show (if x ≤ p then x else p + c * (x - p)) = p + c * (x - p)
-  rw [if_neg (not_le.mpr hx)]
+  rw [ite_eq_right (not_le.mpr hx)]
 
 /-- Entre l et r, on peut amener un point sur n'importe quel autre, sans rien changer hors de
 l'intervalle. -/
@@ -313,11 +313,12 @@ theorem ligne_aussi_grande (S : Type u) :
       (f := fun s => (Filter.Germ.ofFun (rang s) : Filter.Germ (U : Filter (Finset S)) ℝ)) ?_⟩
   intro s t hst
   have h1 : ∀ᶠ i in (U : Filter (Finset S)), rang s i = rang t i := Filter.Germ.coe_eq.mp hst
-  have h2 : ∀ᶠ i in (U : Filter (Finset S)), {s, t} ≤ i := hU (Filter.eventually_ge_atTop {s, t})
+  have h2 : ∀ᶠ i in (U : Filter (Finset S)), {s, t} ≤ i :=
+    (Filter.eventually_ge_atTop ({s, t} : Finset S)).filter_mono hU
   obtain ⟨i, h3, h4⟩ := (h1.and h2).exists
   have hs : s ∈ i := h4 (by simp)
   have ht : t ∈ i := h4 (by simp)
-  simp only [rang, dif_pos hs, dif_pos ht] at h3
+  simp only [rang, dite_eq_left hs, dite_eq_left ht] at h3
   have h5 := i.equivFin.injective (Fin.ext (Nat.cast_injective h3))
   exact congrArg Subtype.val h5
 
