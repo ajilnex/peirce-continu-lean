@@ -4,6 +4,8 @@ import PeirceLean.Cadres.Qualites
 import PeirceLean.Cadres.Marques
 import PeirceLean.Cadres.LigneGenerale
 import PeirceLean.Cadres.LoiGenerale
+import PeirceLean.Cadres.GeneraliteParfaite
+import PeirceLean.Cadres.OrdreNecessaire
 import PeirceLean.Outils.Rang
 import PeirceLean.Outils.Germes
 import PeirceLean.Multitudes.Cardinaux
