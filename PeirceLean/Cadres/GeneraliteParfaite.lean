@@ -27,7 +27,10 @@ import PeirceLean.Cadres.LoiGenerale
   - aucune loi parfaite ne se fait avec une seule relation à deux places, sinon celle où la relation
     vaut de toutes les paires ou d'aucune ;
   - la loi de la ligne est parfaitement générale et n'est pas parfaite. Celle de l'anneau est
-    parfaite. Celle d'une simple collection l'est aussi : la perfection seule ne donne pas l'anneau.
+    parfaite. Celle d'une simple collection l'est aussi : la perfection seule ne donne pas l'anneau ;
+  - une exception peut tenir à la collection et non à la loi. Parmi 0, 1, 2, …, le premier est
+    d'exception, et il cesse de l'être si l'on prolonge la suite en arrière. Peirce l'a dit vers
+    1896 (NEM 3:43). La loi de la ligne, elle, permet toujours un groupe qui a un premier.
 -/
 
 namespace LoiGenerale
@@ -351,7 +354,7 @@ theorem ligne_rangee {S : Type} [Finite S] {r : Relations (fun _ : Unit => Bool)
     (hS : ligne.admet S r) {n : ℕ} (hn : Nat.card S = n) :
     ∃ e : S ≃ Fin n, ∀ x y, r () (paire x y) ↔ e x < e y := by
   classical
-  haveI : Fintype S := Fintype.ofFinite S
+  have : Fintype S := Fintype.ofFinite S
   let c : S → ℕ := fun x => (Finset.univ.filter fun z => r () (paire z x)).card
   have h1 : ∀ x y, r () (paire x y) → c x < c y := fun x y h =>
     Finset.card_lt_card ((Finset.ssubset_iff_of_subset fun z hz =>
@@ -387,7 +390,7 @@ theorem ligne_rangee {S : Type} [Finite S] {r : Relations (fun _ : Unit => Bool)
 theorem ligne_portee {S T : Type} [Finite S] (e : S ≃ T) {r : Relations (fun _ : Unit => Bool) S}
     {r' : Relations (fun _ : Unit => Bool) T} (hS : ligne.admet S r) (hT : ligne.admet T r') :
     ∃ f : S ≃ T, ∀ x y, r () (paire x y) ↔ r' () (paire (f x) (f y)) := by
-  haveI : Finite T := Finite.of_equiv S e
+  have : Finite T := Finite.of_equiv S e
   obtain ⟨g, h1⟩ := ligne_rangee hS rfl
   obtain ⟨g', h2⟩ := ligne_rangee hT (Nat.card_congr e).symm
   refine ⟨g.trans g'.symm, fun x y => ?_⟩
@@ -540,5 +543,50 @@ theorem collection_parfaite : Parfaite collection := by
   · intro S r _ _ x y
     exact ⟨⟨Equiv.swap x y, (Equiv.swap x y).injective, fun k => k.elim⟩,
       Equiv.swap_apply_left x y⟩
+
+/-! ### La loi et la collection -/
+
+/-- Dans une collection, aucun membre n'est d'exception si l'on peut porter toute la collection sur
+elle-même, sans changer aucune relation, de façon à mettre chacun à la place de chaque autre. -/
+def SansException {S : Type} (r : Relations a S) : Prop :=
+  ∀ x y : S, ∃ f : Passage r r, Function.Surjective f.vers ∧ f.vers x = y
+
+/-- Les nombres entiers dans leur ordre, sans premier ni dernier. -/
+def entiers : Relations (fun _ : Unit => Bool) ℤ := fun _ v => v false < v true
+
+/-- Les nombres 0, 1, 2, … dans leur ordre. -/
+def naturels : Relations (fun _ : Unit => Bool) ℕ := fun _ v => v false < v true
+
+/-- Les entiers obéissent à la loi de la ligne. -/
+theorem entiers_en_ligne : ligne.admet ℤ entiers :=
+  ⟨fun x h => lt_irrefl x h, fun _ _ _ h h' => lt_trans h h', fun x y => lt_trichotomy x y⟩
+
+/-- Parmi 0, 1, 2, …, le premier est d'exception. Peirce, vers 1896 (NEM 3:43) : « the first member
+has not the same relationships as the others ». -/
+theorem premier_exception : ¬ SansException naturels := by
+  intro h
+  obtain ⟨f, hs, hf⟩ := h 0 1
+  obtain ⟨n, hn⟩ := hs 0
+  have h1 : 0 < n := Nat.pos_of_ne_zero fun e => by
+    rw [e, hf] at hn
+    exact Nat.one_ne_zero hn
+  have h2 : f.vers 0 < f.vers n := (f.garde () (paire 0 n)).mp h1
+  rw [hn] at h2
+  exact Nat.not_lt_zero _ h2
+
+/-- L'exception disparaît si l'on prolonge la suite sans fin en arrière. Elle n'était donc pas dans
+la loi, mais dans la collection. La loi de la ligne, elle, laisse toujours possible un groupe qui a
+un premier (`ligne_pas_parfaite`). -/
+theorem entiers_sans_exception : SansException entiers := by
+  intro x y
+  refine ⟨⟨fun n => n + (y - x), fun m n h => ?_, fun _ v => ?_⟩, fun n => ⟨n - (y - x), ?_⟩, ?_⟩
+  · have h' : m + (y - x) = n + (y - x) := h
+    omega
+  · change v false < v true ↔ v false + (y - x) < v true + (y - x)
+    omega
+  · change n - (y - x) + (y - x) = n
+    omega
+  · change x + (y - x) = y
+    omega
 
 end LoiGenerale

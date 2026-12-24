@@ -155,32 +155,31 @@ theorem serie_uniforme (L : Loi a) (hf : ∀ k, Finite (a k)) {E : Type} [Infini
     ∃ D : Relations a ℕ, L.admet ℕ D ∧ ∀ k ∈ Q, LitLigne D k := by
   classical
   let ι : Type := Σ k : {k // k ∈ Q}, Σ d : Fin (Nat.card (a k.1) + 1), (a k.1 → Fin d)
-  haveI : Finite ι := by
-    haveI := hf
+  have : Finite ι := by
+    have := hf
     infer_instance
   obtain ⟨b, hb, hG⟩ := suite_uniforme (E := E) (ι := ι) (fun i => i.2.1)
     (fun i x => rE i.1.1 (x ∘ i.2.2))
   refine ⟨restreintes rE b, L.parties (Passage.partie rE hb) hE, ?_⟩
   intro k hk u w h
-  haveI := hf k
-  haveI : Fintype (a k) := Fintype.ofFinite (a k)
+  have := hf k
+  have : Fintype (a k) := Fintype.ofFinite (a k)
   obtain ⟨I, hI⟩ : ∃ I : Finset ℕ, I = Finset.univ.image u := ⟨_, rfl⟩
   obtain ⟨l, hl⟩ : ∃ l : Fin I.card ↪o ℕ, l = I.orderEmbOfFin rfl := ⟨_, rfl⟩
+  have hmem : ∀ x, x ∈ I ↔ ∃ p, u p = x := by
+    intro x
+    rw [hI]
+    simp
   have h1 : ∀ j : Fin I.card, ∃ p, u p = l j := by
     intro j
-    have h2 : l j ∈ I := by
-      rw [hl]
-      exact I.orderEmbOfFin_mem rfl j
-    rw [hI] at h2
-    obtain ⟨p, _, hp⟩ := Finset.mem_image.mp h2
-    exact ⟨p, hp⟩
+    refine (hmem _).mp ?_
+    rw [hl]
+    exact I.orderEmbOfFin_mem rfl j
   have h2 : ∀ p, ∃ j : Fin I.card, l j = u p := by
     intro p
     have h3 : u p ∈ Set.range (I.orderEmbOfFin rfl) := by
       rw [Finset.range_orderEmbOfFin]
-      refine Finset.mem_coe.mpr ?_
-      rw [hI]
-      exact Finset.mem_image_of_mem u (Finset.mem_univ p)
+      exact Finset.mem_coe.mpr ((hmem _).mpr ⟨p, rfl⟩)
     rw [hl]
     exact h3
   choose c hc using h1
@@ -244,9 +243,9 @@ theorem rangs_successifs {L : Loi a} (hL : ParfaitementGenerale L) {D : Finset K
   have ev : ∀ j : Finset S × Finset K, ∀ᶠ i in (U : Filter (Finset S × Finset K)), j ≤ i :=
     fun j => (Filter.eventually_ge_atTop j).filter_mono (Ultrafilter.of_le _)
   have ev1 : ∀ s : Finset S, ∀ᶠ i in (U : Filter (Finset S × Finset K)), s ⊆ i.1 := fun s =>
-    (ev (s, ∅)).mono fun i hi => Finset.le_iff_subset.mp (Prod.le_def.mp hi).1
+    (ev (s, ∅)).mono fun i hi => (Prod.le_def.mp hi).1
   have ev2 : ∀ s : Finset K, ∀ᶠ i in (U : Filter (Finset S × Finset K)), s ⊆ i.2 := fun s =>
-    (ev (∅, s)).mono fun i hi => Finset.le_iff_subset.mp (Prod.le_def.mp hi).2
+    (ev (∅, s)).mono fun i hi => (Prod.le_def.mp hi).2
   refine ⟨U, J, fun x y hxy => ?_, fun k => ?_, fun k hk v => ?_⟩
   · refine (ev1 {x, y}).mono fun i hi => ?_
     have hx : x ∈ i.1 := hi (Finset.mem_insert_self x {y})
@@ -290,7 +289,7 @@ theorem generale_en_ligne {L : Loi a} (hL : ParfaitementGenerale L) (hf : ∀ k,
       · exact Or.inl h
       · exact Or.inr (Or.inr h)
   · intro k v w hvw
-    haveI := hf k
+    have := hf k
     have lire : ∀ t : a k → S, ∀ᶠ i in (U : Filter (Finset S × Finset K)), ∀ p q,
         (J i (t p) < J i (t q) ↔
           ∀ᶠ j in (U : Filter (Finset S × Finset K)), J j (t p) < J j (t q)) := fun t =>
@@ -388,7 +387,7 @@ grande. -/
 theorem placer {P : Type} [Finite P] (u : P → ℕ) (A : Finset ℕ) (h : Nat.card P ≤ A.card) :
     ∃ v : P → ℕ, (∀ p, v p ∈ A) ∧ ∀ p q, v p < v q ↔ u p < u q := by
   classical
-  haveI : Fintype P := Fintype.ofFinite P
+  have : Fintype P := Fintype.ofFinite P
   let I : Finset ℕ := Finset.univ.image u
   have hI : I.card ≤ A.card := by
     refine le_trans Finset.card_image_le ?_
@@ -411,8 +410,8 @@ theorem tourne_un {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
     (hg : ∀ N c : ℕ, c < N → ∃ g : ℕ → ℕ, g c = 0 ∧
       (∀ i j, i < N → j < N → g i = g j → i = j) ∧
       ∀ v : P → ℕ, (∀ p, v p < N) → (Φ v ↔ Φ fun p => g (v p)))
-    (u w : P → ℕ) (m M : ℕ) (hw : ∀ p, (u p = m ∧ w p = M) ∨ (m < u p ∧ u p < M ∧ w p = u p))
-    (hm : m < M) : Φ u ↔ Φ w := by
+    (u w : P → ℕ) (m M : ℕ) (hw : ∀ p, (u p = m ∧ w p = M) ∨ (m < u p ∧ u p < M ∧ w p = u p)) :
+    Φ u ↔ Φ w := by
   obtain ⟨n, hn⟩ := erdos_szekeres (Nat.card P + 1) (Nat.card P + 1)
   obtain ⟨g, h0, hinj, hgΦ⟩ := hg (n + n + 1) n (by omega)
   have pos : ∀ i, i < n + n + 1 → i ≠ n → 0 < g i := fun i hi hne => by
@@ -454,7 +453,6 @@ theorem tourne_un {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
       have := ht p q
       omega
     have k2 : (Φ fun p => g (v p)) ↔ Φ u := hΦ _ u fun p q => by
-      change g (v p) < g (v q) ↔ u p < u q
       have t := ht p q
       have t' := hAm.lt_iff_lt (Finset.mem_coe.mpr (hv0 p)) (Finset.mem_coe.mpr (hv0 q))
       have p1 := pos (v0 p) (by have := b0 p; omega) (b0 p).ne
@@ -493,7 +491,6 @@ theorem tourne_un {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
           have := ht p q
           omega
         have k2 : (Φ fun p => g (v p)) ↔ Φ w := hΦ _ w fun p q => by
-          change g (v p) < g (v q) ↔ w p < w q
           have t := ht p q
           have t' := hBm.lt_iff_lt (Finset.mem_coe.mpr (hv1 p)) (Finset.mem_coe.mpr (hv1 q))
           have p1 := hBm.lt_iff_lt (Finset.mem_coe.mpr hb1) (Finset.mem_coe.mpr (hv1 p))
@@ -531,7 +528,6 @@ theorem tourne_un {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
           have := ht1 p q
           omega
         have k3 : (Φ fun p => g (v0 p)) ↔ Φ fun p => g (v p) := hΦ _ _ fun p q => by
-          change g (v0 p) < g (v0 q) ↔ g (v p) < g (v q)
           have t0 := ht0 q p
           have t1 := ht1 q p
           have s0 := hAa.lt_iff_gt (Finset.mem_coe.mpr (hv0 p)) (Finset.mem_coe.mpr (hv0 q))
@@ -568,7 +564,6 @@ theorem tourne_un {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
         have := ht1 p q
         omega
       have k3 : (Φ fun p => g (v0 p)) ↔ Φ fun p => g (v p) := hΦ _ _ fun p q => by
-        change g (v0 p) < g (v0 q) ↔ g (v p) < g (v q)
         have t0 := ht0 q p
         have t1 := ht1 q p
         have s0 := hAa.lt_iff_gt (Finset.mem_coe.mpr (hv0 p)) (Finset.mem_coe.mpr (hv0 q))
@@ -607,7 +602,7 @@ theorem tourne_bloc {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
       by_cases h : u p < t
       · exact Or.inl ⟨h, ite_eq_left h⟩
       · exact Or.inr ⟨not_lt.mp h, ite_eq_right h⟩
-    refine (ih (by omega) x hx).trans (tourne_un hΦ hg x w t (M + t) (fun p => ?_) (by omega))
+    refine (ih (by omega) x hx).trans (tourne_un hΦ hg x w t (M + t) fun p => ?_)
     have := hx p
     have := hw p
     have := hM p
@@ -626,7 +621,7 @@ theorem meme_tour {P : Type} [Finite P] {Φ : (P → ℕ) → Prop}
     (h2 : ∀ p q s, EnTournant (u p) (u q) (u s) ↔ EnTournant (w p) (w q) (w s)) : Φ u ↔ Φ w := by
   classical
   by_cases hP : Nonempty P
-  · haveI : Fintype P := Fintype.ofFinite P
+  · have : Fintype P := Fintype.ofFinite P
     obtain ⟨p0, -, hp0⟩ := Finset.exists_min_image Finset.univ w Finset.univ_nonempty
     obtain ⟨p1, -, hp1⟩ := Finset.exists_max_image Finset.univ u Finset.univ_nonempty
     have hmin : ∀ p, w p0 ≤ w p := fun p => hp0 p (Finset.mem_univ p)
@@ -732,7 +727,7 @@ theorem parfaite_en_anneau {L : Loi a} (hL : Parfaite L) (hf : ∀ k, Finite (a 
     · exact Or.inl h
     · exact Or.inr h
   · intro k v w hvw hvw'
-    haveI := hf k
+    have := hf k
     have pareil : ∀ t : a k → S, ∀ᶠ i in (U : Filter (Finset S × Finset K)), ∀ p q,
         (J i (t p) = J i (t q) ↔ t p = t q) := fun t =>
       Filter.eventually_all.mpr fun p => Filter.eventually_all.mpr fun q => by
