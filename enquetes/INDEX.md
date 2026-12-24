@@ -48,6 +48,7 @@ Dans quelles mathématiques pose-t-on la question, et que veut dire « prendre u
 | [E015](E015-quel-cadre.md) | Lean et Mathlib nous enferment-ils dans un cadre particulier ? | ouverte | moyenne | oui |
 | [E016](E016-exactement-semblables.md) | Des points exactement semblables jusqu'à ce qu'on les marque : est-ce possible sans changer de logique ? | close | moyenne | oui |
 | [E017](E017-loi-de-relation-en-general.md) | « Perfect generality of a law of relationship » : que veut dire chaque mot ? | ouverte | moyenne | oui |
+| [E018](E018-regle-generale.md) | La règle générale de 1898 donne-t-elle la ligne ? | ouverte | moyenne | oui |
 
 ## La place et les modèles
 Y a-t-il toujours de la place, et quelles lignes en ont ?
@@ -59,6 +60,6 @@ Y a-t-il toujours de la place, et quelles lignes en ont ?
 
 ## Questions en attente d'une enquête
 La liste complète, avec un ordre de travail, est dans le [programme](../PROGRAMME.md). Les trois premières :
-1. L'arbre qui se ramifie sans fin est-il continu, au sens de 1902 ? C'est l'objection la plus simple à notre hypothèse directrice.
+1. Une surface est-elle une loi de relation entre ses lignes fermées ? Une loi entre ses points ne donne rien, et c'est la menace la plus sérieuse contre notre hypothèse directrice.
 2. Que serait une connexion immédiate sans points donnés ? C'est ce qui manque le plus à notre modèle.
 3. La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).

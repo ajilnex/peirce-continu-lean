@@ -38,6 +38,13 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - **Hypothèse directrice remplacée.** L'ancienne renversait l'ordre des raisons de Peirce, et reprenait à notre compte une objection qu'il refuse.
 - « Multitude and Number » lu en entier (E013). Problème 4 résolu. Problèmes 15, 16 et 17 ajoutés.
 
+## 2026-12-24
+- Objection à l'hypothèse directrice : une loi de liens quelconques entre des points a les trois traits qui la résumaient. Elle est fondée.
+- E018 ouverte. L'argument de 1898 sur la règle générale est démontré, puis étendu à des relations quelconques. Une règle qui dit la même chose de tous les groupes d'autant de marques les range en ligne ; si aucune marque ne fait exception, elles se disposent sur un anneau.
+- Erreurs corrigées (E017). *Perfect* y était lu « aucune place ne se ferme » : en 1898 et en 1908, le mot veut dire « sans exception ». Et dans une première rédaction d'E018, *generality* était lu « tous les groupes d'autant d'individus se valent ». Une lecture séparée, chargée de contester, a montré que Peirce l'explique par l'inépuisable.
+- **Hypothèse directrice précisée**, avec les textes d'où vient chacun de ses mots.
+- Limite trouvée : une telle loi ne donne jamais une surface. Problème 16 résolu, problème 13 récrit sur les lignes fermées d'une surface, et mis en tête.
+
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 
 *Tableau conservé tel quel. Les fichiers ont été déplacés depuis : `Cardinaux.lean` est dans `PeirceLean/Multitudes/`, `ContinuParfait.lean` et `Dilemme1903.lean` sont dans `PeirceLean/Parties/`. L'énoncé 3 est maintenant dans `PeirceLean/Multitudes/SecondeAbnumerable.lean`. L'état actuel est dans la [carte](CARTE.md).*

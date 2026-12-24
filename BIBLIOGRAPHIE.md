@@ -57,6 +57,17 @@ Principaux textes utilisés, dans l'ordre du temps :
 | F. Zalamea (dir.), *Advances in Peircean Mathematics. The Colombian School*, De Gruyter, 2022. | E007, E008 |
 | F. Zalamea, « Advances in Peirce's Mathematics: A Short Survey (1960-2020) », dans C. de Waal (dir.), *The Oxford Handbook of Charles S. Peirce*, 2024, p. 299 et suiv. | E007, E011, E012 |
 
+## Mathématiques
+
+Ce que nous avons lu, et ce que nous connaissons seulement par d'autres.
+
+| Référence | Usage |
+|---|---|
+| M. S. Kurilić, « Copies of Monomorphic Structures », 2023 ([texte libre](https://arxiv.org/abs/2401.00550)) ; D. Mašulović et V. Toljić, « Fraïssé's Conjecture and Big Ramsey Degrees of Structures Admitting Finite Monomorphic Decomposition », 2024 ([texte libre](https://arxiv.org/abs/2407.20307)). | Lus pour l'énoncé du théorème qu'ils attribuent à Fraïssé et à Pouzet : une relation infinie dont tous les groupes finis d'autant de membres sont semblables se lit sur un ordre (E018). |
+| M. Bodirsky et M. Pinsker, « Reducts of Ramsey Structures », 2011 ([texte libre](https://arxiv.org/abs/1105.6073)). | Lu pour le théorème 3, attribué à Cameron : les cinq relations qu'on peut tirer de l'ordre des fractions, dont l'ordre circulaire (E018). |
+| R. Fraïssé, *Theory of Relations*, éd. révisée, North-Holland, 2000 ; M. Pouzet, *Zeitschrift für mathematische Logik* 27, 1981 ; C. Frasnay, « Quelques problèmes combinatoires concernant les ordres totaux et les relations monomorphes », *Annales de l'Institut Fourier* 15/2, 1965, p. 415-524 ; P. J. Cameron, *Mathematische Zeitschrift* 148, 1976. | Non lus. Connus par les articles précédents, ou par un résumé (E018). |
+| H. Miller, *Algebraic Topology I*, MIT, 2016, leçon 30 ([texte libre](https://ocw.mit.edu/courses/18-905-algebraic-topology-i-fall-2016/814487341940af3b7b590d4486d5fbcb_MIT18_905F16_lec30.pdf)). | Lu pour le théorème qui classe les surfaces par la parité des croisements de leurs lignes fermées (problème 13). |
+
 ## À lire pour le programme
 
 Déjà dans la bibliothèque de travail :
@@ -84,3 +95,8 @@ Déjà dans la bibliothèque de travail :
 - D. van Dalen, « How connected is the intuitionistic continuum? », *Journal of Symbolic Logic* 62, 1997 (ce qui se coupe chez Brouwer, E015).
 - R. Penrose, « On the Cohomology of Impossible Figures », *Leonardo* 25, 1992 (problème 1).
 - R. Thom, « Local et global dans l'œuvre d'art », *Le Débat* 24, 1983 (problème 1).
+- R. Fraïssé, *Theory of Relations*, North-Holland, 2000 ; P. J. Cameron, *Oligomorphic Permutation Groups*, Cambridge University Press, 1990 ; E. V. Huntington, *The Continuum and Other Types of Serial Order*, 2e éd., Harvard University Press, 1917 (règle générale et ordre, E018).
+- E. V. Huntington, « Inter-Relations Among the Four Principal Types of Order », *Transactions of the American Mathematical Society* 38, 1935, p. 1-9 (l'ordre circulaire et ses voisins, E018).
+- I. Moerdijk, « Cyclic Sets as a Classifying Topos », 1996 ([présentation](https://ncatlab.org/nlab/show/cyclic+set)) (l'anneau pris en général, E018).
+- T. Dyckerhoff et M. Kapranov, « Crossed Simplicial Groups and Structured Surfaces », 2014 ([texte libre](https://arxiv.org/abs/1403.5799)) (de l'ordre circulaire aux surfaces, problème 13).
+- G. E. Bredon et J. W. Wood, « Non-Orientable Surfaces in Orientable 3-Manifolds », *Inventiones Mathematicae* 7, 1969, p. 83-110 (quelles surfaces à un seul côté tiennent dans l'espace de la perspective, problème 13).

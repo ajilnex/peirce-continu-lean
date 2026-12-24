@@ -100,6 +100,12 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Prise en général.** On considère tous les stades que la loi admet, sans en choisir un. Une qualité vaut alors d'une marque si elle vaut encore d'elle à tous les stades suivants. Les mathématiciens parlent de *modèle générique*.
 
+**Loi inépuisable** (*no possible multitude of singulars is adequate to it*, `Inepuisable`). Quelle que soit une multitude, la loi admet autant de marques. Vers 1905, Peirce appelle cela la généralité de la ligne ([CP 5.530](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=388&passage=in%20that%20respect%20the%20line%20is%20truly%20general%3B%20no%20possible%20multitude%20of%20singulars%20is%20adequate%20to%20it.)).
+
+**Loi régulière** (*general rule*, *regularity*, `Reguliere`). La loi dit la même chose de deux groupes finis d'autant de marques : on peut porter l'un sur l'autre sans changer aucune relation. Peirce le dit des parties, et nous des groupes de marques ([E018](enquetes/E018-regle-generale.md)). Les mathématiciens disent d'une telle relation qu'elle est *monomorphe*.
+
+**Loi parfaite, ou sans exception** (*perfect*, `Parfaite`). La loi est régulière et, dans chaque groupe fini, on peut porter chaque marque à la place de chaque autre. En 1898, Peirce refuse le nom de *perfect continuum* à ce qui peut avoir un premier et un dernier ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=no%20perfect%20continuum%20can%20be%20defined%20by%20a%20dyadic%20relation.)). En 1902, *perfect generality* marque plutôt un degré, celui d'une généralité complète.
+
 
 ## Les axiomes en jeu
 

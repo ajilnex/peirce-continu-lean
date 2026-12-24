@@ -709,7 +709,7 @@ def naturels : Relations (fun _ : Unit => Bool) ℕ := fun _ v => v false < v tr
 theorem entiers_en_ligne : ligne.admet ℤ entiers :=
   ⟨fun x h => lt_irrefl x h, fun _ _ _ h h' => lt_trans h h', fun x y => lt_trichotomy x y⟩
 
-/-- Parmi 0, 1, 2, …, le premier est d'exception. Peirce, vers 1896 (NEM 3:43) : « the first member
+/-- Parmi 0, 1, 2, …, le premier est d'exception. Peirce, vers 1895 (NEM 3:43) : « the first member
 has not the same relationships as the others ». -/
 theorem premier_exception : ¬ SansException naturels := by
   intro h

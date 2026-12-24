@@ -50,6 +50,7 @@ Statut : ouverte — confiance : moyenne
    - En général, une relation à n places demande au plus n − 1 marques, si les points sont semblables en eux-mêmes (`une_place_libre`). On voit ainsi ce que Peirce gagne en passant de deux individus à trois : une marque n'y fait plus deux morceaux.
    - Sa propre raison est autre. Une relation entre deux individus laisse possibles deux points d'exception, les bouts ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=The%20generality%20of%20the%20case%20is%20destroyed%20by%20those%20two%20points%20of%20discontinuity)).
 6. **« Perfect ».** Une loi peut fermer des places. Prenons une série où des membres se suivent immédiatement, comme les nombres entiers. Prise en général, elle ne se coupe pas non plus (`serie_indivisible`). Mais entre deux membres qui se suivent, rien ne pourra jamais être ajouté (`serie_sans_place`). Sur la ligne en général, la seule relation est « avant », et aucune place n'est jamais fermée : entre deux marques, on peut toujours en ajouter autant qu'on veut, dans l'ordre qu'on veut (`place`). Et la place ne diminue pas (`place_inchangee`), comme le dit [PMSW 214](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=259&passage=whatever%20multitude%20of%20points%20be%20placed%20upon%20a%20line%2C%20they%20leave%20room%20for%20the%20same%20multitude%20that%20there%20was%20room%20for%20on%20the%20line%20before%20placing%20any%20points%20upon%20it.).
+   - *Correction du 24 décembre 2026.* Ce résultat est vrai, mais il ne traduit pas *perfect*. En 1898 et en 1908, un continu est *perfect* quand rien n'y fait exception. En 1902, le mot marque un degré ([E018](E018-regle-generale.md), étape 8).
 7. **La ligne en général, plus près des textes.** On la prend en deux versions.
    - *On ne peut qu'ajouter des marques.* Rien ne désigne un point avant qu'on l'ait marqué (`pas_de_choix`), et il n'y a de points désignés que les marques (`designes_sont_marques`). Chaque marque coupe la ligne (`marquer_coupe`), et on ne coupe que là (`coupe_aux_marques`). La partie comprise entre deux marques voisines suit la loi de la ligne entière (`partie_comme_le_tout`). C'est la première branche de 1903 : pas de points.
    - *Des marques peuvent aussi se confondre.* Deux marques différentes ici ne le sont pas pour toujours (`identite_non_tranchee`), et la ligne ne se coupe pas, même marquée (`fondre_indivisible`). Un point peut éclater en autant de points qu'on veut (`eclatement`), comme en 1898 ([RLT 160](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=174&passage=The%20end%20of%20a%20line%20might%20burst%20into%20any%20discrete%20multitude%20of%20points%20whatever%2C%20and%20they%20would%20all%20have%20been%20one%20point%20before%20the%20explosion.)). C'est la seconde branche : des points sans tiers exclu.
@@ -66,6 +67,8 @@ Statut : ouverte — confiance : moyenne
 
 ## Conclusion
 On peut prendre la phrase de 1902 à la lettre. Chacun de ses mots a un sens qu'on peut mettre à l'épreuve, et chacun peut manquer seul. Sans *generality*, on coupe avant d'avoir rien marqué. Sans *relationship*, une marque ne sépare rien : il reste le général de la logique ordinaire. Sans *perfect*, des places se ferment. Dans cette traduction, la phrase dit donc trois choses, et aucune n'est de trop.
+
+**Mais ces trois traits ne suffisent pas.** Une loi de liens quelconques entre des points les a tous, et Peirce ne l'appellerait pas continue. Il y manque une règle qui dise la même chose de tous les groupes d'autant de marques. [E018](E018-regle-generale.md) la formule, et corrige le sens donné ici à *perfect*.
 
 La portée exacte : c'est vrai des lois que toute partie d'un groupe admis respecte encore. Les lois qui exigent l'existence de quelque chose, comme « entre deux marques il y en a une troisième », n'en sont pas.
 
@@ -103,10 +106,11 @@ La portée exacte : c'est vrai des lois que toute partie d'un groupe admis respe
 - `PeirceLean/Cadres/LigneGenerale.lean` : `aucune_ligne_coupee`
 
 ## Ce qui ferait réviser
-- Cette lecture n'a pas encore été attaquée. Une lecture séparée, chargée de la contester, est la prochaine étape.
+- Une lecture séparée l'a contestée le 24 décembre 2026. Elle a touché *generality* et *perfect*. Les corrections sont dans [E018](E018-regle-generale.md).
 - Un texte où *law of relationship* voudrait dire autre chose qu'une condition sur des relations entre individus déterminables, par exemple une loi de la nature.
-- Une loi, au sens de l'étape 1, qui aurait les trois traits et que Peirce refuserait d'appeler continue. L'arbre qui se ramifie sans fin est à essayer.
+- Une loi, au sens de l'étape 1, qui aurait les trois traits et que Peirce refuserait d'appeler continue. On en a trouvé une, la loi de liens quelconques ([E018](E018-regle-generale.md)).
 - L'article de Moore sur le « prepunctual continuum ».
 
 ## Historique
 - 2026-12-23 : ouverture. La phrase de 1902 remplace l'ancienne hypothèse directrice du [programme](../PROGRAMME.md), que les textes de 1895 à 1900 contredisent.
+- 2026-12-24 : les trois traits ne suffisent pas, et *perfect* était mal traduit. La conclusion est corrigée, et la question reprise dans [E018](E018-regle-generale.md).
