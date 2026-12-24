@@ -47,6 +47,7 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Nouvelle enquête sur les surfaces (E019). Vers 1895, Peirce les distingue par la parité des rencontres entre leurs lignes fermées. Son critère est juste. Sa liste des surfaces est complète dans l'espace de la perspective, et incomplète ailleurs.
 - Fin de la lecture chargée de contester E018. Trois points sont corrigés, dont celui-ci : l'anneau ne suit pas de la règle de 1908, qui ne porte que sur les petites parties. Personne, dans la bibliothèque, n'étudie l'argument de 1898.
 - Nouveau problème, le n° 18 : la forme du continu des qualités possibles, d'après le manuscrit 942.
+- Lecture d'un manuscrit plus ancien, le n° 94. Peirce y définit une surface *perissad* par l'absence de limite, et Lean confirme que cela revient à la définition de 1895 (E019). Il y définit aussi le continu comme une qualité complexe, et la figure régulière comme celle dont la loi se lit dans la plus petite partie (problèmes 1, 15 et 18).
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 

@@ -10,7 +10,8 @@ import PeirceLean.Cadres.LoiReguliere
   Il donne aussi un critère. Sur la surface d'un anneau, trois lignes se coupent deux à deux un
   nombre impair de fois, et aucune quatrième ne coupe ainsi les trois autres. « Hence, the surface
   is artiad; for in the case of a perissid surface there is no such limit to the number of such
-  lines » (NEM 2:178).
+  lines » (NEM 2:178). Un manuscrit plus ancien en faisait la définition même de *perissad*
+  (NEM 2:283).
 
   On ne garde ici que cette relation. Une ligne fermée ne compte que par la parité du nombre de ses
   rencontres avec les autres. Deux lignes qu'aucune autre ne distingue comptent pour une. On ajoute
@@ -897,6 +898,208 @@ theorem tout_tableau (L : Type) [Fintype L] [DecidableEq L] (p : L → L → ZMo
       Finset.sum_congr rfl fun i _ => mul_comm _ _
     rw [h1, h2, zero_add]
     exact CharTwo.add_self_eq_zero _
+
+/-! ### Les définitions du manuscrit 94 -/
+
+/-- Définition 97 de Peirce (NEM 2:283) : sur une surface perissad, on peut tracer autant de lignes
+qu'on veut, qui se coupent deux à deux un nombre impair de fois. Tant que la cyclose est finie,
+cette définition et celle de 1895 reviennent au même. -/
+theorem definition_97 [Module.Finite (ZMod 2) V] (R : Rencontres V) :
+    ¬ Artiade R ↔ ∀ n, ∃ l, Impaires R l ∧ l.length = n := by
+  refine ⟨fun h n => sans_limite h n, fun h hA => ?_⟩
+  obtain ⟨l, hl, h1⟩ := h (cyclose V + 2)
+  have h2 := limite_artiade hA hl
+  omega
+
+/-- Définition 98 de Peirce (NEM 2:283), prise à la lettre : deux lignes fermées s'y coupent
+toujours un nombre pair de fois. Seule la sphère la vérifie, puisque aucune ligne n'y compte. La
+surface d'un anneau, que Peirce range pourtant parmi les artiads, ne la vérifie pas. -/
+theorem definition_98 (R : Rencontres V) : (∀ x y, R.croise x y = 0) ↔ ∀ x : V, x = 0 := by
+  constructor
+  · exact fun h x => R.visible x (h x)
+  · intro h x y
+    rw [h x, map_zero, LinearMap.zero_apply]
+
+/-- Définition 101 de Peirce (NEM 2:284) : on nomme une surface par ses ponts, et par ce qui en
+reste une fois les ponts brûlés. La bouteille de Klein a un pont, dont voici le tour m. Toute ligne
+qui ne le coupe pas ne compte pour rien, ou est m : le pont brûlé, il ne reste qu'une sphère. Elle
+aurait donc le même nom que la surface d'un anneau, alors que la définition 97 en fait une perissad.
+-/
+theorem pont_de_klein : ∃ m : Fin 2 → ZMod 2, m ≠ 0 ∧ (rubans 2).croise m m = 0 ∧
+    ∀ x, (rubans 2).croise m x = 0 → x = 0 ∨ x = m := by
+  have key : ∀ x y : Fin 2 → ZMod 2, (rubans 2).croise x y = x 0 * y 0 + x 1 * y 1 := by
+    intro x y
+    simp [rubans, Fin.sum_univ_two]
+  refine ⟨![1, 1], fun h => ?_, ?_, fun x hx => ?_⟩
+  · exact absurd (congrFun h 0) (by decide)
+  · rw [key]
+    decide
+  · rw [key] at hx
+    have h1 : ∀ a b : ZMod 2, 1 * a + 1 * b = 0 → b = a := by decide
+    have h2 : x 1 = x 0 := h1 _ _ hx
+    rcases pair_ou_impair (x 0) with h0 | h0
+    · exact Or.inl (funext (Fin.forall_fin_two.mpr ⟨h0, h2.trans h0⟩))
+    · exact Or.inr (funext (Fin.forall_fin_two.mpr ⟨h0, h2.trans h0⟩))
+
+/-- Toute ligne se corrige, par un nombre fini de lignes, en une ligne qui ne coupe aucune des anses
+données. -/
+theorem ecarter {R : Rencontres V} (hA : Artiade R) : ∀ h : List (V × V),
+    (∀ a ∈ h, R.croise a.1 a.2 = 1) →
+    (h.Pairwise fun a a' => R.croise a.1 a'.1 = 0 ∧ R.croise a.1 a'.2 = 0 ∧
+      R.croise a.2 a'.1 = 0 ∧ R.croise a.2 a'.2 = 0) →
+    ∃ W : Submodule (ZMod 2) V, W.FG ∧
+      (∀ u, (∀ a ∈ h, R.croise u a.1 = 0 ∧ R.croise u a.2 = 0) → ∀ w ∈ W, R.croise u w = 0) ∧
+      ∀ x, ∃ w ∈ W, ∀ a ∈ h, R.croise (x + w) a.1 = 0 ∧ R.croise (x + w) a.2 = 0 := by
+  have hA' : ∀ x, R.croise x x = 0 := hA
+  intro h
+  induction h with
+  | nil =>
+    intro _ _
+    refine ⟨⊥, Submodule.fg_bot, fun u _ w hw => ?_, fun x => ⟨0, Submodule.zero_mem _, ?_⟩⟩
+    · rw [(Submodule.mem_bot _).mp hw, map_zero]
+    · intro a ha
+      simp at ha
+  | cons a h ih =>
+    intro h1 h2
+    obtain ⟨e, f⟩ := a
+    obtain ⟨h3, h4⟩ := List.pairwise_cons.mp h2
+    obtain ⟨W, hW, hu, hx⟩ := ih (fun a ha => h1 a (List.mem_cons_of_mem _ ha)) h4
+    have hef : R.croise e f = 1 := h1 (e, f) (by simp)
+    have hfe : R.croise f e = 1 := (R.reciproque f e).trans hef
+    have aux : ∀ u, (∀ a ∈ h, R.croise u a.1 = 0 ∧ R.croise u a.2 = 0) → ∀ a ∈ (e, f) :: h,
+        R.croise (u + (R.croise u f • e + R.croise u e • f)) a.1 = 0 ∧
+        R.croise (u + (R.croise u f • e + R.croise u e • f)) a.2 = 0 := by
+      intro u h5 a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · constructor
+        · show R.croise (u + (R.croise u f • e + R.croise u e • f)) e = 0
+          simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, hA', hfe,
+            smul_eq_mul, mul_zero, mul_one, zero_add]
+          exact CharTwo.add_self_eq_zero _
+        · show R.croise (u + (R.croise u f • e + R.croise u e • f)) f = 0
+          simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, hA', hef,
+            smul_eq_mul, mul_zero, mul_one, add_zero]
+          exact CharTwo.add_self_eq_zero _
+      · obtain ⟨h6, h7⟩ := h5 a ha
+        obtain ⟨h8, h9, h10, h11⟩ : R.croise e a.1 = 0 ∧ R.croise e a.2 = 0 ∧
+          R.croise f a.1 = 0 ∧ R.croise f a.2 = 0 := h3 a ha
+        constructor <;>
+          simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, h6, h7, h8, h9,
+            h10, h11, smul_zero, add_zero]
+    refine ⟨W ⊔ Submodule.span (ZMod 2) {e, f},
+      hW.sup (Submodule.fg_span (Set.toFinite _)), ?_, ?_⟩
+    · intro u h5 w hw
+      obtain ⟨w1, hw1, w2, hw2, rfl⟩ := Submodule.mem_sup.mp hw
+      obtain ⟨s, t, rfl⟩ := Submodule.mem_span_pair.mp hw2
+      obtain ⟨h6, h7⟩ : R.croise u e = 0 ∧ R.croise u f = 0 := h5 (e, f) (by simp)
+      have h8 := hu u (fun a ha => h5 a (List.mem_cons_of_mem _ ha)) w1 hw1
+      simp only [map_add, map_smul, h6, h7, h8, smul_zero, add_zero]
+    · intro x
+      obtain ⟨w, hw, h5⟩ := hx x
+      refine ⟨w + (R.croise (x + w) f • e + R.croise (x + w) e • f),
+        Submodule.add_mem_sup hw (Submodule.mem_span_pair.mpr ⟨_, _, rfl⟩), fun a ha => ?_⟩
+      rw [← add_assoc]
+      exact aux (x + w) h5 a ha
+
+/-- Si la cyclose est infinie, on trouve autant d'anses séparées qu'on veut. -/
+theorem anses_sans_fin {R : Rencontres V} (hA : Artiade R) (hV : ¬ Module.Finite (ZMod 2) V)
+    (n : ℕ) : ∃ h : List (V × V), h.length = n ∧ (∀ a ∈ h, R.croise a.1 a.2 = 1) ∧
+      h.Pairwise fun a a' => R.croise a.1 a'.1 = 0 ∧ R.croise a.1 a'.2 = 0 ∧
+        R.croise a.2 a'.1 = 0 ∧ R.croise a.2 a'.2 = 0 := by
+  induction n with
+  | zero =>
+    refine ⟨[], rfl, fun a ha => ?_, List.Pairwise.nil⟩
+    simp at ha
+  | succ n ih =>
+    obtain ⟨h, hn, h1, h2⟩ := ih
+    obtain ⟨W, hW, hu, hx⟩ := ecarter hA h h1 h2
+    obtain ⟨x, hxW⟩ : ∃ x, x ∉ W := by
+      by_contra h3
+      have h4 : W = ⊤ := Submodule.eq_top_iff'.mpr fun x => by_contra fun h5 => h3 ⟨x, h5⟩
+      have h6 : (⊤ : Submodule (ZMod 2) V).FG := by
+        rw [← h4]
+        exact hW
+      exact hV (Module.finite_def.mpr h6)
+    obtain ⟨w, hw, hxw⟩ := hx x
+    have hne : x + w ≠ 0 := by
+      intro h3
+      refine hxW ?_
+      rw [eq_neg_of_add_eq_zero_left h3]
+      exact W.neg_mem hw
+    obtain ⟨y, hy⟩ := rencontree R hne
+    obtain ⟨w', hw', hyw⟩ := hx y
+    have h6 : R.croise (x + w) (y + w') = 1 := by
+      rw [map_add, hy, hu (x + w) hxw w' hw', add_zero]
+    refine ⟨(x + w, y + w') :: h, by rw [List.length_cons, hn], ?_, ?_⟩
+    · intro a ha
+      rcases List.mem_cons.mp ha with rfl | ha
+      · exact h6
+      · exact h1 a ha
+    · exact List.pairwise_cons.mpr ⟨fun a ha =>
+        ⟨(hxw a ha).1, (hxw a ha).2, (hyw a ha).1, (hyw a ha).2⟩, h2⟩
+
+/-- L'éponge de Peirce (NEM 2:285, définition 102), traduite par une cyclose infinie. La limite
+était la cyclose plus une : il n'y en a plus. Au sens de la définition 97, la distinction entre
+artiad et perissad disparaît donc, comme Peirce le dit. -/
+theorem eponge {R : Rencontres V} (hA : Artiade R) (hV : ¬ Module.Finite (ZMod 2) V) (n : ℕ) :
+    ∃ l, Impaires R l ∧ l.length = n := by
+  obtain ⟨h, hn, h1, h2⟩ := anses_sans_fin hA hV n
+  obtain ⟨z, l, hl, hl', -⟩ := limite_par_les_anses hA h h1 h2
+  refine ⟨(z :: l).take n, List.Pairwise.sublist (List.take_sublist n (z :: l)) hl, ?_⟩
+  rw [List.length_take, List.length_cons]
+  omega
+
+/-- Une suite sans fin de lignes, dont chacune ne coupe qu'elle-même. -/
+def produit : (ℕ →₀ ZMod 2) →ₗ[ZMod 2] (ℕ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2 :=
+  Finsupp.linearCombination (ZMod 2) fun i => Finsupp.lapply i
+
+theorem produit_symetrique (x y : ℕ →₀ ZMod 2) : produit x y = produit y x := by
+  have h : produit = produit.flip := by
+    ext i j
+    simp [produit, Finsupp.single_apply, eq_comm]
+  exact LinearMap.congr_fun (LinearMap.congr_fun h x) y
+
+theorem produit_un (x : ℕ →₀ ZMod 2) (i : ℕ) : produit x (Finsupp.single i 1) = x i := by
+  rw [produit_symetrique]
+  simp [produit]
+
+/-- La surface qui a une anse pour chaque nombre entier. -/
+def sansFin : Rencontres ((ℕ →₀ ZMod 2) × (ℕ →₀ ZMod 2)) where
+  croise := LinearMap.mk₂ (ZMod 2) (fun x y => produit x.1 y.2 + produit x.2 y.1)
+    (fun x x' y => by
+      simp only [Prod.fst_add, Prod.snd_add, map_add, LinearMap.add_apply]
+      ring)
+    (fun s x y => by
+      simp only [Prod.smul_fst, Prod.smul_snd, map_smul, LinearMap.smul_apply, smul_add])
+    (fun x y y' => by
+      simp only [Prod.fst_add, Prod.snd_add, map_add]
+      ring)
+    (fun s x y => by simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_add])
+  reciproque := fun x y => by
+    simp only [LinearMap.mk₂_apply]
+    rw [produit_symetrique x.1 y.2, produit_symetrique x.2 y.1]
+    exact add_comm _ _
+  visible := fun x hx => by
+    refine Prod.ext (Finsupp.ext fun i => ?_) (Finsupp.ext fun i => ?_)
+    · have h := hx (0, Finsupp.single i 1)
+      simpa [produit_un] using h
+    · have h := hx (Finsupp.single i 1, 0)
+      simpa [produit_un] using h
+
+/-- Il existe bien une surface artiad de cyclose infinie. -/
+theorem eponge_existe : Artiade sansFin ∧
+    ¬ Module.Finite (ZMod 2) ((ℕ →₀ ZMod 2) × (ℕ →₀ ZMod 2)) := by
+  constructor
+  · intro x
+    show produit x.1 x.2 + produit x.2 x.1 = 0
+    rw [produit_symetrique x.2 x.1]
+    exact CharTwo.add_self_eq_zero _
+  · intro h
+    have h1 : Module.Finite (ZMod 2) (ℕ →₀ ZMod 2) :=
+      Module.Finite.of_surjective (LinearMap.fst (ZMod 2) (ℕ →₀ ZMod 2) (ℕ →₀ ZMod 2))
+        Prod.fst_surjective
+    have h2 : Finite ℕ := Module.Finite.finite_basis (Finsupp.basisSingleOne (R := ZMod 2))
+    exact not_finite ℕ
 
 end
 
