@@ -5,6 +5,7 @@ import PeirceLean.Cadres.Marques
 import PeirceLean.Cadres.LigneGenerale
 import PeirceLean.Cadres.LoiGenerale
 import PeirceLean.Cadres.LoiReguliere
+import PeirceLean.Cadres.LignesFermees
 import PeirceLean.Cadres.OrdreNecessaire
 import PeirceLean.Cadres.PointsDuPlan
 import PeirceLean.Outils.Rang
