@@ -22,7 +22,7 @@ RAYONS = re.compile(r"\[([^\]]*)\]\(https://rayons\.kenoseme\.fr/lire/([\w-]+)\?
                     r"(&passage=[^)]+)?\)( \(page entière\))?")
 INTERNE = re.compile(r"\]\((?!https?:|#|mailto:)([^)#\s]+)(?:#[^)]*)?\)")
 # Les volumes où l'écart entre page imprimée et page du fichier change en cours de route.
-ECARTS_MULTIPLES = {"Peirce1976NewIII": {42, 44}}
+ECARTS_MULTIPLES = {"Peirce1976NewIII": {42, 44}, "Stjernfelt2007Diagrammatology": {8, 20}}
 
 erreurs = []
 
