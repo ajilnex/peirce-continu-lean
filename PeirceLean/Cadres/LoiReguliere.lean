@@ -1,7 +1,7 @@
 import PeirceLean.Cadres.LoiGenerale
 
 /-!
-  Ce que la généralité exige d'une loi de relation. Enquête E018.
+  Ce qu'une règle générale exige d'une relation entre individus possibles. Enquête E018.
 
   Peirce, 1898 (RLT 248-250), cherche la loi d'un système d'individus seulement possibles. Il part
   d'une relation r à deux places. Si A est r de B et B de C, faut-il que A soit r de C, ou C de A ?
@@ -12,35 +12,44 @@ import PeirceLean.Cadres.LoiGenerale
   ne se définit donc par une relation à deux places. Avec une relation à trois places, on obtient
   une ligne qui revient sur elle-même, sans exception.
 
-  On dit ici qu'une loi est parfaitement générale si elle ne fait aucune différence entre deux
-  groupes d'autant de marques : on peut porter l'un sur l'autre sans changer aucune relation. On
-  dit qu'elle est parfaite si, de plus, aucune marque n'est d'exception dans son groupe : on peut
-  porter chacune à la place de chaque autre.
+  Trois mots servent ici, chacun pris dans un texte.
+  - *Inépuisable* : quelle que soit une multitude, la loi admet autant de marques. « No possible
+    multitude of singulars is adequate to it » (CP 5.530). C'est ce que Peirce appelle la généralité
+    de la ligne.
+  - *Régulière* : la loi dit la même chose de deux groupes d'autant de marques. On peut porter l'un
+    sur l'autre sans changer aucune relation. Peirce appelle régularité le fait que la même chose
+    soit vraie de chaque portion (CP 7.535). Il parle de portions, et nous de groupes de marques.
+  - *Parfaite* : de plus, aucune marque n'est d'exception dans son groupe. On peut porter chacune à
+    la place de chaque autre (RLT 250).
 
   Ce que ce fichier démontre :
+  - une loi régulière ne se coupe pas tant que rien n'est marqué ;
   - une relation quelconque « x est lié à y » a les trois traits retenus par l'enquête E017 : on ne
     la coupe pas tant que rien n'est marqué, une marque y sépare des points, et aucune place ne s'y
-    ferme jamais. Elle n'est pourtant pas parfaitement générale : une paire liée diffère d'une paire
-    non liée. L'arbre, où deux branches ne se comparent pas, ne l'est pas non plus ;
-  - l'argument de Peirce est juste : une loi parfaitement générale, faite d'une relation à deux
-    places qui ne vaut que dans un sens, range en ligne tout groupe d'au moins quatre marques ;
+    ferme jamais. Elle n'est pourtant pas régulière : une paire liée diffère d'une paire non liée.
+    L'arbre, où deux branches ne se comparent pas, ne l'est pas non plus, ni la série où des membres
+    se suivent immédiatement ;
+  - l'argument de Peirce est juste. Sa première règle est sans défaut pour trois individus, et un
+    quatrième l'interdit. Une loi régulière, faite d'une relation à deux places qui ne vaut que dans
+    un sens, range en ligne tout groupe d'au moins quatre marques ;
   - aucune loi parfaite ne se fait avec une seule relation à deux places, sinon celle où la relation
     vaut de toutes les paires ou d'aucune ;
-  - la loi de la ligne est parfaitement générale et n'est pas parfaite. Celle de l'anneau est
-    parfaite. Celle d'une simple collection l'est aussi : la perfection seule ne donne pas l'anneau ;
+  - la loi de la ligne est inépuisable et régulière, et n'est pas parfaite. Celle de l'anneau est
+    inépuisable et parfaite. Celle d'une simple collection l'est aussi, mais elle ne dit rien ;
   - une exception peut tenir à la collection et non à la loi. Parmi 0, 1, 2, …, le premier est
     d'exception, et il cesse de l'être si l'on prolonge la suite en arrière. Peirce l'a dit vers
-    1896 (NEM 3:43). La loi de la ligne, elle, permet toujours un groupe qui a un premier.
+    1895 (NEM 3:43). La loi de la ligne, elle, permet toujours un groupe qui a un premier.
 -/
 
 namespace LoiGenerale
 
 variable {K : Type} {a : K → Type}
 
-/-! ### Deux degrés de généralité -/
+/-! ### Une loi inépuisable, régulière, parfaite -/
 
 /-- Les relations d'un stade, vues d'une partie de ses marques. -/
-def restreintes {P S : Type} (r : Relations a S) (f : P → S) : Relations a P := fun k v => r k (f ∘ v)
+def restreintes {P S : Type} (r : Relations a S) (f : P → S) : Relations a P :=
+  fun k v => r k (f ∘ v)
 
 /-- Cette partie passe dans le stade entier. -/
 def Passage.partie {P S : Type} (r : Relations a S) {f : P → S} (hf : Function.Injective f) :
@@ -49,17 +58,31 @@ def Passage.partie {P S : Type} (r : Relations a S) {f : P → S} (hf : Function
   distinct := hf
   garde := fun _ _ => Iff.rfl
 
-/-- La loi est parfaitement générale : elle ne fait aucune différence entre deux groupes d'autant de
-marques. On peut porter l'un sur l'autre sans changer aucune relation. -/
-def ParfaitementGenerale (L : Loi a) : Prop :=
+/-- La loi est inépuisable : quelle que soit la multitude S, elle admet autant de marques. -/
+def Inepuisable (L : Loi a) : Prop := ∀ S : Type, ∃ r : Relations a S, L.admet S r
+
+/-- La loi est régulière : elle dit la même chose de deux groupes d'autant de marques. On peut
+porter l'un sur l'autre sans changer aucune relation. -/
+def Reguliere (L : Loi a) : Prop :=
   ∀ (S T : Type) (r : Relations a S) (r' : Relations a T), L.admet S r → L.admet T r' →
     Finite S → Nonempty (S ≃ T) → Nonempty (Passage r r')
 
 /-- La loi est parfaite : de plus, aucune marque n'est d'exception dans son groupe. On peut porter
 chacune à la place de chaque autre sans changer aucune relation. -/
 def Parfaite (L : Loi a) : Prop :=
-  ParfaitementGenerale L ∧ ∀ (S : Type) (r : Relations a S), L.admet S r → Finite S →
+  Reguliere L ∧ ∀ (S : Type) (r : Relations a S), L.admet S r → Finite S →
     ∀ x y : S, ∃ f : Passage r r, f.vers x = y
+
+/-- Une loi régulière ne se coupe pas tant que rien n'est marqué. Deux points, pris chacun à part,
+sont deux groupes d'une seule marque, et la loi en dit la même chose. -/
+theorem reguliere_indivisible {L : Loi a} (hL : Reguliere L) {M : Type} [IsEmpty M]
+    (rM : Relations a M) : Indivisible L rM := by
+  refine (indivisible_ssi_semblables L rM).mpr fun S T r r' hS hT _ _ x y k => ?_
+  have seul : ∀ (U : Type) (z : U), Function.Injective fun _ : Unit => z := fun _ _ _ _ _ => rfl
+  obtain ⟨f⟩ := hL Unit Unit (restreintes r fun _ => x) (restreintes r' fun _ => y)
+    (L.parties (Passage.partie r (seul S x)) hS) (L.parties (Passage.partie r' (seul T y)) hT)
+    inferInstance ⟨Equiv.refl _⟩
+  exact f.garde k fun _ => ()
 
 theorem paire_de {S : Type} (v : Bool → S) : v = paire (v false) (v true) := by
   funext b
@@ -165,9 +188,9 @@ theorem graphe_ouvert {S : Type} {r : Relations (fun _ : Unit => Bool) S} (hS : 
       | none => exact h
       | some y => exact hS.2 x y h
 
-/-- Et pourtant elle n'est pas parfaitement générale : une paire liée diffère d'une paire non
+/-- Et pourtant elle n'est pas régulière : une paire liée diffère d'une paire non
 liée. -/
-theorem graphe_pas_general : ¬ ParfaitementGenerale graphe := by
+theorem graphe_irregulier : ¬ Reguliere graphe := by
   intro h
   let r : Relations (fun _ : Unit => Bool) Bool := fun _ v => v false ≠ v true
   let r' : Relations (fun _ : Unit => Bool) Bool := fun _ _ => False
@@ -196,8 +219,8 @@ def arbre : Loi (fun _ : Unit => Bool) where
     · exact Or.inr (Or.inr ((e y x).mpr h3))
 
 /-- Deux points d'un même chemin, deux points de deux branches : la loi de l'arbre fait une
-différence entre des paires. Elle n'est pas parfaitement générale. -/
-theorem arbre_pas_general : ¬ ParfaitementGenerale arbre := by
+différence entre des paires. Elle n'est pas régulière. -/
+theorem arbre_irregulier : ¬ Reguliere arbre := by
   intro h
   let r : Relations (fun _ : Unit => Bool) Bool := fun _ v => v false = false ∧ v true = true
   let r' : Relations (fun _ : Unit => Bool) Bool := fun _ _ => False
@@ -211,9 +234,43 @@ theorem arbre_pas_general : ¬ ParfaitementGenerale arbre := by
 
 /-! ### L'argument de Peirce : la règle générale d'une relation à deux places -/
 
-/-- Si la loi est parfaitement générale, deux groupes de même taille se correspondent marque à
+/-- La première règle essayée par Peirce, pour une relation à deux places qui ne vaut que dans un
+sens : si A est r de B et B de C, alors C est r de A. -/
+def PremiereRegle {S : Type} (r : S → S → Prop) : Prop :=
+  (∀ x y, r x y → ¬ r y x) ∧ (∀ x y, x ≠ y → r x y ∨ r y x) ∧ ∀ x y z, r x y → r y z → r z x
+
+/-- Trois individus peuvent la suivre : chacun est r du suivant, et le dernier l'est du premier. -/
+theorem premiere_regle_a_trois : PremiereRegle fun x y : Fin 3 => y = x + 1 := by
+  unfold PremiereRegle
+  decide
+
+/-- Un quatrième l'interdit. C'est la table de Peirce, RLT 249. -/
+theorem premiere_regle_pas_quatre {S : Type} {r : S → S → Prop} (h : PremiereRegle r)
+    {A B C D : S} (hAB : A ≠ B) (hAC : A ≠ C) (hAD : A ≠ D) (hBC : B ≠ C) (hBD : B ≠ D)
+    (hCD : C ≠ D) : False := by
+  obtain ⟨sens, deux, tour⟩ := h
+  -- dès que x est r de y, y est r de tout troisième individu
+  have suite : ∀ x y z, r x y → x ≠ z → y ≠ z → r y z := by
+    intro x y z hxy hxz hyz
+    rcases deux y z hyz with h1 | h1
+    · exact h1
+    · rcases deux x z hxz with h2 | h2
+      · exact absurd (tour x z y h2 h1) (sens x y hxy)
+      · exact tour z x y h2 hxy
+  have fin : ∀ x y, r x y → x ≠ C → y ≠ C → x ≠ D → y ≠ D → False := by
+    intro x y hxy h1 h2 h3 h4
+    have hC := suite x y C hxy h1 h2
+    have hD := suite x y D hxy h3 h4
+    rcases deux C D hCD with h | h
+    · exact sens y D hD (tour y C D hC h)
+    · exact sens y C hC (tour y D C hD h)
+  rcases deux A B hAB with h | h
+  · exact fin A B h hAC hBC hAD hBD
+  · exact fin B A h hBC hAC hBD hAD
+
+/-- Si la loi est régulière, deux groupes de même taille se correspondent marque à
 marque. -/
-theorem correspondance {L : Loi (fun _ : Unit => Bool)} (hL : ParfaitementGenerale L)
+theorem correspondance {L : Loi (fun _ : Unit => Bool)} (hL : Reguliere L)
     {P S T : Type} [Finite P] {r : Relations (fun _ : Unit => Bool) S}
     {r' : Relations (fun _ : Unit => Bool) T} (hS : L.admet S r) (hT : L.admet T r')
     {g : P → S} {g' : P → T} (hg : Function.Injective g) (hg' : Function.Injective g') :
@@ -229,10 +286,10 @@ theorem correspondance {L : Loi (fun _ : Unit => Bool)} (hL : ParfaitementGenera
     rw [paire_vers, paire_vers]
   rwa [e1, e2] at h
 
-/-- Peirce, RLT 248-249. Soit une loi parfaitement générale, faite d'une seule relation à deux
+/-- Peirce, RLT 248-249. Soit une loi régulière, faite d'une seule relation à deux
 places, où aucune marque n'est en relation avec elle-même. S'il y a une paire où la relation ne vaut
 que dans un sens, et au moins quatre marques, la relation les range toutes en ligne. -/
-theorem ordre_de_peirce {L : Loi (fun _ : Unit => Bool)} (hL : ParfaitementGenerale L) {S : Type}
+theorem ordre_de_peirce {L : Loi (fun _ : Unit => Bool)} (hL : Reguliere L) {S : Type}
     {r : Relations (fun _ : Unit => Bool) S} (hS : L.admet S r) (h0 : ∀ x, ¬ r () (paire x x))
     (h1 : ∃ x y, r () (paire x y) ∧ ¬ r () (paire y x))
     (h4 : ∃ q : Fin 4 → S, Function.Injective q) : ligne.admet S r := by
@@ -347,7 +404,7 @@ theorem pas_de_continu_parfait_dyadique {L : Loi (fun _ : Unit => Bool)} (hL : P
     exact Iff.trans k (retour x' y' h').symm
   · exact absurd (hf.trans ht.symm) hd
 
-/-! ### La ligne est parfaitement générale, mais elle a des extrémités -/
+/-! ### La ligne est régulière, mais elle a des extrémités -/
 
 /-- Un groupe fini rangé en ligne se numérote dans l'ordre. -/
 theorem ligne_rangee {S : Type} [Finite S] {r : Relations (fun _ : Unit => Bool) S}
@@ -397,31 +454,55 @@ theorem ligne_portee {S T : Type} [Finite S] (e : S ≃ T) {r : Relations (fun _
   rw [h1, h2]
   simp
 
-/-- La loi de la ligne est parfaitement générale : tout groupe de n marques y est disposé comme tout
+/-- La loi de la ligne est régulière : tout groupe de n marques y est disposé comme tout
 autre groupe de n marques. -/
-theorem ligne_generale : ParfaitementGenerale ligne := by
+theorem ligne_reguliere : Reguliere ligne := by
   rintro S T r r' hS hT _ ⟨e⟩
   obtain ⟨f, hf⟩ := ligne_portee e hS hT
   refine ⟨⟨f, f.injective, fun k v => ?_⟩⟩
   rw [paire_de v, paire_vers]
   exact hf (v false) (v true)
 
-/-- Mais elle n'est pas parfaite : dans une paire, l'une des deux marques vient la première, et on ne
-peut pas la porter à la place de l'autre. -/
+/-- Et elle est inépuisable : toute multitude peut se ranger en ligne. Cela dépend de l'axiome du
+choix, par le théorème de Zermelo. -/
+theorem ligne_inepuisable : Inepuisable ligne := by
+  intro S
+  obtain ⟨o, _⟩ := exists_wellFoundedLT S
+  exact ⟨fun _ v => v false < v true, fun x h => lt_irrefl x h, fun _ _ _ h h' => lt_trans h h',
+    fun x y => lt_trichotomy x y⟩
+
+/-- Deux marques, dont l'une vient avant l'autre. -/
+theorem deux_en_ligne :
+    ligne.admet Bool fun _ v => v false = false ∧ v true = true := by
+  refine ⟨fun x hx => ?_, fun x y z h1 h2 => ⟨h1.1, h2.2⟩, fun x y => ?_⟩
+  · exact Bool.false_ne_true (Eq.trans (Eq.symm hx.1) hx.2)
+  · cases x <;> cases y
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inl ⟨rfl, rfl⟩
+    · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
+    · exact Or.inr (Or.inl rfl)
+
+/-- Mais elle n'est pas parfaite : dans une paire, l'une des deux marques vient la première, et on
+ne peut pas la porter à la place de l'autre. -/
 theorem ligne_pas_parfaite : ¬ Parfaite ligne := by
   intro h
-  let r : Relations (fun _ : Unit => Bool) Bool := fun _ v => v false = false ∧ v true = true
-  have hr : ligne.admet Bool r := by
-    refine ⟨fun x hx => ?_, fun x y z h1 h2 => ⟨h1.1, h2.2⟩, fun x y => ?_⟩
-    · exact Bool.false_ne_true (Eq.trans (Eq.symm hx.1) hx.2)
-    · cases x <;> cases y
-      · exact Or.inr (Or.inl rfl)
-      · exact Or.inl ⟨rfl, rfl⟩
-      · exact Or.inr (Or.inr ⟨rfl, rfl⟩)
-      · exact Or.inr (Or.inl rfl)
-  have k := (pas_de_continu_parfait_dyadique h hr Bool.false_ne_true
+  have k := (pas_de_continu_parfait_dyadique h deux_en_ligne Bool.false_ne_true
     (Ne.symm Bool.false_ne_true)).mp ⟨rfl, rfl⟩
   exact Bool.false_ne_true (Eq.symm k.1)
+
+/-- La série où des membres se suivent immédiatement (enquête E017) n'est pas régulière : une paire
+de voisins y diffère d'une paire de membres qui ne le sont pas. -/
+theorem serie_irreguliere : ¬ Reguliere serie := by
+  intro h
+  let r : Relations (fun _ : Bool => Bool) Bool := fun _ v => v false = false ∧ v true = true
+  let r' : Relations (fun _ : Bool => Bool) Bool :=
+    fun k v => cond k False (v false = false ∧ v true = true)
+  have hr : serie.admet Bool r := ⟨deux_en_ligne, fun _ _ h1 => h1, fun x y z _ h2 =>
+    Bool.false_ne_true (Eq.trans (Eq.symm h2.2.1) h2.1.2)⟩
+  have hr' : serie.admet Bool r' :=
+    ⟨deux_en_ligne, fun _ _ h1 => False.elim h1, fun _ _ _ h1 => False.elim h1⟩
+  obtain ⟨f⟩ := h Bool Bool r r' hr hr' inferInstance ⟨Equiv.refl _⟩
+  exact (f.garde true (paire false true)).mp ⟨rfl, rfl⟩
 
 /-! ### L'anneau est parfait -/
 
@@ -532,6 +613,59 @@ theorem anneau_parfait : Parfaite anneau := by
     · exact ⟨⟨e, e.injective, fun _ v => absurd ⟨v Place3.un⟩ h⟩⟩
   · intro S r hS _ x y
     exact anneau_porte (Equiv.refl S) hS hS x y
+
+/-- Une ligne se referme en anneau : après le dernier vient le premier. -/
+theorem refermer {S : Type} {r : Relations (fun _ : Unit => Bool) S} (h : ligne.admet S r) :
+    anneau.admet S fun _ w =>
+      let v : Place3 → Place3 → Prop := fun p q => r () (paire (w p) (w q))
+      (v .un .deux ∧ v .deux .trois) ∨ (v .deux .trois ∧ v .trois .un) ∨
+        (v .trois .un ∧ v .un .deux) := by
+  have sens : ∀ x y, r () (paire x y) → r () (paire y x) → False :=
+    fun x y h1 h2 => h.1 x (h.2.1 _ _ _ h1 h2)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rintro x y z (h1 | h1 | h1)
+    · exact Or.inr (Or.inr h1)
+    · exact Or.inl h1
+    · exact Or.inr (Or.inl h1)
+  · rintro x y z (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) (⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4⟩) <;>
+      first
+        | exact sens _ _ h1 h3
+        | exact sens _ _ h1 h4
+        | exact sens _ _ h2 h3
+        | exact sens _ _ h2 h4
+  · rintro x y z w (⟨h1, h2⟩ | ⟨h1, h2⟩ | ⟨h1, h2⟩) (⟨h3, h4⟩ | ⟨h3, h4⟩ | ⟨h3, h4⟩)
+    · exact Or.inl ⟨h1, h.2.1 _ _ _ h2 h4⟩
+    · exact Or.inr (Or.inl ⟨h.2.1 _ _ _ h2 h3, h4⟩)
+    · exact Or.inr (Or.inr ⟨h3, h1⟩)
+    · exact (sens _ _ h2 h3).elim
+    · exact Or.inr (Or.inl ⟨h.2.1 _ _ _ h1 h3, h4⟩)
+    · exact (sens _ _ h2 h4).elim
+    · exact (sens _ _ h1 h3).elim
+    · exact Or.inr (Or.inr ⟨h4, h2⟩)
+    · exact Or.inr (Or.inr ⟨h3, h2⟩)
+  · intro x y z d1 d2 d3
+    rcases h.2.2 x y with a1 | a1 | a1
+    · rcases h.2.2 y z with a2 | a2 | a2
+      · exact Or.inl (Or.inl ⟨a1, a2⟩)
+      · exact absurd a2 d2
+      · rcases h.2.2 z x with a3 | a3 | a3
+        · exact Or.inl (Or.inr (Or.inr ⟨a3, a1⟩))
+        · exact absurd a3 d3
+        · exact Or.inr (Or.inr (Or.inr ⟨a3, a2⟩))
+    · exact absurd a1 d1
+    · rcases h.2.2 y z with a2 | a2 | a2
+      · rcases h.2.2 z x with a3 | a3 | a3
+        · exact Or.inl (Or.inr (Or.inl ⟨a2, a3⟩))
+        · exact absurd a3 d3
+        · exact Or.inr (Or.inr (Or.inl ⟨a1, a3⟩))
+      · exact absurd a2 d2
+      · exact Or.inr (Or.inl ⟨a2, a1⟩)
+
+/-- La loi de l'anneau est inépuisable elle aussi. -/
+theorem anneau_inepuisable : Inepuisable anneau := by
+  intro S
+  obtain ⟨r, hr⟩ := ligne_inepuisable S
+  exact ⟨_, refermer hr⟩
 
 /-- Celle d'une simple collection l'est aussi, puisqu'il n'y a là aucune relation. La perfection ne
 donne donc pas l'anneau à elle seule : il faut encore que la relation dise quelque chose. -/

@@ -1,7 +1,7 @@
-import PeirceLean.Cadres.GeneraliteParfaite
+import PeirceLean.Cadres.LoiReguliere
 
 /-!
-  La généralité parfaite donne l'ordre, et la perfection donne l'anneau. Enquête E018.
+  La règle générale donne l'ordre, et la perfection donne l'anneau. Enquête E018.
 
   Peirce, 1902 (CP 6.172) : « Continuity is nothing but perfect generality of a law of
   relationship. » En 1898 (RLT 248-250), il a traité à la main le cas d'une relation à deux places.
@@ -9,19 +9,20 @@ import PeirceLean.Cadres.GeneraliteParfaite
   fini de places.
 
   Ce qu'il démontre, pour toute loi qui admet une infinité de marques :
-  - si la loi est parfaitement générale, alors à tout stade on peut ranger les marques en ligne de
-    sorte que toutes les relations de la loi se lisent sur ce rang : deux suites de marques rangées
-    de la même façon ont les mêmes relations ;
-  - si la loi est parfaite, on peut les disposer sur un anneau de sorte que toutes les relations se
-    lisent sur cet anneau.
+  - si la loi est régulière (elle dit la même chose de deux groupes d'autant de marques), alors à
+    tout stade on peut ranger les marques en ligne de sorte que toutes les relations de la loi se
+    lisent sur ce rang : deux suites de marques rangées de la même façon ont les mêmes relations ;
+  - si, de plus, aucune marque n'est d'exception dans son groupe, on peut les disposer sur un anneau
+    de sorte que toutes les relations se lisent sur cet anneau.
 
-  Ni la ligne ni l'anneau ne sont donc supposés. Ils viennent de ce qu'on exige de la généralité.
+  Ni la ligne ni l'anneau ne sont donc supposés. Ils viennent de ce qu'on exige de la loi.
 
-  Le premier résultat est connu : Roland Fraïssé l'a établi en 1954 pour un nombre fini de
-  relations, et Maurice Pouzet l'a étendu en 1981. Le second est un cas des travaux de Claude
-  Frasnay (1965) et de Peter Cameron (1976), qui donnent la liste complète des possibilités. Les
-  démonstrations de ce fichier sont refaites à partir du théorème de Ramsey et de celui d'Erdős et
-  Szekeres.
+  Ces résultats de mathématiques sont connus. Le premier est attribué à Roland Fraïssé pour un
+  nombre fini de relations, et à Maurice Pouzet (1981) dans le cas général. Le second se rattache
+  aux travaux de Claude Frasnay (1965) et de Peter Cameron (1976). Nous les connaissons par des
+  articles récents et n'avons pas lu les originaux. Les démonstrations de ce fichier sont refaites à
+  partir du théorème de Ramsey et de celui d'Erdős et Szekeres. Ce qui est à nous, c'est leur emploi
+  pour lire Peirce.
 -/
 
 namespace LoiGenerale
@@ -142,7 +143,7 @@ theorem suite_uniforme [Infinite E] {ι : Type} [Finite ι] (d : ι → ℕ)
 
 end Ramsey
 
-/-! ### Une loi parfaitement générale se lit sur un rang -/
+/-! ### Une loi régulière se lit sur un rang -/
 
 /-- La relation k se lit sur la ligne des nombres : elle ne dépend que de l'ordre des membres. -/
 def LitLigne (D : Relations a ℕ) (k : K) : Prop :=
@@ -213,8 +214,8 @@ theorem serie_uniforme (L : Loi a) (hf : ∀ k, Finite (a k)) {E : Type} [Infini
   rw [f1, f2]
   exact h6
 
-/-- Si la loi est parfaitement générale, tout groupe fini se range parmi les nombres. -/
-theorem se_range {L : Loi a} (hL : ParfaitementGenerale L) {D : Relations a ℕ}
+/-- Si la loi est régulière, tout groupe fini se range parmi les nombres. -/
+theorem se_range {L : Loi a} (hL : Reguliere L) {D : Relations a ℕ}
     (hD : L.admet ℕ D) {S : Type} [Finite S] {r : Relations a S} (hS : L.admet S r) :
     Nonempty (Passage r D) := by
   have i : Passage (restreintes D (Fin.val : Fin (Nat.card S) → ℕ)) D :=
@@ -224,7 +225,7 @@ theorem se_range {L : Loi a} (hL : ParfaitementGenerale L) {D : Relations a ℕ}
   exact ⟨f.puis i⟩
 
 /-- Et tout stade, fini ou non, s'approche par de tels rangs. -/
-theorem rangs_successifs {L : Loi a} (hL : ParfaitementGenerale L) {D : Finset K → Relations a ℕ}
+theorem rangs_successifs {L : Loi a} (hL : Reguliere L) {D : Finset K → Relations a ℕ}
     (hD : ∀ Q, L.admet ℕ (D Q)) {S : Type} {r : Relations a S} (hS : L.admet S r) :
     ∃ (U : Ultrafilter (Finset S × Finset K)) (J : Finset S × Finset K → S → ℕ),
       (∀ x y, x ≠ y → ∀ᶠ i in (U : Filter (Finset S × Finset K)), J i x ≠ J i y) ∧
@@ -260,10 +261,10 @@ theorem rangs_successifs {L : Loi a} (hL : ParfaitementGenerale L) {D : Finset K
     rw [e]
     exact (f i).garde k fun p => ⟨v p, hv p⟩
 
-/-- Fraïssé, 1954, et Pouzet, 1981, énoncés pour une loi. Si la loi est parfaitement générale et
-admet une infinité de marques, alors, à tout stade, on peut ranger les marques en ligne de sorte que
+/-- Théorème attribué à Fraïssé et à Pouzet, énoncé pour une loi. Si la loi est régulière et admet
+une infinité de marques, alors, à tout stade, on peut ranger les marques en ligne de sorte que
 toutes les relations se lisent sur ce rang. -/
-theorem generale_en_ligne {L : Loi a} (hL : ParfaitementGenerale L) (hf : ∀ k, Finite (a k))
+theorem reguliere_en_ligne {L : Loi a} (hL : Reguliere L) (hf : ∀ k, Finite (a k))
     {E : Type} [Infinite E] {rE : Relations a E} (hE : L.admet E rE) {S : Type}
     {r : Relations a S} (hS : L.admet S r) :
     ∃ ρ : Relations (fun _ : Unit => Bool) S, ligne.admet S ρ ∧ ∀ k (v w : a k → S),
@@ -746,5 +747,17 @@ theorem parfaite_en_anneau {L : Loi a} (hL : Parfaite L) (hf : ∀ k, Finite (a 
     exact b4.trans ((lit_anneau hL (hD i.2) (hf k) (lit i.2 k b3) _ _
       (fun p q => (c1 p q).trans ((hvw p q).trans (c2 p q).symm))
       (fun p q s => (b1 p q s).trans ((hvw' p q s).trans (b2 p q s).symm))).trans b5.symm)
+
+/-- Les trois traits réunis. Si aucune multitude n'épuise la loi, si elle dit la même chose de deux
+groupes d'autant de marques, et si aucune marque n'est d'exception dans son groupe, alors toutes ses
+relations se lisent sur un anneau. -/
+theorem continu_en_anneau {L : Loi a} (hf : ∀ k, Finite (a k)) (h1 : Inepuisable L)
+    (h2 : Parfaite L) {S : Type} {r : Relations a S} (hS : L.admet S r) :
+    ∃ ρ : Relations (fun _ : Unit => Place3) S, anneau.admet S ρ ∧ ∀ k (v w : a k → S),
+      (∀ p q, v p = v q ↔ w p = w q) →
+      (∀ p q s, ρ () (triple (v p) (v q) (v s)) ↔ ρ () (triple (w p) (w q) (w s))) →
+        (r k v ↔ r k w) := by
+  obtain ⟨rE, hE⟩ := h1 ℕ
+  exact parfaite_en_anneau h2 hf hE hS
 
 end LoiGenerale

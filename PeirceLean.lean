@@ -4,7 +4,7 @@ import PeirceLean.Cadres.Qualites
 import PeirceLean.Cadres.Marques
 import PeirceLean.Cadres.LigneGenerale
 import PeirceLean.Cadres.LoiGenerale
-import PeirceLean.Cadres.GeneraliteParfaite
+import PeirceLean.Cadres.LoiReguliere
 import PeirceLean.Cadres.OrdreNecessaire
 import PeirceLean.Cadres.PointsDuPlan
 import PeirceLean.Outils.Rang

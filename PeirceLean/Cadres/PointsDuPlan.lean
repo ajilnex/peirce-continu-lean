@@ -13,12 +13,14 @@ import Mathlib
 
   Ce que ce fichier démontre :
   - sur la droite, les points gardent une relation à trois places : l'un est entre les deux autres ;
-  - dans le plan, ils n'en gardent aucune, quel que soit le nombre de places. On peut porter n points
-    différents sur n autres points différents, quels qu'ils soient et dans n'importe quel ordre, par
-    une déformation du plan entier.
+  - dans le plan, ils n'en gardent aucune, quel que soit le nombre fini de places. On peut porter n
+    points différents sur n autres points différents, quels qu'ils soient et dans n'importe quel
+    ordre, par une déformation du plan entier. C'est un fait bien connu.
 
-  Une loi de relation entre points peut donc donner une ligne. Elle ne peut rien dire d'une surface.
-  Il faut alors une loi entre autre chose que des points : des lignes, ou des parties.
+  Une loi de relation entre points peut donc donner une ligne. Elle ne dit rien d'une surface. Il
+  faut alors une loi entre autre chose que des points : des lignes, ou des parties. Peirce ne passe
+  d'ailleurs pas aux surfaces par une relation entre points : une surface est le lieu qu'une ligne
+  peut occuper en se déplaçant (RLT 254).
 -/
 
 namespace PointsDuPlan

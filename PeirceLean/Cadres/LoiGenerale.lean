@@ -22,7 +22,7 @@ import Mathlib
   - ce qui est propre à la ligne vient de sa relation : une marque y sépare des points non marqués,
     ce qui n'arrive jamais dans une simple collection. Sur l'anneau, il en faut deux ;
   - une loi peut fermer des places : c'est le cas d'une série où des membres se suivent
-    immédiatement. Elle est générale, mais non parfaitement.
+    immédiatement. On ne la coupe pourtant pas tant que rien n'est marqué.
 -/
 
 namespace LoiGenerale
