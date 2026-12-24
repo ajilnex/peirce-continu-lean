@@ -137,6 +137,13 @@ theorem refus_et_manque {Q : Type*} (tient : Q → Q → Reponse)
     ∃ C : Q → Reponse, ∀ q, ¬ ∀ x, tient q x = C x :=
   ⟨fun x => (tient x x).contraire, fun q hq => h q (hq q).symm⟩
 
+/-- L'argument de multitude de Peirce (NEM 4:135). Si chaque réunion de dimensions donnait une
+dimension nouvelle, et des réunions différentes des dimensions différentes, aucune multitude ne
+contiendrait toutes les dimensions. C'est le théorème de Cantor. -/
+theorem dimensions_inepuisables {D : Type*} (nouvelle : Set D → D) :
+    ¬ Function.Injective nouvelle :=
+  Function.cantor_injective nouvelle
+
 /-! ### L'existence, comme choix qui écarte -/
 
 variable {Q : Type*}
@@ -172,7 +179,7 @@ theorem existence_ssi {compatible : Q → Q → Prop} :
     have h3 : E.Pairwise compatible := hE A hA' ▸ hA'.prop
     exact h3 h1 h2 hxy
   · intro h
-    refine ⟨Set.univ, ⟨fun x _ y _ hxy => h x y hxy, fun _ _ _ _ => trivial⟩, ?_⟩
+    refine ⟨Set.univ, ⟨fun x _ y _ hxy => h x y hxy, fun F _ _ => Set.subset_univ F⟩, ?_⟩
     intro E hE
     exact Set.Subset.antisymm (Set.subset_univ E)
       (hE.2 (fun x _ y _ hxy => h x y hxy) (Set.subset_univ E))

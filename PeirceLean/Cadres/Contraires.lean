@@ -316,7 +316,7 @@ theorem deux_regions : ¬ IsPreconnected {x : Double V | x.1.2 ≠ 0} := by
       rcases lt_or_gt_of_ne hx with h | h
       · exact Or.inr h
       · exact Or.inl h)
-    ⟨⟨(0, 1), by simp⟩, one_ne_zero, zero_lt_one⟩
+    ⟨⟨(0, 1), by simp⟩, one_ne_zero, by show (0 : ℝ) < 1; norm_num⟩
     ⟨⟨(0, -1), by simp⟩, neg_ne_zero.mpr one_ne_zero, by show (-1 : ℝ) < 0; norm_num⟩
   exact lt_asymm hx1 hx2
 
