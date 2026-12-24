@@ -88,7 +88,11 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Anneau** (*self-returning line*). Une ligne qui revient sur elle-même. Une seule marque ne la partage pas.
 
-**Cyclose** (*cyclosis*). Pour une surface, un nombre qui compte les façons d'en faire le tour sans pouvoir se resserrer en un point.
+**Cyclose** (*cyclosis*). Pour une surface, un nombre qui compte les façons d'en faire le tour sans pouvoir se resserrer en un point. Dans [E019](enquetes/E019-lignes-fermees.md), c'est le nombre de lignes fermées qu'il faut pour composer toutes les autres. Elle vaut 0 pour la sphère et 1 pour le plan de la perspective ([CP 4.225](https://rayons.kenoseme.fr/lire/Peirce1933Collected?page=652&passage=The%20cyclosis%20of%20a%20spherical%20surface%20is%200%3B%20that%20of%20an%20unlimited%20plane%20is%201)).
+
+**Anse** (*fornix*). Un pont qui relie deux endroits d'une surface. On peut la couper sans mettre la surface en deux morceaux ([NEM 2:177](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=211&passage=so%20as%20to%20produce%20two%20edges%2C%20without%20cutting%20the%20surface%20into%20two%20pieces)).
+
+**Surface artiad, surface perissid** (`Artiade`). Sur une surface *artiad*, toute ligne fermée coupe ses voisines un nombre pair de fois ([NEM 2:178](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=212&passage=An%20artiad%20surface%20is%20a%20surface%20upon%20which%20two%20self-returning%20lines%20that%20do%20not%20make%20the%20circuit%20of%20fornices%20nor%20of%20singularities%20in%20different%20ways)). Sur une surface *perissid*, certaines les coupent un nombre impair de fois ([NEM 2:178](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=212&passage=A%20perissid%20surface%20is%20a%20surface%20upon%20which%20any%20two%20self-returning%20lines%20of%20a%20certain%20kind%20always%20have%20an%20odd%20number%20of%20points%20of%20intersection)). Dans l'espace de la perspective, une surface perissid n'a qu'un côté ([RLT 251](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=265&passage=or%20what%20comes%20to%20the%20same%20thing%2C%20it%20has%20only%20one%20side.)).
 
 ## La loi prise en général
 
@@ -100,11 +104,11 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Prise en général.** On considère tous les stades que la loi admet, sans en choisir un. Une qualité vaut alors d'une marque si elle vaut encore d'elle à tous les stades suivants. Les mathématiciens parlent de *modèle générique*.
 
-**Loi inépuisable** (*no possible multitude of singulars is adequate to it*, `Inepuisable`). Quelle que soit une multitude, la loi admet autant de marques. Vers 1905, Peirce appelle cela la généralité de la ligne ([CP 5.530](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=388&passage=in%20that%20respect%20the%20line%20is%20truly%20general%3B%20no%20possible%20multitude%20of%20singulars%20is%20adequate%20to%20it.)).
+**Loi inépuisable** (*no possible multitude of singulars is adequate to it*, `Inepuisable`). Quelle que soit une multitude, la loi admet autant de marques. Vers 1905, Peirce appelle cela la généralité de la ligne ([CP 5.530](https://rayons.kenoseme.fr/lire/Peirce1934Collected?page=388&passage=in%20that%20respect%20the%20line%20is%20truly%20general%3B%20no%20possible%20multitude%20of%20singulars%20is%20adequate%20to%20it.)). En mai 1908, il ne le demande plus ([PMSW 222](https://rayons.kenoseme.fr/lire/Peirce2010Philosophy?page=267&passage=there%20is%20room%20for%20a%20good%20many%20%28not%20necessarily%2C%20I%20think%2C%20even%20an%20infinite%20multitude%29)).
 
 **Loi régulière** (*general rule*, *regularity*, `Reguliere`). La loi dit la même chose de deux groupes finis d'autant de marques : on peut porter l'un sur l'autre sans changer aucune relation. Peirce le dit des parties, et nous des groupes de marques ([E018](enquetes/E018-regle-generale.md)). Les mathématiciens disent d'une telle relation qu'elle est *monomorphe*.
 
-**Loi parfaite, ou sans exception** (*perfect*, `Parfaite`). La loi est régulière et, dans chaque groupe fini, on peut porter chaque marque à la place de chaque autre. En 1898, Peirce refuse le nom de *perfect continuum* à ce qui peut avoir un premier et un dernier ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=no%20perfect%20continuum%20can%20be%20defined%20by%20a%20dyadic%20relation.)). En 1902, *perfect generality* marque plutôt un degré, celui d'une généralité complète.
+**Loi parfaite, ou sans exception** (*perfect*, `Parfaite`). La loi est régulière et, dans chaque groupe fini, on peut porter chaque marque à la place de chaque autre. En 1898, Peirce refuse le nom de *perfect continuum* à ce qui peut avoir un premier et un dernier ([RLT 250](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=264&passage=no%20perfect%20continuum%20can%20be%20defined%20by%20a%20dyadic%20relation.)). En 1902, *perfect generality* marque plutôt un degré, celui d'une généralité complète. En août 1905, la continuité du temps est « an exceptionless generality of relations » ([NEM 3:814](https://rayons.kenoseme.fr/lire/Peirce1976NewIII-b?page=56&passage=The%20continuity%20is%20an%20exceptionless%20generality%20of%20relations%2C%20especially%20involving%20the%20perfect%20non-metrical%20homogeneity%20of%20all%20its%20parts)).
 
 
 ## Les axiomes en jeu

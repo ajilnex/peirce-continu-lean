@@ -44,6 +44,9 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Erreurs corrigées (E017). *Perfect* y était lu « aucune place ne se ferme » : en 1898 et en 1908, le mot veut dire « sans exception ». Et dans une première rédaction d'E018, *generality* était lu « tous les groupes d'autant d'individus se valent ». Une lecture séparée, chargée de contester, a montré que Peirce l'explique par l'inépuisable.
 - **Hypothèse directrice précisée**, avec les textes d'où vient chacun de ses mots.
 - Limite trouvée : une telle loi ne donne jamais une surface. Problème 16 résolu, problème 13 récrit sur les lignes fermées d'une surface, et mis en tête.
+- Nouvelle enquête sur les surfaces (E019). Vers 1895, Peirce les distingue par la parité des rencontres entre leurs lignes fermées. Son critère est juste. Sa liste des surfaces est complète dans l'espace de la perspective, et incomplète ailleurs.
+- Fin de la lecture chargée de contester E018. Trois points sont corrigés, dont celui-ci : l'anneau ne suit pas de la règle de 1908, qui ne porte que sur les petites parties. Personne, dans la bibliothèque, n'étudie l'argument de 1898.
+- Nouveau problème, le n° 18 : la forme du continu des qualités possibles, d'après le manuscrit 942.
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 

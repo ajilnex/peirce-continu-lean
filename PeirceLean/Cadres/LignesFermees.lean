@@ -8,35 +8,35 @@ import PeirceLean.Cadres.LoiReguliere
   un nombre pair de fois, si l'on met à part l'effet des anses. Sur une surface *perissid*, comme le
   plan de la perspective, celles d'une certaine sorte se coupent toujours un nombre impair de fois.
   Il donne aussi un critère. Sur la surface d'un anneau, trois lignes se coupent deux à deux un
-  nombre impair de fois, et aucune quatrième ne coupe ainsi les trois autres. « Hence, the surface is
-  artiad; for in the case of a perissid surface there is no such limit to the number of such lines »
-  (NEM 2:178).
+  nombre impair de fois, et aucune quatrième ne coupe ainsi les trois autres. « Hence, the surface
+  is artiad; for in the case of a perissid surface there is no such limit to the number of such
+  lines » (NEM 2:178).
 
   On ne garde ici que cette relation. Une ligne fermée ne compte que par la parité du nombre de ses
   rencontres avec les autres. Deux lignes qu'aucune autre ne distingue comptent pour une. On ajoute
-  deux lignes en les prenant ensemble, et une ligne prise deux fois ne compte pour rien. Une ligne se
-  coupe elle-même un nombre impair de fois quand elle coupe ainsi une voisine, c'est-à-dire
+  deux lignes en les prenant ensemble, et une ligne prise deux fois ne compte pour rien. Une ligne
+  se coupe elle-même un nombre impair de fois quand elle coupe ainsi une voisine, c'est-à-dire
   elle-même déplacée à peine. La *cyclose* est le nombre de lignes qu'il faut pour composer toutes
   les autres.
 
   Ce que ce fichier démontre :
-  - le critère de Peirce est juste, et la limite se calcule. Sur une surface artiad, on trouve autant
-    de lignes qui se coupent deux à deux un nombre impair de fois que la cyclose plus une, et jamais
-    davantage. Sur une surface perissid, il n'y a pas de limite ;
-  - toute surface se compose de deux espèces de pièces, le ruban à demi tordu et l'anse. Trois rubans
-    valent un ruban et une anse. Il y a donc trois familles : des anses seules ; un ruban et des
-    anses ; deux rubans et des anses ;
+  - le critère de Peirce est juste, et la limite se calcule. Sur une surface artiad, on trouve
+    autant de lignes qui se coupent deux à deux un nombre impair de fois que la cyclose plus une, et
+    jamais davantage. Sur une surface perissid, il n'y a pas de limite ;
+  - toute surface se compose de deux espèces de pièces, le ruban à demi tordu et l'anse. Trois
+    rubans valent un ruban et une anse. Il y a donc trois familles : des anses seules ; un ruban et
+    des anses ; deux rubans et des anses ;
   - Peirce ne nomme que les deux premières (RLT 251, CP 5.490). Sa liste est pourtant complète dans
     l'espace où il se place, celui de la perspective : la ligne où un plan coupe la surface impose
     une cyclose impaire ;
   - les lignes d'une surface qui ne comptent pas pour rien se valent toutes, sans exception, si et
-    seulement si la surface est artiad ou si sa cyclose est au plus un. La seule surface perissid sans
-    exception est donc la plus simple, le plan de la perspective ;
+    seulement si la surface est artiad ou si sa cyclose est au plus un. La seule surface perissid
+    sans exception est donc la plus simple, le plan de la perspective ;
   - la loi des lignes fermées d'une surface est inépuisable. On ne la coupe pas, tant que rien n'est
     marqué, si et seulement si la surface est artiad. Elle n'est régulière que si aucune ligne n'y
     compte, comme sur la sphère ;
-  - des liens quelconques, en nombre fini, sont toujours ceux de lignes fermées d'une surface. Ce qui
-    distingue une surface d'une relation quelconque est donc sa cyclose, qui les limite.
+  - des liens quelconques, en nombre fini, sont toujours ceux de lignes fermées d'une surface. Ce
+    qui distingue une surface d'une relation quelconque est donc sa cyclose, qui les limite.
 -/
 
 namespace LignesFermees
@@ -378,8 +378,8 @@ theorem trois_especes [Module.Finite (ZMod 2) V] (R : Rencontres V) :
 
 /-! ### L'espace de la perspective -/
 
-/-- Si une ligne c coupe chaque ligne aussi souvent que celle-ci coupe ses voisines, à un nombre pair
-près, alors c coupe ses propres voisines autant de fois que le dit la cyclose, à un nombre pair
+/-- Si une ligne c coupe chaque ligne aussi souvent que celle-ci coupe ses voisines, à un nombre
+pair près, alors c coupe ses propres voisines autant de fois que le dit la cyclose, à un nombre pair
 près. -/
 theorem parite_de_la_cyclose (n : ℕ) : ∀ (V : Type) [AddCommGroup V] [Module (ZMod 2) V]
     [Module.Finite (ZMod 2) V] (R : Rencontres V) (c : V), cyclose V = n →
@@ -419,11 +419,11 @@ theorem parite_de_la_cyclose (n : ℕ) : ∀ (V : Type) [AddCommGroup V] [Module
       revert s
       decide
 
-/-- Dans l'espace de la perspective, une surface d'ordre impair est coupée par un plan selon une ligne
-c. Elle se déplace en gros comme un plan : une ligne x de la surface coupe donc ses voisines aussi
-souvent qu'elle coupe ce plan, c'est-à-dire c. Et deux plans coupent ensemble la surface en un nombre
-impair de points : c coupe ses voisines un nombre impair de fois. Alors la surface est faite d'un
-ruban et d'anses, et jamais de deux rubans : la liste de Peirce est complète. -/
+/-- Dans l'espace de la perspective, un plan coupe une surface d'ordre impair selon une ligne c.
+Deux faits de géométrie sont admis ici. Une ligne x de la surface coupe ses voisines aussi souvent
+qu'elle coupe c, à un nombre pair près ; et c coupe ses voisines un nombre impair de fois. Il suit
+que la surface est faite d'un ruban et d'anses, et jamais de deux rubans : la liste de Peirce est
+complète. -/
 theorem dans_la_perspective [Module.Finite (ZMod 2) V] (R : Rencontres V) {c : V}
     (hc : ∀ x, R.croise c x = R.croise x x) (h1 : R.croise c c = 1) :
     ∃ x h, Pieces R [x] h := by
@@ -638,8 +638,8 @@ theorem artiade_ssi_limite [Module.Finite (ZMod 2) V] (R : Rencontres V) :
 
 /-! ### Le théorème 46 -/
 
-/-- Théorème 46 de Peirce (NEM 2:180), sur une surface perissid sans anse, de cyclose un : deux lignes
-qui comptent se coupent un nombre impair de fois. -/
+/-- Théorème 46 de Peirce (NEM 2:180), sur une surface perissid sans anse, de cyclose un : deux
+lignes qui comptent se coupent un nombre impair de fois. -/
 theorem theoreme_46 (R : Rencontres V) (h : cyclose V = 1) {x y : V} (hx : x ≠ 0) (hy : y ≠ 0) :
     R.croise x y = 1 := by
   obtain ⟨s, hs⟩ := exists_smul_eq_of_finrank_eq_one h hx y
@@ -655,8 +655,8 @@ theorem theoreme_46 (R : Rencontres V) (h : cyclose V = 1) {x y : V} (hx : x ≠
   obtain ⟨t, rfl⟩ := exists_smul_eq_of_finrank_eq_one h hx z
   rw [map_smul, h0, smul_zero]
 
-/-- La réserve de Peirce, « apart from the effects of fornices », est nécessaire. Avec une anse, deux
-lignes dont chacune coupe ses voisines un nombre impair de fois peuvent ne pas se couper. -/
+/-- La réserve de Peirce, « apart from the effects of fornices », est nécessaire. Avec une anse,
+deux lignes dont chacune coupe ses voisines un nombre impair de fois peuvent ne pas se couper. -/
 theorem reserve_necessaire {R : Rencontres V} {x m t : V} {h : List (V × V)}
     (p : Pieces R [x] ((m, t) :: h)) :
     ∃ u v, R.croise u u = 1 ∧ R.croise v v = 1 ∧ R.croise u v = 0 := by
@@ -666,8 +666,8 @@ theorem reserve_necessaire {R : Rencontres V} {x m t : V} {h : List (V × V)}
 
 /-! ### Des lignes sans exception -/
 
-/-- Couper la surface le long de u, faire tourner un bord d'un tour, recoller. Une ligne x gagne alors
-la ligne u autant de fois qu'elle la coupe. -/
+/-- Couper la surface le long de u, faire tourner un bord d'un tour, recoller. Une ligne x gagne
+alors la ligne u autant de fois qu'elle la coupe. -/
 def tordre (R : Rencontres V) (u x : V) : V := x + R.croise x u • u
 
 theorem tordre_garde {R : Rencontres V} (hA : Artiade R) (u x y : V) :
@@ -711,8 +711,8 @@ theorem temoin_commun (R : Rencontres V) {x y : V} (hx : x ≠ 0) (hy : y ≠ 0)
     · exact ⟨w, h2, hw⟩
   · exact ⟨z, hz, h1⟩
 
-/-- Aucune ligne qui compte n'est d'exception : on peut porter chacune sur chaque autre, sans changer
-aucune parité. -/
+/-- Aucune ligne qui compte n'est d'exception : on peut porter chacune sur chaque autre, sans
+changer aucune parité. -/
 def SansException (R : Rencontres V) : Prop := ∀ x y : V, x ≠ 0 → y ≠ 0 →
   ∃ f : V → V, Function.Bijective f ∧ (∀ u v, R.croise (f u) (f v) = R.croise u v) ∧ f x = y
 
