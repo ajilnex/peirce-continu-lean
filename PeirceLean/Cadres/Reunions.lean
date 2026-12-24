@@ -137,12 +137,80 @@ theorem refus_et_manque {Q : Type*} (tient : Q → Q → Reponse)
     ∃ C : Q → Reponse, ∀ q, ¬ ∀ x, tient q x = C x :=
   ⟨fun x => (tient x x).contraire, fun q hq => h q (hq q).symm⟩
 
+/-- Si l'on admet toutes les façons de répondre, sans condition, deux réponses différentes suffisent
+pour qu'il manque une qualité, même quand les contraires se confondent. -/
+theorem sans_condition {Q R : Type*} {a b : R} (hab : a ≠ b) (q : Q → Q → R) :
+    ∃ C : Q → R, ∀ x, q x ≠ C := by
+  classical
+  refine ⟨fun x => if q x x = a then b else a, fun x hx => ?_⟩
+  have h : q x x = if q x x = a then b else a := congrFun hx x
+  split_ifs at h with h1
+  · exact hab (h1.symm.trans h)
+  · exact h1 h
+
 /-- L'argument de multitude de Peirce (NEM 4:135). Si chaque réunion de dimensions donnait une
 dimension nouvelle, et des réunions différentes des dimensions différentes, aucune multitude ne
 contiendrait toutes les dimensions. C'est le théorème de Cantor. -/
 theorem dimensions_inepuisables {D : Type*} (nouvelle : Set D → D) :
     ¬ Function.Injective nouvelle :=
   Function.cantor_injective nouvelle
+
+/-! ### Un continu de dimensions
+
+« There is no such thing as a continuum of dimensions. It is impossible » (NEM 4:135). Peirce ne dit
+pas pourquoi. On propose une raison. Une *dimension* est ici ce qui peut varier pendant que tout le
+reste demeure. Un état donne un degré à chaque dimension. Si les dimensions forment un continu, des
+dimensions voisines y ont des degrés voisins. -/
+
+section Dimensions
+
+variable {D : Type*} [TopologicalSpace D]
+
+/-- Dans un continu de dimensions, aucune ne varie seule : deux états qui s'accordent sur toutes les
+autres s'accordent aussi sur elle. -/
+theorem aucune_ne_varie_seule [ConnectedSpace D] [Nontrivial D] [T1Space D] (d : D)
+    {f g : D → ℝ} (hf : Continuous f) (hg : Continuous g) (h : ∀ x, x ≠ d → f x = g x) :
+    f = g :=
+  Continuous.ext_on (dense_compl_singleton d) hf hg fun x hx => h x hx
+
+/-- Toutes les dimensions peuvent varier seules exactement quand aucune n'a de voisine. -/
+theorem varient_seules_ssi_sans_voisine :
+    (∀ d : D, ∃ f g : D → ℝ, Continuous f ∧ Continuous g ∧ (∀ x, x ≠ d → f x = g x) ∧
+      f d ≠ g d) ↔ DiscreteTopology D := by
+  constructor
+  · intro h
+    rw [discreteTopology_iff_isOpen_singleton]
+    intro d
+    obtain ⟨f, g, hf, hg, h1, h2⟩ := h d
+    have h3 : ({d} : Set D) = {x | f x = g x}ᶜ := by
+      ext x
+      simp only [Set.mem_singleton_iff, Set.mem_compl_iff, Set.mem_ofPred_eq]
+      constructor
+      · intro hx
+        rw [hx]
+        exact h2
+      · intro hx
+        by_contra h4
+        exact hx (h1 x h4)
+    rw [h3]
+    exact (isClosed_eq hf hg).isOpen_compl
+  · intro h d
+    classical
+    refine ⟨fun x => if x = d then 1 else 0, fun _ => 0, continuous_of_discreteTopology,
+      continuous_const, fun x hx => ?_, ?_⟩
+    · simp [hx]
+    · simp
+
+/-- Un choix fini de dimensions les rend indépendantes les unes des autres : on peut leur donner les
+degrés qu'on veut, et toutes les autres suivent. -/
+theorem un_choix_les_separe [T4Space D] {F : Set D} (hF : F.Finite) (c : D → ℝ) :
+    ∃ f : D → ℝ, Continuous f ∧ ∀ x ∈ F, f x = c x := by
+  haveI := hF.to_subtype
+  obtain ⟨f, hf⟩ := ContinuousMap.exists_restrict_eq hF.isClosed
+    (⟨fun x : F => c x, continuous_of_discreteTopology⟩ : C(F, ℝ))
+  exact ⟨f, f.continuous, fun x hx => congrArg (fun k : C(F, ℝ) => k ⟨x, hx⟩) hf⟩
+
+end Dimensions
 
 /-! ### L'existence, comme choix qui écarte -/
 

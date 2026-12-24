@@ -99,8 +99,8 @@ theorem bord_ssi_distincts {L : Type*} [TopologicalSpace L] [T2Space L] (v : Var
       · exact mem_insert _ _
       · exact absurd hxN' (disjoint_left.mp hd hx)
     · have h1 : insert v.haut (v.degre '' Ioi a) \ {v.haut} = v.degre '' Ioi a := by
-        rw [insert_diff_of_mem _ (mem_singleton _)]
-        refine diff_singleton_eq_self ?_
+        rw [insert_sdiff_of_mem _ (mem_singleton _)]
+        refine sdiff_singleton_eq_self ?_
         rintro ⟨t, -, e⟩
         exact v.haut_infini ⟨t, e⟩
       rw [h1]
@@ -309,7 +309,7 @@ theorem contraires_distincts (v : V) (hv : ‖v‖ = 1) :
 /-- Les maxima partagent le continu doublé en deux régions (NEM 4:132). -/
 theorem deux_regions : ¬ IsPreconnected {x : Double V | x.1.2 ≠ 0} := by
   intro h
-  have hc : Continuous fun x : Double V => x.1.2 := continuous_snd.comp continuous_subtype_val
+  have hc : Continuous fun x : Double V => x.1.2 := continuous_snd.comp continuous_subtypeVal
   obtain ⟨x, -, hx1, hx2⟩ := h {x | 0 < x.1.2} {x | x.1.2 < 0}
     (isOpen_lt continuous_const hc) (isOpen_lt hc continuous_const)
     (fun x hx => by
@@ -318,7 +318,7 @@ theorem deux_regions : ¬ IsPreconnected {x : Double V | x.1.2 ≠ 0} := by
       · exact Or.inl h)
     ⟨⟨(0, 1), by simp⟩, one_ne_zero, by show (0 : ℝ) < 1; norm_num⟩
     ⟨⟨(0, -1), by simp⟩, neg_ne_zero.mpr one_ne_zero, by show (-1 : ℝ) < 0; norm_num⟩
-  exact lt_asymm hx1 hx2
+  exact lt_asymm (show 0 < x.1.2 from hx1) (show x.1.2 < 0 from hx2)
 
 /-- La place d'une qualité `v`, prise avec son degré, dans la première région. -/
 noncomputable def place (v : V) : Double V :=
