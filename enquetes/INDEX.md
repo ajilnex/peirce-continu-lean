@@ -51,6 +51,15 @@ Dans quelles mathématiques pose-t-on la question, et que veut dire « prendre u
 | [E018](E018-regle-generale.md) | La règle générale de 1898 donne-t-elle la ligne ? | ouverte | moyenne | oui |
 | [E019](E019-lignes-fermees.md) | Une surface est-elle une loi de relation entre ses lignes fermées ? | ouverte | moyenne | oui |
 
+## L'esthétique et les qualités
+Les qualités forment-elles un continu, et la réunion de plusieurs qualités en est-elle une ?
+
+| n° | question | statut | confiance | Lean |
+|---|---|---|---|---|
+| [E020](E020-qualites-contraires.md) | Deux qualités contraires se rejoignent-elles à leur plus haut degré ? | ouverte | moyenne | oui |
+| [E021](E021-reunions-de-qualites.md) | Toute réunion de qualités est-elle une qualité ? | ouverte | moyenne | oui |
+| [E022](E022-possibles-ensemble.md) | Ce qui est possible un à un l'est-il ensemble ? | ouverte | moyenne | oui |
+
 ## La place et les modèles
 Y a-t-il toujours de la place, et quelles lignes en ont ?
 
@@ -61,6 +70,6 @@ Y a-t-il toujours de la place, et quelles lignes en ont ?
 
 ## Questions en attente d'une enquête
 La liste complète, avec un ordre de travail, est dans le [programme](../PROGRAMME.md). Les trois premières :
-1. Quelle est la forme du continu des qualités possibles ? C'est le texte où Peirce relie le continu, la possibilité et la qualité (NEM 4:127-137).
+1. Le cube de Hilbert convient-il au continu des qualités possibles ? Il n'a pas de bord, et toute réunion fermée de ses points y a son point ([E020](E020-qualites-contraires.md), [E021](E021-reunions-de-qualites.md)).
 2. Que serait une connexion immédiate sans points donnés ? C'est ce qui manque le plus à notre modèle.
 3. La qualité d'un tout se réduit-elle à celles de ses parties ? C'est l'entrée choisie pour l'esthétique (EP 2:201).

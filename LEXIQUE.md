@@ -96,6 +96,18 @@ Les mots du dépôt, avec leur sens exact ici. Entre parenthèses, le mot de Pei
 
 **Continu entier** (*entire continuum*). Un continu parfaitement uniforme, et qui revient sur lui-même ([NEM 2:260](https://rayons.kenoseme.fr/lire/Peirce1976NewII?page=294&passage=A%20continuum%20whose%20variability%20is%20perfectly%20uniform%20and%20returns%20into%20itself%20is%20called%20an%20entire%20continuum.)). Selon Peirce, le lieu en est un, et la couleur n'en est pas un.
 
+## Les qualités
+
+**Degré, maximum, contraire** (`Variation`). Le degré d'une qualité est son intensité. À zéro, toutes les qualités n'en font qu'une ([NEM 4:128](https://rayons.kenoseme.fr/lire/Peirce1976New?page=158&passage=A%20green%20with%20zero%20luminosity%20is%20the%20same%20as%20a%20red%20of%20zero%20luminosity)). La qualité contraire est celle qu'on trouve de l'autre côté du zéro ([NEM 4:130](https://rayons.kenoseme.fr/lire/Peirce1976New?page=160&passage=when%20a%20quality%20diminishes%20in%20intensity%20to%20zero%20it%20can%20then%20continue%20the%20same%20line%20of%20change)). Ce n'est pas la négation d'un énoncé.
+
+**Dimension distincte** (d'un continu de qualités). Ce qui peut varier pendant que tout le reste demeure. Ce sens est le nôtre. Peirce dit qu'au-delà de toute multitude « there cease to be any distinct dimensions » ([RLT 254](https://rayons.kenoseme.fr/lire/Peirce1992Reasoning?page=268&passage=If%20the%20multitude%20of%20dimensions%20surpasses%20all%20discrete%20multitudes%20there%20cease%20to%20be%20any%20distinct%20dimensions.)). Il dit aussi que chaque qualité « makes a dimension of the continuum of quality » ([NEM 4:135](https://rayons.kenoseme.fr/lire/Peirce1976New?page=165&passage=Every%20such%20quality%20makes%20a%20dimension%20of%20the%20continuum%20of%20quality.)).
+
+**Réunion positive** (`ReunionPositive`). Une réunion dit de chaque qualité si elle y entre. Elle est positive si sa réponse se reconnaît à un nombre fini de traits présents, et jamais à un trait qui manque ([E021](enquetes/E021-reunions-de-qualites.md)). Ce n'est pas le sens de *positive* chez Peirce.
+
+**Passer à la limite des suites** (`PasseLesSuites`). Se dit du possible, quand une suite sans fin d'étapes possibles compose quelque chose de possible ([E022](enquetes/E022-possibles-ensemble.md)).
+
+**Cube de Hilbert**. L'espace de toutes les suites sans fin de degrés pris entre −1 et 1. Il a une infinité de dimensions, et aucun de ses points n'est à part ([E020](enquetes/E020-qualites-contraires.md), étape 10).
+
 ## La loi prise en général
 
 **Loi de relation** (*law of relationship*, `Loi`). Des relations, et une règle qui dit quels groupes de marques, munis de ces relations, sont admis. Toute partie d'un groupe admis est admise. Le mot est de Peirce, la définition est la nôtre ([E017](enquetes/E017-loi-de-relation-en-general.md)).

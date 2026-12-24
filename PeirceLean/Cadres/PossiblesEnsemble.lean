@@ -4,13 +4,13 @@ import Mathlib
   Ce qui est possible un à un l'est-il ensemble ? Enquête E022.
 
   En janvier 1904, Peirce écrit à E. H. Moore (NEM 3:900) : si chaque proposition d'une classe reste
-  possible quoi qu'on décide des autres, toutes sont possibles à la fois. Cela vaut des faits, dit-il,
-  et non d'une collection plus grande que celle des nombres entiers.
+  possible quoi qu'on décide des autres, toutes sont possibles à la fois. Cela vaut des faits,
+  dit-il, et non d'une collection plus grande que celle des nombres entiers.
 
   On montre que tout dépend de la façon dont le possible passe à la limite. Sans rien supposer, le
   principe ne vaut que des classes finies. Si le possible passe à la limite des suites, il vaut des
-  classes dénombrables, et d'elles seules : c'est la limite que Peirce indique. S'il passe à la limite
-  de toute chaîne, il vaut toujours.
+  classes dénombrables, et d'elles seules : c'est la limite que Peirce indique. S'il passe à la
+  limite de toute chaîne, il vaut toujours.
 -/
 
 open Set
@@ -58,8 +58,8 @@ def etapes (A : Set I) (e : ℕ → I) : ℕ → Set I
   | 0 => A
   | n + 1 => insert (e n) (etapes A e n)
 
-/-- Si le possible passe à la limite des suites, le principe vaut des classes dénombrables, et d'elles
-seules. C'est la limite que Peirce indique en 1904. -/
+/-- Si le possible passe à la limite des suites, le principe vaut des classes dénombrables, et
+d'elles seules. C'est la limite que Peirce indique en 1904. -/
 theorem denombrable_seulement :
     (∀ F : Set I → Prop, Possible F → PasseLesSuites F → F univ) ↔ Countable I := by
   constructor

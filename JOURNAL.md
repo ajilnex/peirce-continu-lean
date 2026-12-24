@@ -48,6 +48,10 @@ Chronologie du travail. L'état des connaissances est dans [enquetes/INDEX.md](e
 - Fin de la lecture chargée de contester E018. Trois points sont corrigés, dont celui-ci : l'anneau ne suit pas de la règle de 1908, qui ne porte que sur les petites parties. Personne, dans la bibliothèque, n'étudie l'argument de 1898.
 - Nouveau problème, le n° 18 : la forme du continu des qualités possibles, d'après le manuscrit 942.
 - Lecture d'un manuscrit plus ancien, le n° 94. Peirce y définit une surface *perissad* par l'absence de limite, et Lean confirme que cela revient à la définition de 1895 (E019). Il y définit aussi le continu comme une qualité complexe, et la figure régulière comme celle dont la loi se lit dans la plus petite partie (problèmes 1, 15 et 18).
+- Deux enquêtes sur le continu des qualités (E020 et E021). En 1898, Peirce lui donne deux formes qui ne s'accordent pas, l'une dans le manuscrit 942, l'autre dans la huitième conférence. Une lecture séparée, chargée de contester, a signalé la conférence et fait corriger les deux enquêtes.
+- Des dimensions qui forment un continu ne sont plus distinctes : le manuscrit et la conférence le disent chacun à sa façon, et cela se démontre (E021).
+- Deux lettres de 1904 à E. H. Moore. Peirce y cherche jusqu'où ce qui est possible un à un l'est ensemble (E022).
+- Nouveau problème : le cube de Hilbert, qui n'a pas de bord et où toute réunion fermée aurait sa qualité (problème 19).
 
 ## Ancien tableau des énoncés (avant le 2026-12-20)
 
