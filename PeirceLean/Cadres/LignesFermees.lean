@@ -1053,15 +1053,29 @@ theorem eponge {R : Rencontres V} (hA : Artiade R) (hV : ¬ Module.Finite (ZMod 
 def produit : (ℕ →₀ ZMod 2) →ₗ[ZMod 2] (ℕ →₀ ZMod 2) →ₗ[ZMod 2] ZMod 2 :=
   Finsupp.linearCombination (ZMod 2) fun i => Finsupp.lapply i
 
+/-- La ligne numéro i rencontre y autant de fois que y contient cette ligne. -/
+theorem produit_ligne (i : ℕ) (y : ℕ →₀ ZMod 2) : produit (Finsupp.single i 1) y = y i := by
+  have h : produit (Finsupp.single i 1) = Finsupp.lapply i := by
+    unfold produit
+    rw [Finsupp.linearCombination_single]
+    exact one_smul _ _
+  rw [h]
+  rfl
+
 theorem produit_symetrique (x y : ℕ →₀ ZMod 2) : produit x y = produit y x := by
   have h : produit = produit.flip := by
     ext i j
-    simp [produit, Finsupp.single_apply, eq_comm]
+    change produit (Finsupp.single i 1) (Finsupp.single j 1) =
+      produit (Finsupp.single j 1) (Finsupp.single i 1)
+    rw [produit_ligne, produit_ligne]
+    rcases eq_or_ne i j with rfl | hij
+    · rfl
+    · simp [Finsupp.single_apply, hij, hij.symm]
   exact LinearMap.congr_fun (LinearMap.congr_fun h x) y
 
 theorem produit_un (x : ℕ →₀ ZMod 2) (i : ℕ) : produit x (Finsupp.single i 1) = x i := by
   rw [produit_symetrique]
-  simp [produit]
+  exact produit_ligne i x
 
 /-- La surface qui a une anse pour chaque nombre entier. -/
 def sansFin : Rencontres ((ℕ →₀ ZMod 2) × (ℕ →₀ ZMod 2)) where
