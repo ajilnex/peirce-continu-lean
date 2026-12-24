@@ -1,3 +1,4 @@
+import PeirceLean.Cadres.Contraires
 import PeirceLean.Cadres.SansAxiome
 import PeirceLean.Cadres.Extensif
 import PeirceLean.Cadres.Qualites
