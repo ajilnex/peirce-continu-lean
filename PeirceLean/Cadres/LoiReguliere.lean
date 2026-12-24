@@ -23,7 +23,7 @@ import PeirceLean.Cadres.LoiGenerale
     la place de chaque autre (RLT 250).
 
   Ce que ce fichier démontre :
-  - une loi régulière ne se coupe pas tant que rien n'est marqué ;
+  - une loi régulière ne se coupe pas tant que rien n'est marqué, et aucune place ne s'y ferme ;
   - une relation quelconque « x est lié à y » a les trois traits retenus par l'enquête E017 : on ne
     la coupe pas tant que rien n'est marqué, une marque y sépare des points, et aucune place ne s'y
     ferme jamais. Elle n'est pourtant pas régulière : une paire liée diffère d'une paire non liée.
@@ -83,6 +83,20 @@ theorem reguliere_indivisible {L : Loi a} (hL : Reguliere L) {M : Type} [IsEmpty
     (L.parties (Passage.partie r (seul S x)) hS) (L.parties (Passage.partie r' (seul T y)) hT)
     inferInstance ⟨Equiv.refl _⟩
   exact f.garde k fun _ => ()
+
+/-- Dans une loi régulière, aucune place ne se ferme. Soit un groupe d'une marque de plus que S, et t
+l'une de ses marques : on peut compléter S par une seule marque, qui aura les relations de t. -/
+theorem toute_place {L : Loi a} (hL : Reguliere L) {S T : Type} [Finite S] {r : Relations a S}
+    {r' : Relations a T} (hS : L.admet S r) (hT : L.admet T r') (t : T)
+    (e : S ≃ {x : T // x ≠ t}) :
+    ∃ f : Passage r r', ∀ y, (∃ x, f.vers x = y) ↔ y ≠ t := by
+  obtain ⟨f⟩ := hL S {x : T // x ≠ t} r (restreintes r' Subtype.val) hS
+    (L.parties (Passage.partie r' Subtype.val_injective) hT) inferInstance ⟨e⟩
+  refine ⟨f.puis (Passage.partie r' Subtype.val_injective), fun y => ⟨?_, fun hy => ?_⟩⟩
+  · rintro ⟨x, rfl⟩
+    exact (f.vers x).2
+  · obtain ⟨x, hx⟩ := (Finite.injective_iff_surjective_of_equiv e).mp f.distinct ⟨y, hy⟩
+    exact ⟨x, congrArg Subtype.val hx⟩
 
 theorem paire_de {S : Type} (v : Bool → S) : v = paire (v false) (v true) := by
   funext b
