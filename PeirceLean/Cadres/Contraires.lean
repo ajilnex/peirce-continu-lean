@@ -317,7 +317,7 @@ theorem deux_regions : ¬ IsPreconnected {x : Double V | x.1.2 ≠ 0} := by
       · exact Or.inr h
       · exact Or.inl h)
     ⟨⟨(0, 1), by simp⟩, one_ne_zero, zero_lt_one⟩
-    ⟨⟨(0, -1), by simp⟩, neg_ne_zero.mpr one_ne_zero, neg_lt_zero.mpr zero_lt_one⟩
+    ⟨⟨(0, -1), by simp⟩, neg_ne_zero.mpr one_ne_zero, by show (-1 : ℝ) < 0; norm_num⟩
   exact lt_asymm hx1 hx2
 
 /-- La place d'une qualité `v`, prise avec son degré, dans la première région. -/
@@ -359,7 +359,8 @@ theorem une_region : IsPreconnected (pli '' {x : Double V | x.1.2 ≠ 0}) := by
         have h2 : 0 < (oppose x).1.2 := neg_pos.mpr h
         show pli (place (lecture_opposee (oppose x))) = pli x
         rw [place_lecture h2]
-        exact (Quot.sound rfl).symm
+        have h3 : pli x = pli (oppose x) := Quot.sound rfl
+        exact h3.symm
       · refine ⟨lecture_opposee x, mem_univ _, ?_⟩
         show pli (place (lecture_opposee x)) = pli x
         rw [place_lecture h]

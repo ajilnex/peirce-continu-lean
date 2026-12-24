@@ -143,4 +143,29 @@ theorem quelque_chose_en_commun (h : Indivisible A) {U V : A → Prop} (tout : �
   | inl h2 => exact h1 b ⟨h2 b, hb⟩
   | inr h2 => exact h2 a ha
 
+/-! ### Réunir des qualités, et opposer des contraires (enquête E021)
+
+`tient q x` est la réponse à la question « x entre-t-elle dans la réunion dont q est la qualité ? ».
+Les réponses possibles forment une collection quelconque `R`. -/
+
+/-- Théorème de Lawvere (1969), pour une famille de réunions admises. Si chaque réunion admise a sa
+qualité, toute opération sur les réponses qui reste admise laisse une réponse inchangée. -/
+theorem reponse_inchangee {Q : Type u} {R : Type v} (tient : Q → Q → R)
+    (Admise : (Q → R) → Prop) (tout : ∀ C, Admise C → ∃ q, ∀ x, tient q x = C x) (f : R → R)
+    (diagonale : Admise fun x => f (tient x x)) : ∃ r, f r = r :=
+  match tout _ diagonale with
+  | ⟨q, hq⟩ => ⟨tient q q, (hq q).symm⟩
+
+/-- Si aucune réponse n'est sa propre contraire, il y a toujours une réunion sans qualité. -/
+theorem reunion_sans_qualite {Q : Type u} {R : Type v} (tient : Q → Q → R) (contraire : R → R)
+    (h : ∀ r, ¬ contraire r = r) : ∃ C : Q → R, ∀ q, ¬ ∀ x, tient q x = C x :=
+  ⟨fun x => contraire (tient x x), fun q hq => h _ (hq q).symm⟩
+
+/-- Le même fait pour le oui et le non, sans supposer que toute question ait une réponse. -/
+theorem reunion_sans_qualite_oui_non {Q : Type u} (tient : Q → Q → Prop) :
+    ∃ C : Q → Prop, ∀ q, ¬ ∀ x, tient q x ↔ C x :=
+  ⟨fun x => ¬ tient x x, fun q hq =>
+    have h : ¬ tient q q := fun hqq => (hq q).mp hqq hqq
+    h ((hq q).mpr h)⟩
+
 end SansAxiome
